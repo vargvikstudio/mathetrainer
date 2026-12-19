@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Mathetrainer">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
+@font-face{font-family:"Tektur";src:url(tektur-500.woff2) format("woff2");font-weight:500;font-display:swap}
 /* Farbschemata von Nora (Auswahl Eila, 18.12.2026) */
 :root,[data-farbe=wald]{--grund:#FAF6EC;--karte:#E4ECDF;--linie:#B5C8BA;--haupt:#2F5D50;--akzent:#F2B441;--hinweis:#E07A3F;--text:#22332E;--leise:#4C625A;--knopftext:#FAF6EC;--feld:#fff}
 [data-farbe=heide]{--grund:#F7F4F8;--karte:#E9E2EE;--linie:#C6B8D0;--haupt:#5A3F73;--akzent:#E9B949;--hinweis:#D9733F;--text:#2A2131;--leise:#5E5068;--knopftext:#fff;--feld:#fff}
@@ -48,8 +49,8 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .logo{width:72px;height:auto;display:block;margin:0 auto}
 .gruss{display:flex;justify-content:center;gap:6px;margin:10px 0}
 .gruss img{height:120px;width:auto}
-.kopf{text-align:center;font-weight:800;letter-spacing:.04em;color:var(--haupt);font-size:1.05rem;margin:2px 0 8px}
-.fuss{display:flex;align-items:center;justify-content:center;gap:8px;margin:36px 0 0;color:var(--leise);font-weight:600;letter-spacing:.12em;font-size:.85rem}
+.kopf{text-align:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--haupt);font-size:1.15rem;margin:2px 0 8px}
+.fuss{display:flex;align-items:center;justify-content:center;gap:8px;margin:36px 0 0;color:var(--leise);font-family:"Tektur",system-ui,sans-serif;font-weight:500;letter-spacing:.22em;font-size:.9rem}
 .fuss img{width:30px;height:auto}
 .trenner{height:0;border-top:4px solid var(--linie);border-radius:4px;margin:30px 0 14px}
 .person{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--leise);font-size:.95rem;margin:0 0 4px}
