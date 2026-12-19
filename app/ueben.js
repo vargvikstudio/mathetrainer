@@ -25,14 +25,15 @@ const FL={
   const p=r(2,98);return f===1?M("r-prozent","Wie viel Prozent sind das?",`${km(p/100)} =`,zl(p),`${km(p/100)} = ${BZ(p,100)} = ${p} %`,p%10?"Zwei Stellen nach dem Komma sind Hundertstel.":`${km(p/100)} ist das Gleiche wie ${km(p/100)}0. Das sind ${p} Hundertstel.`,{ein:"%"}):M("r-prozent","Schreibe als Kommazahl.",`${p} % =`,kz(p/100),`${p} % = ${BZ(p,100)} = ${km(p/100)}`,"Prozent heißt: geteilt durch 100.");},
 "r-anteil":n=>{const e0=eins(["kg","€","m","km","g"]);if(n>3&&Math.random()<.4){const [p,m]=eins([[10,10],[20,5],[25,4],[50,2],[1,100]]),t=p===1?r(2,9):r(3,30);return M("r-anteil","Rechne aus.",`${p} % von ${m*t} ${e0} =`,zl(t),`${m*t} : ${m} = ${t}`,`${p} % sind ${BZ(1,m)}. Teile durch ${m}.`,{ein:e0});}
   const [z,m]=n<2?[1,r(2,8)]:echt(3,n<4?8:10),t=n<3?r(2,10):10*r(1,9),nl=m*t>=100;return M("r-anteil","Rechne aus.",`${BZ(z,m)} von ${m*t} ${e0} =`,zl(z*t),`${m*t} : ${m} = ${t}`+(z>1?`, dann ${t} · ${z} = ${z*t}`:""),nl?`Rechne ${m*t/10} : ${m} und häng die Null wieder an${z>1?`. Dann mal ${z}`:""}.`:`Erst durch ${m} teilen${z>1?`, dann mal ${z}`:""}.`,{ein:e0,falle:z>1?{[t]:`Das ist erst ${BZ(1,m)}. Jetzt noch mal ${z}.`}:{}});},
-"r-bruchplus":n=>{let a,m,c,k,pl,z,N;do{pl=Math.random()<.5;if(n<3){m=k=r(4,12);a=r(1,m-1);c=r(1,m-1);}else if(n<5){m=r(2,8);k=m*r(2,4);a=r(1,m-1);c=r(1,k-1);if(Math.random()<.5)[a,m,c,k]=[c,k,a,m];}else{[a,m]=echt(2,7);[c,k]=echt(2,9);}N=kgv(m,k);z=a*N/m+(pl?1:-1)*c*N/k;}while(z<=0||z>=N||N>60||n>2&&(ggt(a,m)>1||ggt(c,k)>1)||n>4&&m===k);
+"r-bruchplus":n=>{let a,m,c,k,pl,z,N;do{pl=Math.random()<.5;if(n<3){m=k=r(4,12);a=r(1,m-1);c=r(1,m-1);}else if(n<4){m=r(2,8);k=m*r(2,4);a=r(1,m-1);c=r(1,k-1);if(Math.random()<.5)[a,m,c,k]=[c,k,a,m];}else if(n<5){[a,m]=echt(2,6);[c,k]=echt(2,6);}else{[a,m]=echt(2,7);[c,k]=echt(2,9);}N=kgv(m,k);z=a*N/m+(pl?1:-1)*c*N/k;}while(z<=0||z>=N||N>60||n>2&&(ggt(a,m)>1||ggt(c,k)>1)||n>3&&(m===k||m%k===0||k%m===0));
   const u=pl?"+":"−",A1=a*N/m,C1=c*N/k;return M("r-bruchplus",KU,`${BZ(a,m)} ${u} ${BZ(c,k)} =`,bz(z,N),(m===k?`${a} ${u} ${c} = ${z}, also `:`${BZ(A1,N)} ${u} ${BZ(C1,N)} = `)+gek(z,N),m===k?"Unten bleibt die Zahl gleich. Rechne nur oben.":`Mach zuerst beide Nenner gleich, zum Beispiel ${N}.`);},
 "r-bruchmal":n=>{if(n<3){let z,m,k;do{[z,m]=echt(4,15);k=r(2,6);}while(z*k>=m);return M("r-bruchmal",KU,`${k} · ${BZ(z,m)} =`,bz(z*k,m),`${k} · ${z} = ${z*k}, also ${gek(z*k,m)}`,`Nimm nur oben mal: ${k} · ${z}. Unten bleibt ${m}.`);}
   if(n<5){const [a,m]=echt(2,9),[c,k]=echt(2,9);return M("r-bruchmal",KU,`${BZ(a,m)} · ${BZ(c,k)} =`,bz(a*c,m*k),`${a} · ${c} = ${a*c} und ${m} · ${k} = ${m*k}, also ${gek(a*c,m*k)}`,"Oben mal oben, unten mal unten.");}
   let z,m,k;do{[z,m]=echt(2,9);k=r(3,9);}while(z*k<m||z*k%m===0);const g=Math.floor(z*k/m);return M("r-bruchmal","Schreibe als gemischte Zahl und kürze.",`${k} · ${BZ(z,m)} =`,gz(g,z*k-g*m,m),`${BZ(z*k,m)} = ${g}${kB(z*k-g*m,m)}`,`Oben mal ${k}. Dann: Wie oft passt die ${m} ganz hinein?`);},
-"r-bruchdurch":n=>{if(n<3){let t,k;do{t=r(1,5);k=r(2,5);}while(t*k>16);const m=eins([7,11,13,17,19].filter(p=>p>t*k));return M("r-bruchdurch",KU,`${BZ(t*k,m)} : ${k} =`,bz(t,m),`${t*k} : ${k} = ${t}, unten bleibt ${m}`,`Teile nur oben: ${t*k} : ${k}.`);}
-  if(n<4){let z,m,k;do{[z,m]=echt(3,9);k=r(2,6);}while(z%k===0);return M("r-bruchdurch",KU,`${BZ(z,m)} : ${k} =`,bz(z,m*k),`${m} · ${k} = ${m*k}, also ${gek(z,m*k)}`,`Oben lässt es sich nicht teilen. Nimm unten mal ${k}.`);}
-  let a,m,c,k;do{[a,m]=echt(2,9);[c,k]=echt(2,9);}while(a*k>=m*c);return M("r-bruchdurch",KU,`${BZ(a,m)} : ${BZ(c,k)} =`,bz(a*k,m*c),`${BZ(a,m)} · ${BZ(k,c)} = ${gek(a*k,m*c)}`,`Dreh den zweiten Bruch um und nimm mal: ${BZ(a,m)} · ${BZ(k,c)}.`);},
+"r-bruchdurch":n=>{if(n<3&&Math.random()<.5){let t,k;do{t=r(1,5);k=r(2,5);}while(t*k>16);const m=eins([7,11,13,17,19].filter(p=>p>t*k));return M("r-bruchdurch",KU,`${BZ(t*k,m)} : ${k} =`,bz(t,m),`${t*k} : ${k} = ${t}, unten bleibt ${m}`,`Teile nur oben: ${t*k} : ${k}.`);}
+  if(n<3){let z,m,k;do{[z,m]=echt(3,9);k=r(2,6);}while(z%k===0);return M("r-bruchdurch",KU,`${BZ(z,m)} : ${k} =`,bz(z,m*k),`${m} · ${k} = ${m*k}, also ${gek(z,m*k)}`,`Oben lässt es sich nicht teilen. Nimm unten mal ${k}.`);}
+  if(n===5&&Math.random()<.4){let g,c,k;do{g=r(2,6);[c,k]=echt(2,7);}while(g*k>60||g*k%c===0);return M("r-bruchdurch",KU,`${g} : ${BZ(c,k)} =`,bz(g*k,c),`${g} · ${BZ(k,c)} = ${gek(g*k,c)}`,`Dreh den Bruch um und nimm mal: ${g} · ${BZ(k,c)}.`);}
+  let a,m,c,k;do{[a,m]=echt(2,n<4?6:9);[c,k]=echt(2,n<4?6:9);}while(n<5&&a*k>=m*c||(a*k)%(m*c)===0||m*c>81);return M("r-bruchdurch",KU,`${BZ(a,m)} : ${BZ(c,k)} =`,bz(a*k,m*c),`${BZ(a,m)} · ${BZ(k,c)} = ${gek(a*k,m*c)}`,`Dreh den zweiten Bruch um (Kehrwert) und nimm mal: ${BZ(a,m)} · ${BZ(k,c)}.`);},
 "r-gemischt":n=>{let g,h,a,m,c,k,pl,N,z,G;do{pl=n<3||Math.random()<.6;g=r(pl?1:4,pl?5:8);h=r(1,3);if(n<3){m=k=r(3,9);a=r(1,m-1);c=r(1,m-1);}else{[a,m]=echt(2,6);[c,k]=n<4?[r(1,m),m*2]:echt(2,6);}N=kgv(m,k);z=a*N/m+(pl?1:-1)*c*N/k;G=pl?g+h:g-h;if(n>4){if(z>N){z-=N;G++;}else if(z<0){z+=N;G--;}}}while(z<=0||z>=N||G<1||N>36||ggt(a,m)>1||ggt(c,k)>1);
   const u=pl?"+":"−";return M("r-gemischt",KU,`${g}${BZ(a,m)} ${u} ${h}${BZ(c,k)} =`,gz(G,z,N),(m===k?"":`${g}${BZ(a*N/m,N)} ${u} ${h}${BZ(c*N/k,N)} = `)+`${G}${BZ(z,N)}`+(kurz(z,N)[1]<N?` = ${G}${kB(z,N)}`:""),m===k?"Rechne Ganze und Brüche getrennt.":`Mach zuerst beide Nenner gleich: ${N}. Dann Ganze und Brüche getrennt.`);},
 "r-kommabruch":n=>{if(Math.random()<.5){const w=eins([[50,25,75,10,30,70],[20,40,60,80,90],[15,35,45,5,55,85],[12.5,37.5,62.5,87.5],[12.5,37.5,62.5,87.5,24,36]][n-1]),N=w%1?1000:w%10?100:10,z=w*N/100;return M("r-kommabruch","Schreibe als Bruch und kürze.",`${km(w/100)} =`,bz(z,N),gek(z,N),`Schreib erst ${BZ(z,N)}. Dann kürzen.`);}
@@ -89,19 +90,22 @@ window.uebenSeite=function(){const p=ich();
  <p class="leise" style="margin-top:18px">Andere Themen wählst du in den Einstellungen.</p>`;scrollTo(0,0);};
 
 function neueAufgabe(){const T=TEIL[U.teil],s=U.stufe;let a,i=0;do{a=T.stufen[s-1]();}while(++i<40&&U.war.has(a.l));U.war.add(a.l);return a;}
-function zeige(){const a=U.a=neueAufgabe();U.versuch=0;U.fertig=false;U.aktiv=0;
+function zeige(){const a=U.a=neueAufgabe();U.versuch=0;U.fertig=false;U.aktiv=0;U.zw=["","","",""];U.aktivZw=null;
+ const mitZw=U.stufe>=3&&a.mix&&/\[/.test(a.formel)&&(a.ant.art==="bruch"||a.ant.art==="gem");
+ const zop=/ : | · /.test(a.formel)?"·":/ − /.test(a.formel)?"−":"+";
+ const zf=i=>`<button class="feld" data-zw="${i}"></button>`;
  const art=a.wahl?"wahl":a.ant.art;U.f=art==="wahl"?[]:Array({zahl:1,bruch:2,gem:3}[art]).fill("");
  const feld=i=>`<button class="feld" data-feld="${i}"></button>`;
  const eingabe=art==="zahl"?feld(0):art==="bruch"?`<span class="brIn">${feld(0)}<i></i>${feld(1)}</span>`:art==="gem"?`<span class="gemIn">${feld(0)}<span class="brIn">${feld(1)}<i></i>${feld(2)}</span></span>`:"";
  app.innerHTML=`<div class="rkopf"><button class="still zurueck" data-a="uAbbruch">‹ Beenden</button><span>${U.i+1} von ${U.n}</span></div>
  <div class="balken"><i style="width:${100*U.i/U.n}%"></i></div>
- <div class="aufgabe"><div class="satz">${bruchHTML(a.wahl?a.frage:a.satz)}</div>${a.wahl?"":`<div class="formel">${bruchHTML(a.formel)}</div><div class="eingabe">${eingabe}${a.ein?`<span class="einheit">${a.ein}</span>`:""}</div>`}<div id="rueck" class="rueck"></div></div>
+ <div class="aufgabe"><div class="satz">${bruchHTML(a.wahl?a.frage:a.satz)}</div>${a.wahl?"":`<div class="formel">${bruchHTML(a.formel)}</div>${mitZw?`<div class="zwisch" id="zwisch" hidden><span class="brIn">${zf(0)}<i></i>${zf(1)}</span><b>${zop}</b><span class="brIn">${zf(2)}<i></i>${zf(3)}</span><b>=</b></div>`:""}<div class="eingabe">${eingabe}${a.ein?`<span class="einheit">${a.ein}</span>`:""}</div>`}<div id="rueck" class="rueck"></div></div>
  ${a.wahl?`<div class="optionen" id="tasten">${misch2([a.richtig,...a.falsch]).map(o=>`<button data-opt="${encodeURIComponent(o)}">${bruchHTML(o)}</button>`).join("")}</div><div class="unten"><button class="still" data-a="uTipp" disabled>Tipp</button><button class="still" data-a="uZettel">Schmierzettel</button></div>`:
  `<div class="tasten" id="tasten">${[1,2,3,4,5,6,7,8,9].map(z=>`<button data-uz="${z}">${z}</button>`).join("")}<button data-uz="weg" aria-label="Löschen">⌫</button><button data-uz="0">0</button><button data-uz="ok" class="ok" id="okTaste" aria-label="Prüfen">✓</button></div>
- <div class="unten"><button class="still" data-a="uTipp">Tipp</button><button class="still" data-a="uZettel">Schmierzettel</button></div>`}
+ <div class="unten${mitZw?" drei":""}"><button class="still" data-a="uTipp">Tipp</button>${mitZw?`<button class="still" data-a="uZw">Zwischen&shy;schritte</button>`:""}<button class="still" data-a="uZettel">Schmierzettel</button></div>`}
  <div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-a="uLeeren">Zettel leeren</button></div>`;
  felder();window.zettelAn&&zettelAn();}
-function felder(){document.querySelectorAll("[data-feld]").forEach((b,i)=>{b.textContent=U.f[i]||"";b.classList.toggle("akt",i===U.aktiv&&!U.fertig);});}
+function felder(){document.querySelectorAll("[data-feld]").forEach((b,i)=>{b.textContent=U.f[i]||"";b.classList.toggle("akt",U.aktivZw===null&&i===U.aktiv&&!U.fertig);});document.querySelectorAll("[data-zw]").forEach((b,i)=>{b.textContent=U.zw[i]||"";b.classList.toggle("akt",U.aktivZw===i&&!U.fertig);});}
 function fertig(){U.fertig=true;felder();const t=document.getElementById("tasten");t.classList.add("fertig");
  const o=document.getElementById("okTaste");if(o){o.textContent="Weiter";o.dataset.uz="";o.dataset.a="uWeiter";}
  else{const u=document.querySelector(".unten");u.innerHTML=`<button class="knopf" data-a="uWeiter" style="grid-column:1/3;margin:0">Weiter</button>`;}}
@@ -136,9 +140,13 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
  if(d.a==="uListe")return uebenSeite();
  if(d.a==="uAbbruch"){if(U&&U.i>0&&!confirm("Runde beenden? Diese Runde wird nicht gezählt."))return;U=null;return uebenSeite();}
  if(!U||U.nur)return;
- if(d.feld!==undefined&&!U.fertig){U.aktiv=+d.feld;return felder();}
- if(d.uz){if(U.fertig)return;if(d.uz==="ok"){const leer=U.f.findIndex(x=>x==="");if(leer>=0&&U.f[U.aktiv]!==""){U.aktiv=leer;return felder();}return pruefen();}
-   if(d.uz==="weg")U.f[U.aktiv]=U.f[U.aktiv].slice(0,-1);else if(U.f[U.aktiv].length<5)U.f[U.aktiv]=(U.f[U.aktiv]==="0"?"":U.f[U.aktiv])+d.uz;return felder();}
+ if(d.feld!==undefined&&!U.fertig){U.aktiv=+d.feld;U.aktivZw=null;return felder();}
+ if(d.zw!==undefined&&!U.fertig){U.aktivZw=+d.zw;return felder();}
+ if(d.a==="uZw"){const z=document.getElementById("zwisch");z.hidden=!z.hidden;document.querySelector(".aufgabe").classList.toggle("mitZw",!z.hidden);if(!z.hidden){U.aktivZw=0;}else U.aktivZw=null;felder();return;}
+ if(d.uz){if(U.fertig)return;if(d.uz==="ok"&&U.aktivZw!==null){const l=U.zw.findIndex((x,i)=>x===""&&i>U.aktivZw);if(l>=0){U.aktivZw=l;return felder();}U.aktivZw=null;const leer0=U.f.findIndex(x=>x==="");U.aktiv=leer0>=0?leer0:0;return felder();}
+   if(d.uz==="ok"){const leer=U.f.findIndex(x=>x==="");if(leer>=0&&U.f[U.aktiv]!==""){U.aktiv=leer;return felder();}return pruefen();}
+   const L=U.aktivZw!==null?U.zw:U.f,ix=U.aktivZw!==null?U.aktivZw:U.aktiv;
+   if(d.uz==="weg")L[ix]=L[ix].slice(0,-1);else if(L[ix].length<5)L[ix]=(L[ix]==="0"?"":L[ix])+d.uz;return felder();}
  if(d.opt!==undefined){if(U.fertig)return;const o=decodeURIComponent(d.opt);if(o===U.a.richtig){b.classList.add("gutOpt");return richtig();}b.disabled=true;b.classList.add("falschOpt");return falsch(U.versuch===0?U.a.warum:null);}
  if(d.a==="uWeiter"){U.i++;return U.i<U.n?zeige():ende();}
  if(d.a==="uTipp"){if(U.fertig)return;document.getElementById("rueck").innerHTML=`<b>Tipp:</b> ${bruchHTML(U.a.tipp||U.a.warum||"")}`;return;}
@@ -148,8 +156,9 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
 document.addEventListener("keydown",e=>{if(!U||U.nur||!document.getElementById("tasten"))return;
  if(U.fertig){if(e.key==="Enter"){U.i++;U.i<U.n?zeige():ende();}return;}
  if(U.a.wahl)return;
- if(/^[0-9]$/.test(e.key)){if(U.f[U.aktiv].length<5)U.f[U.aktiv]=(U.f[U.aktiv]==="0"?"":U.f[U.aktiv])+e.key;felder();}
- else if(e.key==="Backspace"){U.f[U.aktiv]=U.f[U.aktiv].slice(0,-1);felder();}
+ const L=U.aktivZw!==null?U.zw:U.f,ix=U.aktivZw!==null?U.aktivZw:U.aktiv;
+ if(/^[0-9]$/.test(e.key)){if(L[ix].length<5)L[ix]=(L[ix]==="0"?"":L[ix])+e.key;felder();}
+ else if(e.key==="Backspace"){L[ix]=L[ix].slice(0,-1);felder();}
  else if(e.key==="Tab"||e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();U.aktiv=(U.aktiv+1)%U.f.length;felder();}
  else if(e.key==="Enter"){const leer=U.f.findIndex(x=>x==="");if(leer>=0){U.aktiv=leer;felder();}else pruefen();}});
 })();
