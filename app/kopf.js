@@ -78,6 +78,7 @@ function start(){const a=wahl(ich()).auswahl,liste=[],war=new Set();let n=0;
  R={liste,i:0,richtig:0,sterne:[],fehler:{},eingabe:"",versuch:0};zeigeAufgabe();}
 
 /* Schmierzettel */
+window.zettelAn=zettelAn;
 function zettelAn(){const c=document.getElementById("blatt");if(!c)return;let malt=false,px,py;
  const groesse=()=>{const w=c.parentElement.clientWidth||340;c.width=w*2;c.height=500;c.style.height="250px";const g=c.getContext("2d");g.scale(2,2);g.lineWidth=2.4;g.lineCap="round";g.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--text").trim();};
  c._groesse=groesse;

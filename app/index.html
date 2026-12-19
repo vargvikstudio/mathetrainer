@@ -91,6 +91,26 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .zahnrad svg{width:34px;height:34px;color:var(--text)}
 .recht{display:flex;justify-content:center;gap:18px;margin-top:10px;font-size:.85rem}
 .recht button{border:0;background:none;color:var(--leise);font:inherit;text-decoration:underline;cursor:pointer;padding:6px}
+.satz{font-size:1rem;color:var(--leise);margin-bottom:8px}
+.br{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .08em}
+.br>span:first-child{border-bottom:.08em solid currentColor;padding:0 .12em}
+.br>span{font-size:.82em}
+.formel .br>span{font-size:.75em}
+.eingabe{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.feld{min-width:84px;min-height:52px;border:3px solid var(--linie);border-radius:12px;background:var(--feld);color:var(--text);font:inherit;font-size:1.7rem;font-weight:700;cursor:pointer;padding:0 8px}
+.feld.akt{border-color:var(--haupt)}
+.brIn{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.brIn i{display:block;width:96px;height:4px;border-radius:2px;background:var(--text)}
+.brIn .feld{min-height:46px;font-size:1.4rem}
+.gemIn{display:inline-flex;align-items:center;gap:8px}
+.einheit{font-size:1.3rem;font-weight:700}
+.optionen{display:grid;gap:10px;margin-top:14px;min-height:262px;align-content:start}
+.optionen button{min-height:76px;border:2px solid var(--linie);border-radius:16px;background:var(--karte);color:var(--text);font:inherit;font-size:1.6rem;font-weight:700;cursor:pointer}
+.optionen button.gutOpt{border-color:var(--haupt);border-width:4px}
+.optionen button.falschOpt{opacity:.45}
+.optionen.fertig button{pointer-events:none}
+.teil{display:flex;justify-content:space-between;align-items:center}
+.stufe{font-size:1.1rem;letter-spacing:.1em}.voll{color:var(--akzent)}.leer{color:var(--linie)}
 .meldung{background:var(--karte);border-left:5px solid var(--hinweis);border-radius:12px;padding:10px 14px;margin:12px 0}
 </style>
 </head>
@@ -213,6 +233,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
   if(d.a==="zurueckMenue"){D.aktiv=D.zuletzt;sichere();return zeige();}
   if(d.seite==="einstellungen")return einstellungen();
   if(d.seite==="kopf")return kopfSeite();
+  if(d.seite==="ueben")return uebenSeite();
   if(d.seite==="wer"){D.zuletzt=D.aktiv;D.aktiv=null;sichere();return zeige();}
   if(d.seite){return baldSeite({lektionen:"Lektionen",ueben:"Üben",kopf:"Kopfrechnen",mix:"Mathe-Mix",feedback:"Feedback"}[d.seite]);}
   if(d.pfarbe){p.farbe=d.pfarbe;sichere();farbe(p.farbe);return einstellungen();}
@@ -244,5 +265,6 @@ app.addEventListener("change",e=>{if(e.target.id!=="datei")return;const f=e.targ
 zeige();
 </script>
 <script src="kopf.js"></script>
+<script src="ueben.js"></script>
 </body>
 </html>
