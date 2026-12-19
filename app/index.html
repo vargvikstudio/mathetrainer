@@ -50,6 +50,11 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .logo{width:72px;height:auto;display:block;margin:0 auto}
 .gruss{display:flex;justify-content:center;gap:6px;margin:10px 0}
 .gruss img{height:120px;width:auto}
+.banner{position:relative;height:clamp(118px,36vw,170px);border:3px solid var(--haupt);border-radius:18px;background:var(--grund);overflow:hidden;margin:4px 0 14px}
+.banner .titel{position:absolute;inset:0;display:grid;place-items:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:var(--haupt);font-size:clamp(.85rem,4.2vw,1.35rem);padding:0 31%;text-align:center;z-index:1}
+.banner img{position:absolute;bottom:0;height:100%;width:auto;z-index:2}
+.banner .li{left:-9%}
+.banner .re{right:-3%;transform:scaleX(-1)}
 .kopf{text-align:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--haupt);font-size:1.15rem;margin:2px 0 8px}
 .fuss{display:flex;align-items:center;justify-content:center;gap:8px;margin:36px 0 0;color:var(--leise);font-family:"Tektur",system-ui,sans-serif;font-weight:500;letter-spacing:.22em;font-size:.9rem}
 .fuss img{width:30px;height:auto}
@@ -124,6 +129,7 @@ function zeige(){
 }
 const farbKnoepfe=(attr,akt)=>`<div class="farbwahl">${FARBEN.map(([id,n,m])=>`<button data-${attr}="${id}" aria-pressed="${akt===id}" style="background:${m[0]};color:${m[1]};border-color:${m[1]}"><span>${n}</span><span class="haken">${akt===id?"✓":`<span class="muster">${m.slice(1).map(c=>`<i style="background:${c}"></i>`).join("")}</span>`}</span></button>`).join("")}</div>`;
 const fuss=()=>`<div class="fuss"><img src="logo.svg" alt=""><span>VARGVIK</span></div><div class="recht"><button data-recht="impressum">Impressum</button><button data-recht="datenschutz">Datenschutz</button></div>`;
+const banner=p=>{const [a,b]=p.figuren;const im=(id,cl)=>{const f=FIGUREN.find(x=>x.id===id);return f&&f.bild?`<img class="${cl}" src="figuren/banner-${id}.webp" alt="${f.name}">`:"";};return `<div class="banner">${im(a,"li")}<div class="titel">Mathetrainer</div>${im(b,"re")}</div>`;};
 const kopf=()=>`<div class="kopf">Mathetrainer</div>`;
 const zurueckK=()=>E&&E.aendern?`<button class="still zurueck" data-a="zurueckE">‹ Einstellungen</button>`:`<button class="still zurueck" data-a="schrittZurueck">‹ Zurück</button>`;
 function punkte(n){return `<div class="punkte">${[1,2,3,4,5,6].map(i=>`<i class="${i<=n?"an":""}"></i>`).join("")}</div>`;}
@@ -162,7 +168,7 @@ function einrichtung(){
 function werUebt(){const z=D.personen.find(p=>p.id===D.zuletzt);farbe(z?z.farbe:"wald");app.innerHTML=`${z?`<button class="still zurueck" data-a="zurueckMenue">‹ Menü</button>`:""}${kopf()}<h1>Wer übt heute?</h1>${D.personen.map(p=>`<button class="karte" data-person="${p.id}"><b>${esc(p.name)}</b><span>${p.themen.length} ${p.themen.length===1?"Thema":"Themen"}</span></button>`).join("")}<button class="still" data-a="neu">Neue Person</button><p class="leise">Jede Person hat ihren eigenen Stand, ihre Themen, Farben und Begleiter.</p>${fuss()}`;}
 
 function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.floor(Math.random()*p.figuren.length)]);const k=([id,n,t])=>`<button class="karte" data-seite="${id}"><b>${n}</b><span>${t}</span></button>`;
-  app.innerHTML=`${kopf()}${f&&f.bild?`<img class="begleiter" src="${f.bild}" alt="${f.name}">`:""}
+  app.innerHTML=`${banner(p)}
   <h1 style="text-align:center">Hallo, ${esc(p.name)}!</h1>
   <p class="leise" style="text-align:center">Was möchtest du heute machen?</p>
   ${[["lektionen","Lektionen","Neues Schritt für Schritt lernen"],["ueben","Üben","Deine Themen trainieren"],["kopf","Kopfrechnen","Plus, Minus, Mal, Geteilt, Ketten"],["mix","Mathe-Mix","Gemischt aus dem, was du schon gelernt hast"]].map(k).join("")}
