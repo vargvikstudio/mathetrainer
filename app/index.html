@@ -132,7 +132,7 @@ function einrichtung(){
     <p>So startet er wie eine App, und dein Stand ist dort sicher aufgehoben.</p>
     ${(istIOS?[IOS_TXT,ANDROID_TXT]:[ANDROID_TXT,IOS_TXT]).join("")}
     <p class="leise">Wichtig auf dem iPhone: Browser und Startbildschirm speichern getrennt. Wer im Browser übt, findet den Stand in der App nicht wieder.</p>
-    <button class="still" data-a="weiter">Trotzdem im Browser weiter</button>${fuss()}`;}
+    <button class="still" data-a="weiter">Trotzdem im Browser weiter</button>`;}
   else if(s===1){h=`${punkte(1)}<div class="gruss">${FIGUREN.filter(f=>f.bild).map(f=>`<img src="${f.bild}" alt="${f.name}">`).join("")}</div>
     <h1>Hallo!</h1><p>Schön, dass du da bist. Bevor es losgeht, kurz das Wichtigste:</p>
     <div class="hinweise"><ul>
@@ -140,7 +140,7 @@ function einrichtung(){
       <li>Löschst du das Symbol oder die Browserdaten, ist der Stand weg. Dagegen hilft „Stand sichern“ in den Einstellungen.</li>
     </ul></div>
     <p class="leise" style="margin-top:14px">Und ganz ehrlich: Nichts ist perfekt. Auch hier kann sich mal ein Fehler verstecken. Wenn du einen findest, sag uns Bescheid, über „Feedback“ im Menü.</p>
-    <button class="knopf" data-a="weiter">Verstanden</button>${fuss()}`;}
+    <button class="knopf" data-a="weiter">Verstanden</button>`;}
   if(E.schritt===3){h=`${D.personen.length?"":zurueckK()}${punkte(2)}<h1>Wie sollen wir dich nennen?</h1>
     <input type="text" id="name" maxlength="20" autocomplete="off" value="${esc(E.name)}" placeholder="Name">
     <button class="knopf" data-a="name">Weiter</button>${D.personen.length?`<button class="still" data-a="abbrechen">Abbrechen</button>`:""}`;}
@@ -179,7 +179,7 @@ function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurue
   <h2>Stand sichern</h2><p class="leise">Speichert deinen Stand als Datei. Damit kannst du ihn auf einem anderen Gerät oder nach dem Löschen wieder laden.</p>
   <button class="still" data-a="sichern">Stand sichern</button><button class="still" data-a="laden">Stand laden</button><input type="file" id="datei" accept=".json,application/json" hidden>
   <h2>Personen</h2><p class="leise">Du kannst weitere Personen anlegen, zum Beispiel für Geschwister. Jede hat ihren eigenen Stand.</p><button class="still" data-a="neu">Person hinzufügen</button>${D.personen.length>1?`<button class="still" data-a="wechseln">Person wechseln</button>`:""}<button class="still" data-a="loeschen">${esc(p.name)} löschen</button>
-  <h2>Hinweise</h2><button class="still" data-a="hinweise">Hinweise ansehen</button><button class="still" data-a="startanleitung">Startanleitung ansehen</button>${fuss()}`;scrollTo(0,0);}
+  <h2>Hinweise</h2><button class="still" data-a="hinweise">Hinweise ansehen</button><button class="still" data-a="startanleitung">Startanleitung ansehen</button>`;scrollTo(0,0);}
 
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,p=ich();
   if(d.recht){app.innerHTML=`<button class="still zurueck" data-a="${E?"rechtZurueck":"menue"}">‹ Zurück</button><h1>${d.recht==="impressum"?"Impressum":"Datenschutz"}</h1><div class="meldung">Wird gerade erstellt.</div>${d.recht==="datenschutz"?`<p>Kurz vorab: Der Mathetrainer speichert alles nur auf deinem Gerät. Es gibt keine Anmeldung, und die App verschickt keine Daten.</p>`:""}`;scrollTo(0,0);return;}

@@ -42,14 +42,14 @@ function aufgabe(a){const op=eins(a.arten),[f,e,w,t]=KG[op](a.bis);return {op,f,
 
 window.kopfSeite=function(){const p=ich(),k=wahl(p),a=k.auswahl;
  const kn=(attr,v,an,txt)=>`<button data-${attr}="${v}" aria-pressed="${an}">${txt}</button>`;
- app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button>${kopf()}<h1>Kopfrechnen</h1>
+ app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Kopfrechnen</h1>
  <p class="leise">Such dir aus, was du rechnen möchtest. Der Schmierzettel ist erlaubt.</p>
  <h2>Was möchtest du rechnen?</h2><div class="wahl">${ARTEN.map(([id,n])=>kn("kart",id,a.arten.includes(id),n)).join("")}</div>
  <p class="leise">Mehrere gehen auch. Ketten sind 3 oder 4 Zahlen mit Plus und Minus.</p>
  <h2>Zahlen bis</h2><div class="wahl vier">${RAUM.map(z=>kn("kbis",z,a.bis===z,tzk(z))).join("")}</div>
  <h2>Wie viele Aufgaben?</h2><div class="wahl drei">${LAENGE.map(z=>kn("kn",z,a.n===z,z)).join("")}</div>
  <button class="knopf" data-a="kLos"${a.arten.length?"":" disabled"}>Los geht's</button>
- ${k.runden?`<p class="leise" style="text-align:center;margin-top:12px">Schon ${k.runden} ${k.runden===1?"Runde":"Runden"} geschafft.</p>`:""}${fuss()}`;scrollTo(0,0);};
+ ${k.runden?`<p class="leise" style="text-align:center;margin-top:12px">Schon ${k.runden} ${k.runden===1?"Runde":"Runden"} geschafft.</p>`:""}`;scrollTo(0,0);};
 
 function zeigeAufgabe(){const A=R.liste[R.i];R.eingabe="";R.versuch=0;R.tippOffen=false;
  app.innerHTML=`<div class="rkopf"><button class="still zurueck" data-a="kAbbruch">‹ Beenden</button><span>${R.i+1} von ${R.liste.length}</span></div>
@@ -71,9 +71,9 @@ function fertigTasten(){document.getElementById("tasten").classList.add("aus");}
 function ende(){const p=ich(),k=wahl(p);k.runden++;R.liste.forEach(A=>{const s=k.arten[A.op]||(k.arten[A.op]={gerechnet:0});s.gerechnet++;});sichere();
  const f=FIGUREN.find(x=>x.id===eins(p.figuren));const n=R.liste.length,ok=R.richtig;
  const satz=ok===n?"Alles beim ersten Versuch. Stark!":ok>=n*.7?"Richtig gut gerechnet!":ok>=n*.4?"Gut dran geblieben. Weiter so!":"Jede Runde macht dich schneller. Bleib dran!";
- app.innerHTML=`${kopf()}${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Runde geschafft!</h1>
+ app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Runde geschafft!</h1>
  <p style="text-align:center"><b>${ok} von ${n}</b> beim ersten Versuch richtig.</p><p class="leise" style="text-align:center">${satz}</p>
- <button class="knopf" data-a="kNochmal">Noch eine Runde</button><button class="still" data-a="kAuswahl">Andere Auswahl</button><button class="still" data-a="menue">Zum Menü</button>${fuss()}`;R=null;scrollTo(0,0);}
+ <button class="knopf" data-a="kNochmal">Noch eine Runde</button><button class="still" data-a="kAuswahl">Andere Auswahl</button><button class="still" data-a="menue">Zum Menü</button>`;R=null;scrollTo(0,0);}
 function start(){const a=wahl(ich()).auswahl,liste=[],war=new Set();let n=0;
  while(liste.length<a.n&&n<a.n*30){n++;const A=aufgabe(a);if(war.has(A.f))continue;war.add(A.f);liste.push(A);}
  R={liste,i:0,richtig:0,sterne:[],fehler:{},eingabe:"",versuch:0};zeigeAufgabe();}
