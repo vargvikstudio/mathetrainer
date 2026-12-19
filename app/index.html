@@ -30,7 +30,10 @@ p{margin:6px 0}
 .zurueck{width:auto;display:inline-block;padding:0 16px;margin:0 0 6px}
 .karte{display:block;width:100%;text-align:left;background:var(--karte);border:2px solid transparent;border-radius:18px;padding:14px 16px;margin:10px 0;color:var(--text);font:inherit;cursor:pointer}
 .karte b{display:block;font-size:1.15rem}
-.gruppe{border:3px solid var(--haupt);border-radius:18px;background:var(--grund);overflow:hidden;padding:16px 14px 0;margin:6px 0 16px}.gruppe img{display:block;width:100%;height:auto}
+.gruppe{position:relative;border:3px solid var(--haupt);border-radius:18px;background:var(--grund);overflow:hidden;padding:0 14px 10px;margin:6px 0 16px}
+.gruppe .gtitel{font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;color:var(--haupt);text-align:center;font-size:clamp(1rem,5vw,1.5rem);padding:20px 0 14px}
+.gruppe img{position:relative;z-index:1;display:block;width:100%;height:auto}
+.gruppe i{position:absolute;left:0;right:0;bottom:0;height:34px;background:radial-gradient(ellipse 46% 55% at 50% 38%,rgba(0,0,0,.22),transparent 70%),var(--karte);border-top:2px solid var(--linie)}
 .karte.tag{border-color:var(--akzent)}.karte.tag.erledigt{border-color:transparent;opacity:.75}
 .profil{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--card);border:2px solid currentColor;padding:0}.profil svg{width:76%;height:76%}
 .karte.mitSym{display:flex;align-items:center;gap:14px}
@@ -177,15 +180,15 @@ const kopf=()=>`<div class="kopf">Mathetrainer</div>`;
 const zurueckK=()=>E&&E.aendern?`<button class="still zurueck" data-a="zurueckE">‹ Einstellungen</button>`:`<button class="still zurueck" data-a="schrittZurueck">‹ Zurück</button>`;
 function punkte(n){return `<div class="punkte">${[1,2,3,4,5,6].map(i=>`<i class="${i<=n?"an":""}"></i>`).join("")}</div>`;}
 
-const GRUPPE=`<div class="gruppe"><img src="figuren/gruppe.webp" alt="Vektor, Zack, Elli und Prisma"></div>`;
+const GRUPPE=`<div class="gruppe"><div class="gtitel">Mathetrainer</div><img src="figuren/gruppe.webp" alt="Vektor, Zack, Elli und Prisma"><i></i></div>`;
 function einrichtung(){
   farbe(E.farbe);const s=E.schritt;let h="";
-  if(s===0){h=`${kopf()}${GRUPPE}
+  if(s===0){h=`${GRUPPE}
     <h1>Leg den Mathetrainer auf deinen Startbildschirm</h1>
     <p>So startet er wie eine App, und dein Stand ist dort sicher aufgehoben.</p>
     ${(istIOS?[IOS_TXT,ANDROID_TXT]:[ANDROID_TXT,IOS_TXT]).join("")}
     <p class="leise">Wichtig auf dem iPhone: Browser und Startbildschirm speichern getrennt. Wer im Browser übt, findet den Stand in der App nicht wieder.</p>
-    <button class="still" data-a="weiter">Trotzdem im Browser weiter</button>`;}
+    <button class="still" data-a="weiter">Trotzdem im Browser weiter</button>${fuss()}`;}
   else if(s===1){h=`${punkte(1)}${GRUPPE}
     <h1>Hallo!</h1><p>Schön, dass du da bist. Bevor es losgeht, kurz das Wichtigste:</p>
     <div class="hinweise"><ul>
@@ -193,7 +196,7 @@ function einrichtung(){
       <li>Löschst du das Symbol oder die Browserdaten, ist der Stand weg. Dagegen hilft „Stand sichern“ in den Einstellungen.</li>
     </ul></div>
     <p class="leise" style="margin-top:14px">Und ganz ehrlich: Nichts ist perfekt. Auch hier kann sich mal ein Fehler verstecken. Wenn du einen findest, sag uns Bescheid, über „Feedback“ im Menü.</p>
-    <button class="knopf" data-a="weiter">Verstanden</button>`;}
+    <button class="knopf" data-a="weiter">Verstanden</button>${fuss()}`;}
   if(E.schritt===3){h=`${D.personen.length?"":zurueckK()}${punkte(2)}<h1>Wie sollen wir dich nennen?</h1>
     <input type="text" id="name" maxlength="20" autocomplete="off" value="${esc(E.name)}" placeholder="Name">
     <p class="leise" style="margin:14px 0 0">Such dir ein Symbol aus.</p>${symWahl(E.symbol)}
