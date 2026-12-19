@@ -30,6 +30,7 @@ p{margin:6px 0}
 .zurueck{width:auto;display:inline-block;padding:0 16px;margin:0 0 6px}
 .karte{display:block;width:100%;text-align:left;background:var(--karte);border:2px solid transparent;border-radius:18px;padding:14px 16px;margin:10px 0;color:var(--text);font:inherit;cursor:pointer}
 .karte b{display:block;font-size:1.15rem}
+.gruppe{border:3px solid var(--haupt);border-radius:18px;background:var(--grund);overflow:hidden;padding:16px 14px 0;margin:6px 0 16px}.gruppe img{display:block;width:100%;height:auto}
 .karte.tag{border-color:var(--akzent)}.karte.tag.erledigt{border-color:transparent;opacity:.75}
 .profil{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--card);border:2px solid currentColor;padding:0}.profil svg{width:76%;height:76%}
 .karte.mitSym{display:flex;align-items:center;gap:14px}
@@ -55,8 +56,6 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .muster{display:flex;gap:4px;margin-top:6px;justify-content:center}
 .muster i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
 .logo{width:72px;height:auto;display:block;margin:0 auto}
-.gruss{display:flex;justify-content:center;gap:6px;margin:10px 0}
-.gruss img{height:120px;width:auto}
 .banner{position:relative;height:clamp(118px,36vw,170px);border:3px solid var(--haupt);border-radius:18px;background:var(--grund);overflow:hidden;margin:4px 0 14px}
 .banner .titel{position:absolute;inset:0;display:grid;place-items:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;color:var(--haupt);font-size:clamp(.72rem,3.7vw,1.35rem);padding:0 29%;text-align:center;white-space:nowrap;z-index:3}
 .banner img{position:absolute;bottom:0;height:100%;width:auto;z-index:2}
@@ -149,7 +148,7 @@ let D=lade();
 function lade(){try{const x=JSON.parse(localStorage.getItem(SCHLUESSEL));if(x&&x.personen)return x;}catch(e){}return {version:VERSION,personen:[],aktiv:null,startGezeigt:false};}
 function sichere(){try{localStorage.setItem(SCHLUESSEL,JSON.stringify(D));}catch(e){}}
 const ich=()=>D.personen.find(p=>p.id===D.aktiv)||null;
-function farbe(f){document.documentElement.dataset.farbe=f||"wald";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--grund").trim();}
+function farbe(f){document.documentElement.dataset.farbe=f||"nacht";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--grund").trim();}
 
 /* Startbildschirm-Hinweis: nur im Browser, nicht als App vom Startbildschirm */
 const alsApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -163,7 +162,7 @@ const SFARBEN={wald:["#E4ECDF","#2F5D50","#F2B441"],heide:["#E9E2EE","#5A3F73","
 const symHTML=(id,f,x="")=>{const [c,h,a]=f?SFARBEN[f]||SFARBEN.wald:["var(--karte)","var(--haupt)","var(--akzent)"];return `<span class="profil" style="--card:${c};--accent:${a};color:${h}"${x}><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#profil-${id||"stern"}"/></svg></span>`;};
 const symWahl=(akt)=>`<div class="symbole" role="group" aria-label="Symbol wählen">${SYMBOLE.map(([id,n])=>`<button class="profil" data-sym="${id}" aria-label="${n}" aria-pressed="${id===akt}" style="--card:var(--karte);--accent:var(--akzent);color:var(--haupt)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#profil-${id}"/></svg></button>`).join("")}</div>`;
 const freiesSymbol=()=>{const weg=D.personen.map(p=>p.symbol),frei=SYMBOLE.map(s=>s[0]).filter(s=>!weg.includes(s));return (frei.length?frei:SYMBOLE.map(s=>s[0]))[Math.floor(Math.random()*(frei.length||SYMBOLE.length))];};
-function neuePerson(){E={schritt:D.personen.length?3:(alsApp()||D.startGezeigt?1:0),name:"",themen:[],farbe:"wald",figuren:["wolf","salamander"],symbol:freiesSymbol()};zeige();}
+function neuePerson(){E={schritt:D.personen.length?3:(alsApp()||D.startGezeigt?1:0),name:"",themen:[],farbe:"nacht",figuren:["wolf","salamander"],symbol:freiesSymbol()};zeige();}
 
 function zeige(){
   if(E)return einrichtung();
@@ -178,15 +177,16 @@ const kopf=()=>`<div class="kopf">Mathetrainer</div>`;
 const zurueckK=()=>E&&E.aendern?`<button class="still zurueck" data-a="zurueckE">‹ Einstellungen</button>`:`<button class="still zurueck" data-a="schrittZurueck">‹ Zurück</button>`;
 function punkte(n){return `<div class="punkte">${[1,2,3,4,5,6].map(i=>`<i class="${i<=n?"an":""}"></i>`).join("")}</div>`;}
 
+const GRUPPE=`<div class="gruppe"><img src="figuren/gruppe.webp" alt="Vektor, Zack, Elli und Prisma"></div>`;
 function einrichtung(){
   farbe(E.farbe);const s=E.schritt;let h="";
-  if(s===0){h=`${kopf()}
+  if(s===0){h=`${kopf()}${GRUPPE}
     <h1>Leg den Mathetrainer auf deinen Startbildschirm</h1>
     <p>So startet er wie eine App, und dein Stand ist dort sicher aufgehoben.</p>
     ${(istIOS?[IOS_TXT,ANDROID_TXT]:[ANDROID_TXT,IOS_TXT]).join("")}
     <p class="leise">Wichtig auf dem iPhone: Browser und Startbildschirm speichern getrennt. Wer im Browser übt, findet den Stand in der App nicht wieder.</p>
     <button class="still" data-a="weiter">Trotzdem im Browser weiter</button>`;}
-  else if(s===1){h=`${punkte(1)}<div class="gruss">${FIGUREN.filter(f=>f.bild).map(f=>`<img src="${f.bild}" alt="${f.name}">`).join("")}</div>
+  else if(s===1){h=`${punkte(1)}${GRUPPE}
     <h1>Hallo!</h1><p>Schön, dass du da bist. Bevor es losgeht, kurz das Wichtigste:</p>
     <div class="hinweise"><ul>
       <li>Dein Stand liegt nur auf diesem Gerät. Es gibt keine Anmeldung, und es werden keine Daten verschickt.</li>
@@ -210,7 +210,7 @@ function einrichtung(){
   app.innerHTML=h;scrollTo(0,0);
 }
 
-function werUebt(){const z=D.personen.find(p=>p.id===D.zuletzt);farbe(z?z.farbe:"wald");app.innerHTML=`${z?`<button class="still zurueck" data-a="zurueckMenue">‹ Menü</button>`:""}${kopf()}<h1>Wer übt?</h1>${D.personen.map(p=>`<button class="karte mitSym" data-person="${p.id}">${symHTML(p.symbol,p.farbe)}<span style="display:block"><b>${esc(p.name)}</b><span>${p.themen.length} ${p.themen.length===1?"Thema":"Themen"}</span></span></button>`).join("")}<button class="still" data-a="neu">Neue Person</button><p class="leise">Jede Person hat ihren eigenen Stand, ihre Themen, Farben und Begleiter.</p>${fuss()}`;}
+function werUebt(){const z=D.personen.find(p=>p.id===D.zuletzt);farbe(z?z.farbe:"nacht");app.innerHTML=`${z?`<button class="still zurueck" data-a="zurueckMenue">‹ Menü</button>`:""}${kopf()}<h1>Wer übt?</h1>${D.personen.map(p=>`<button class="karte mitSym" data-person="${p.id}">${symHTML(p.symbol,p.farbe)}<span style="display:block"><b>${esc(p.name)}</b><span>${p.themen.length} ${p.themen.length===1?"Thema":"Themen"}</span></span></button>`).join("")}<button class="still" data-a="neu">Neue Person</button><p class="leise">Jede Person hat ihren eigenen Stand, ihre Themen, Farben und Begleiter.</p>${fuss()}`;}
 
 function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.floor(Math.random()*p.figuren.length)]);const k=([id,n,t])=>`<button class="karte" data-seite="${id}"><b>${n}</b><span>${t}</span></button>`;
   app.innerHTML=`${banner(p)}
