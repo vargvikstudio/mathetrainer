@@ -59,7 +59,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .banner img{position:absolute;bottom:0;height:100%;width:auto;z-index:2}
 .banner .li{left:0;transform:translateX(-21%)}
 .banner .re{right:0;transform:translateX(21%) scaleX(-1)}
-.kante{display:block;width:min(62vw,280px);height:auto;margin:28px auto calc(min(62vw,280px) * -.025);pointer-events:none;position:relative;z-index:1}
+.kante{width:min(62vw,280px);margin:28px auto 0;pointer-events:none;position:relative;z-index:1}.kante img{display:block;width:100%;height:auto;margin-bottom:-2.5%}.kante i{position:absolute;left:22%;right:22%;bottom:0;height:2px;background:var(--linie)}
 #app:has(.boden){display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box;padding-bottom:0}
 .boden{flex:1;min-height:40px;margin:-2px calc(50% - 50vw) 0;background:var(--karte);border-top:2px solid var(--linie)}
 .kopf{text-align:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--haupt);font-size:1.15rem;margin:2px 0 8px}
@@ -191,7 +191,7 @@ function einrichtung(){
   if(E.schritt===3){h=`${D.personen.length?"":zurueckK()}${punkte(2)}<h1>Wie sollen wir dich nennen?</h1>
     <input type="text" id="name" maxlength="20" autocomplete="off" value="${esc(E.name)}" placeholder="Name">
     <p class="leise" style="margin:14px 0 0">Such dir ein Symbol aus.</p>${symWahl(E.symbol)}
-    <button class="knopf" data-a="name">Weiter</button>${D.personen.length?`<button class="still" data-a="abbrechen">Abbrechen</button>`:""}<img class="kante" src="figuren/zack-kante.webp" alt=""><div class="boden"></div>`;}
+    <button class="knopf" data-a="name">Weiter</button>${D.personen.length?`<button class="still" data-a="abbrechen">Abbrechen</button>`:""}<div class="kante"><img src="figuren/zack-kante.webp" alt=""><i></i></div><div class="boden"></div>`;}
   else if(E.schritt===4){h=`${zurueckK()}${punkte(3)}<h1>Welche Farben gefallen dir?</h1><p class="leise">Du kannst das Farbschema später in den Einstellungen ändern.</p>
     ${farbKnoepfe("farbe",E.farbe)}
     <button class="knopf" data-a="weiter">Weiter</button>`;}
