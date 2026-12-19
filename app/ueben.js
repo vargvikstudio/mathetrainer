@@ -99,7 +99,16 @@ window.uebenSeite=function(){const p=ich();
  ${gew.map(([tid,t])=>t?`<h2>${t.name}</h2>${t.teile.map(([id,n])=>{const s=st(p,id);return `<button class="karte teil" data-teil="${id}"><b>${n}${id==="b-gross"?`<small class="leise" style="display:block;font-weight:400;font-size:.85rem">Erst, wenn „Alles gemischt“ sitzt.</small>`:""}</b><span class="stufe" aria-label="Stufe ${s.stufe} von 5">${sterne(s.stufe)}</span></button>`;}).join("")}`:`<h2>${(THEMEN.find(x=>x[0]===tid)||[,tid])[1]}</h2><div class="meldung">Kommt bald.</div>`).join("")}
  <p class="leise" style="margin-top:18px">Andere Themen wählst du in den Einstellungen.</p>`;scrollTo(0,0);};
 
-function neueAufgabe(){const T=TEIL[U.teil],s=U.stufe;let a,i=0;do{a=T.stufen[s-1]();}while(++i<40&&U.war.has(a.l));U.war.add(a.l);return a;}
+/* Tagesaufgabe (Eila, 19.12.2026): eine Aufgabe pro Tag aus den eigenen Themen, eine Stufe über der eigenen. Gleiche Aufgabe den ganzen Tag. Unten schaut eine Figur über die Kante (Platzhalter Zack, später der Otter). */
+const heute=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
+function tagesaufgabe(p){const t=p.stand.tag;if(t&&t.datum===heute())return t;
+ const teile=p.themen.flatMap(x=>UTHEMEN[x]?UTHEMEN[x].teile.map(y=>y[0]):[]).filter(id=>id!=="b-gross");if(!teile.length)return null;
+ const id=eins(teile),stufe=Math.min(5,st(p,id).stufe+1);let a,i=0;do{a=TEIL[id].stufen[stufe-1]();}while(++i<30&&a.bild);
+ p.stand.tag={datum:heute(),teil:id,stufe,a,erledigt:false,ersterVersuch:false,tage:(t&&t.tage)||0};sichere();return p.stand.tag;}
+window.mixSeite=function(){const p=ich(),t=tagesaufgabe(p);
+ app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Mathe-Mix</h1><p class="leise">Gemischt aus dem, was du schon gelernt hast.</p>
+ ${t?`<button class="karte" data-a="tagStart"><b>Tagesaufgabe${t.erledigt?" ✓":""}</b><span>${t.erledigt?"Für heute geschafft. Morgen gibt es eine neue.":"Eine Aufgabe, etwas kniffliger. Jeden Tag eine neue."}</span></button>`:`<div class="meldung">Wähle in den Einstellungen ein Thema, dann gibt es hier jeden Tag eine Aufgabe.</div>`}`;scrollTo(0,0);};
+function neueAufgabe(){if(U.tag)return U.tag.a;const T=TEIL[U.teil],s=U.stufe;let a,i=0;do{a=T.stufen[s-1]();}while(++i<40&&U.war.has(a.l));U.war.add(a.l);return a;}
 function zeige(){const a=U.a=neueAufgabe();U.versuch=0;U.fertig=false;U.aktiv=0;U.zw=["","","",""];U.aktivZw=null;
  const mitZw=(U.stufe>=3||U.teil==="b-gross")&&a.mix&&/\[/.test(a.formel)&&(a.ant.art==="bruch"||a.ant.art==="gem");
  const zop=/ : | · /.test(a.formel)?"·":/ − /.test(a.formel)?"−":"+";
@@ -107,13 +116,13 @@ function zeige(){const a=U.a=neueAufgabe();U.versuch=0;U.fertig=false;U.aktiv=0;
  const art=a.wahl?"wahl":a.ant.art;U.f=art==="wahl"?[]:Array({zahl:1,bruch:2,gem:3}[art]).fill("");
  const feld=i=>`<button class="feld" data-feld="${i}"></button>`;
  const eingabe=art==="zahl"?feld(0):art==="bruch"?`<span class="brIn">${feld(0)}<i></i>${feld(1)}</span>`:art==="gem"?`<span class="gemIn">${feld(0)}<span class="brIn">${feld(1)}<i></i>${feld(2)}</span></span>`:"";
- app.innerHTML=`<div class="rkopf"><button class="still zurueck" data-a="uAbbruch">‹ Beenden</button><span>${U.i+1} von ${U.n}</span></div>
- <div class="balken"><i style="width:${100*U.i/U.n}%"></i></div>
+ app.innerHTML=`<div class="rkopf"><button class="still zurueck" data-a="${U.tag?"tagZurueck":"uAbbruch"}">‹ ${U.tag?"Zurück":"Beenden"}</button><span>${U.tag?"Tagesaufgabe":`${U.i+1} von ${U.n}`}</span></div>
+ <div class="balken"><i style="width:${U.tag?0:100*U.i/U.n}%"></i></div>
  <div class="aufgabe"><div class="satz">${bruchHTML(a.wahl?a.frage:a.satz)}</div>${a.wahl?"":`<div class="formel">${bruchHTML(a.formel)}</div>${mitZw?`<div class="zwisch" id="zwisch" hidden><span class="brIn">${zf(0)}<i></i>${zf(1)}</span><b>${zop}</b><span class="brIn">${zf(2)}<i></i>${zf(3)}</span><b>=</b></div>`:""}<div class="eingabe">${eingabe}${a.ein?`<span class="einheit">${a.ein}</span>`:""}</div>`}<div id="rueck" class="rueck"></div></div>
  ${a.wahl?`<div class="optionen" id="tasten">${misch2([a.richtig,...a.falsch]).map(o=>`<button data-opt="${encodeURIComponent(o)}">${bruchHTML(o)}</button>`).join("")}</div><div class="unten"><button class="still" data-a="uTipp" disabled>Tipp</button><button class="still" data-a="uZettel">Schmierzettel</button></div>`:
  `<div class="tasten" id="tasten">${[1,2,3,4,5,6,7,8,9].map(z=>`<button data-uz="${z}">${z}</button>`).join("")}<button data-uz="weg" aria-label="Löschen">⌫</button><button data-uz="0">0</button><button data-uz="ok" class="ok" id="okTaste" aria-label="Prüfen">✓</button></div>
  <div class="unten${mitZw?" drei":""}"><button class="still" data-a="uTipp">Tipp</button>${mitZw?`<button class="still" data-a="uZw">Zwischen&shy;schritte</button>`:""}<button class="still" data-a="uZettel">Schmierzettel</button></div>`}
- <div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-a="uLeeren">Zettel leeren</button></div>`;
+ <div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-a="uLeeren">Zettel leeren</button></div>${U.tag?kanteHTML():""}`;
  felder();window.zettelAn&&zettelAn();}
 function felder(){document.querySelectorAll("[data-feld]").forEach((b,i)=>{b.textContent=U.f[i]||"";b.classList.toggle("akt",U.aktivZw===null&&i===U.aktiv&&!U.fertig);});document.querySelectorAll("[data-zw]").forEach((b,i)=>{b.textContent=U.zw[i]||"";b.classList.toggle("akt",U.aktivZw===i&&!U.fertig);});}
 function fertig(){U.fertig=true;felder();const t=document.getElementById("tasten");t.classList.add("fertig");
@@ -134,7 +143,12 @@ function pruefen(){const a=U.a,A=a.ant,f=U.f.map(Number);
  if(A.art==="bruch"&&z===A.z&&n===A.n||A.art==="gem"&&g===A.g&&z===A.z&&n===A.n)return richtig();
  if(Math.abs(wert-A.w)<1e-9){document.getElementById("rueck").innerHTML=`<b class="fastText">Stimmt, aber da geht noch was.</b> Kürze, so weit es geht.`;return;}
  return falsch();}
-function ende(){const p=ich(),s=st(p,U.teil);s.runden++;s.geloest+=U.loes;let msg="";
+function tagEnde(){const p=ich(),t=p.stand.tag;if(!t.erledigt){t.erledigt=true;t.ersterVersuch=U.richtig>0;t.tage=(t.tage||0)+1;sichere();}
+ const f=FIGUREN.find(x=>x.id===eins(p.figuren));
+ app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Tagesaufgabe geschafft!</h1>
+ <p style="text-align:center">${U.richtig?"Beim ersten Versuch richtig.":"Jetzt weißt du, wie es geht."}</p><p class="leise" style="text-align:center">Morgen gibt es eine neue.</p>
+ <button class="knopf" data-a="menue">Zum Menü</button>`;U={nur:true};scrollTo(0,0);}
+function ende(){if(U.tag)return tagEnde();const p=ich(),s=st(p,U.teil);s.runden++;s.geloest+=U.loes;let msg="";
  if(U.richtig>=8&&s.stufe<5){s.stufe++;msg=`Du steigst auf Stufe ${s.stufe}!`;}else if(U.richtig<=3&&s.stufe>1){s.stufe--;msg=`Wir gehen eine Stufe zurück, auf Stufe ${s.stufe}. So wird es wieder leichter.`;}
  sichere();const f=FIGUREN.find(x=>x.id===eins(p.figuren));const name=TEIL[U.teil].name;
  app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Runde geschafft!</h1>
@@ -147,6 +161,8 @@ function start(teil){const s=st(ich(),teil);U={teil,stufe:s.stufe,i:0,n:10,richt
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;if(!ich())return;
  if(d.teil)return start(d.teil);
  if(d.a==="uNochmal"&&U)return start(U.teil);
+ if(d.a==="tagStart"){const t=tagesaufgabe(ich());U={teil:t.teil,stufe:t.stufe,i:0,n:1,richtig:0,loes:0,war:new Set(),tag:t};return zeige();}
+ if(d.a==="tagZurueck"){U=null;return mixSeite();}
  if(d.a==="uListe")return uebenSeite();
  if(d.a==="uAbbruch"){if(U&&U.i>0&&!confirm("Runde beenden? Diese Runde wird nicht gezählt."))return;U=null;return uebenSeite();}
  if(!U||U.nur)return;

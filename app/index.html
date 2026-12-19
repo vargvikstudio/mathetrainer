@@ -191,7 +191,7 @@ function einrichtung(){
   if(E.schritt===3){h=`${D.personen.length?"":zurueckK()}${punkte(2)}<h1>Wie sollen wir dich nennen?</h1>
     <input type="text" id="name" maxlength="20" autocomplete="off" value="${esc(E.name)}" placeholder="Name">
     <p class="leise" style="margin:14px 0 0">Such dir ein Symbol aus.</p>${symWahl(E.symbol)}
-    <button class="knopf" data-a="name">Weiter</button>${D.personen.length?`<button class="still" data-a="abbrechen">Abbrechen</button>`:""}<div class="kante"><img src="figuren/zack-kante.webp" alt=""><i></i></div><div class="boden"></div>`;}
+    <button class="knopf" data-a="name">Weiter</button>${D.personen.length?`<button class="still" data-a="abbrechen">Abbrechen</button>`:""}${kanteHTML()}`;}
   else if(E.schritt===4){h=`${zurueckK()}${punkte(3)}<h1>Welche Farben gefallen dir?</h1><p class="leise">Du kannst das Farbschema später in den Einstellungen ändern.</p>
     ${farbKnoepfe("farbe",E.farbe)}
     <button class="knopf" data-a="weiter">Weiter</button>`;}
@@ -217,6 +217,7 @@ function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.flo
   <button class="karte" data-seite="feedback"><b>Feedback</b><span>Was ist gut, was nicht?</span></button></div>
   ${fuss()}`;scrollTo(0,0);}
 
+const kanteHTML=(bild="figuren/zack-kante.webp")=>`<div class="kante"><img src="${bild}" alt=""><i></i></div><div class="boden"></div>`;
 function baldSeite(titel){app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>${titel}</h1><div class="meldung">Kommt bald. Hier wird gerade gebaut.</div>`;}
 
 function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Einstellungen</h1>
@@ -228,7 +229,7 @@ function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurue
   <h2>Stand sichern</h2><p class="leise">Speichert deinen Stand als Datei. Damit kannst du ihn auf einem anderen Gerät oder nach dem Löschen wieder laden.</p>
   <button class="still" data-a="sichern">Stand sichern</button><button class="still" data-a="laden">Stand laden</button><input type="file" id="datei" accept=".json,application/json" hidden>
   <h2>Personen</h2><p class="leise">Du kannst weitere Personen anlegen, zum Beispiel für Geschwister. Jede hat ihren eigenen Stand.</p><button class="still" data-a="neu">Person hinzufügen</button>${D.personen.length>1?`<button class="still" data-a="wechseln">Person wechseln</button>`:""}<button class="still" data-a="loeschen">${esc(p.name)} löschen</button>
-  <h2>Hinweise</h2><button class="still" data-a="hinweise">Hinweise ansehen</button><button class="still" data-a="startanleitung">Startanleitung ansehen</button>`;scrollTo(0,0);}
+  <h2>Hinweise</h2><button class="still" data-a="hinweise">Hinweise ansehen</button><button class="still" data-a="startanleitung">Startanleitung ansehen</button>${kanteHTML()}`;scrollTo(0,0);}
 
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,p=ich();
   if(d.sym){b.parentNode.querySelectorAll("[data-sym]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(E&&!E.nurAnsehen)E.symbol=d.sym;else if(p){p.symbol=d.sym;sichere();}return;}
@@ -254,6 +255,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
   if(d.seite==="einstellungen")return einstellungen();
   if(d.seite==="kopf")return kopfSeite();
   if(d.seite==="ueben")return uebenSeite();
+  if(d.seite==="mix")return mixSeite();
   if(d.seite==="wer"){D.zuletzt=D.aktiv;D.aktiv=null;sichere();return zeige();}
   if(d.seite){return baldSeite({lektionen:"Lektionen",ueben:"Üben",kopf:"Kopfrechnen",mix:"Mathe-Mix",feedback:"Feedback"}[d.seite]);}
   if(d.pfarbe){p.farbe=d.pfarbe;sichere();farbe(p.farbe);return einstellungen();}
