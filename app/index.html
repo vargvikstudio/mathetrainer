@@ -28,6 +28,10 @@ p{margin:6px 0}
 .zurueck{width:auto;display:inline-block;padding:0 16px;margin:0 0 6px}
 .karte{display:block;width:100%;text-align:left;background:var(--karte);border:2px solid transparent;border-radius:18px;padding:14px 16px;margin:10px 0;color:var(--text);font:inherit;cursor:pointer}
 .karte b{display:block;font-size:1.15rem}
+.profil{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--card);border:2px solid currentColor;padding:0}.profil svg{width:76%;height:76%}
+.karte.mitSym{display:flex;align-items:center;gap:14px}
+.hallo{display:flex;align-items:center;justify-content:center;gap:12px}.hallo .profil{width:44px;height:44px}
+.symbole{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 16px}.symbole button{width:100%;aspect-ratio:1;height:auto;cursor:pointer;opacity:.55}.symbole button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--akzent)}
 .karte span{color:var(--leise);font-size:.92rem}
 .wahl{display:flex;flex-wrap:wrap;gap:8px}
 .wahl button{flex:1 1 40%;min-height:52px;border:2px solid var(--linie);border-radius:14px;background:none;color:var(--text);font:inherit;font-weight:600;padding:6px 10px;cursor:pointer}
@@ -120,6 +124,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><!-- Profilsymbole von Nora, 19.12.2026 --><symbol id="profil-wolfspfote" viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="64" rx="17" ry="14"/><ellipse cx="30" cy="40" rx="7" ry="9"/><ellipse cx="42" cy="30" rx="7" ry="9"/><ellipse cx="58" cy="30" rx="7" ry="9"/><ellipse cx="70" cy="40" rx="7" ry="9"/></g></symbol><symbol id="profil-sonne" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="50" r="15"/><line x1="73.0" y1="50.0" x2="83.0" y2="50.0" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="66.3" y1="66.3" x2="73.3" y2="73.3" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="50.0" y1="73.0" x2="50.0" y2="83.0" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="33.7" y1="66.3" x2="26.7" y2="73.3" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="27.0" y1="50.0" x2="17.0" y2="50.0" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="33.7" y1="33.7" x2="26.7" y2="26.7" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="50.0" y1="27.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="66.3" y1="33.7" x2="73.3" y2="26.7" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></g></symbol><symbol id="profil-berg" viewBox="0 0 100 100"><g fill="currentColor"><path d="M10 80 L40 26 L54 50 L64 36 L90 80Z"/><path fill="var(--accent)" d="M40 26 L51 46 L45 42 L40 49 L34 41 L29 46Z"/><path fill="var(--accent)" d="M64 36 L72 50 L67 47 L63 52 L59 46 L57 48Z"/></g></symbol><symbol id="profil-tanne" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 14 L68 42 H58 L74 64 H60 L78 82 H22 L40 64 H26 L42 42 H32Z"/><rect x="46" y="80" width="8" height="8"/></g></symbol><symbol id="profil-stern" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50.0 18.0 L58.2 40.7 L82.3 41.5 L63.3 56.3 L70.0 79.5 L50.0 66.0 L30.0 79.5 L36.7 56.3 L17.7 41.5 L41.8 40.7Z"/></g></symbol><symbol id="profil-blatt" viewBox="0 0 100 100"><g fill="currentColor"><path d="M22 80 C20 40 50 18 82 18 C82 52 60 80 22 80Z"/><path stroke="var(--card)" stroke-width="4" fill="none" d="M26 76 L70 30"/></g></symbol><symbol id="profil-dreieck" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 16 L84 76 H16Z"/><path fill="var(--accent)" d="M50 16 L50 76 H16Z"/></g></symbol><symbol id="profil-blitz" viewBox="0 0 100 100"><g fill="currentColor"><path d="M56 12 L28 54 H48 L42 88 L72 42 H52Z"/></g></symbol><symbol id="profil-kristall" viewBox="0 0 100 100"><g fill="currentColor"><path d="M30 22 H70 L86 42 L50 84 L14 42Z"/><path fill="var(--card)" opacity=".35" d="M14 42 H86 L50 84Z"/><path stroke="var(--card)" stroke-width="3" fill="none" d="M30 22 L40 42 L50 22 L60 42 L70 22 M40 42 L50 84 L60 42"/></g></symbol><symbol id="profil-pi" viewBox="0 0 100 100"><g fill="currentColor"><path d="M18 30 Q20 22 30 22 H82 V32 H66 V70 Q66 78 74 78 H82 V86 H70 Q56 86 56 72 V32 H42 V70 Q42 86 28 86 H22 V78 H26 Q32 78 32 70 V32 H28 Q24 32 22 36Z"/></g></symbol><symbol id="profil-unendlich" viewBox="0 0 100 100"><g fill="currentColor"><path stroke="currentColor" stroke-width="8" fill="none" d="M50 50 C40 34 16 34 16 50 C16 66 40 66 50 50 C60 34 84 34 84 50 C84 66 60 66 50 50Z"/></g></symbol><symbol id="profil-wuerfel" viewBox="0 0 100 100"><g fill="currentColor"><rect x="18" y="18" width="64" height="64" rx="12"/><circle cx="34" cy="34" r="6" fill="var(--card)"/><circle cx="66" cy="34" r="6" fill="var(--card)"/><circle cx="50" cy="50" r="6" fill="var(--card)"/><circle cx="34" cy="66" r="6" fill="var(--card)"/><circle cx="66" cy="66" r="6" fill="var(--card)"/></g></symbol><symbol id="profil-gluehbirne" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 14 A26 26 0 0 1 64 62 V68 H36 V62 A26 26 0 0 1 50 14Z"/><rect x="38" y="72" width="24" height="6" rx="2"/><rect x="42" y="82" width="16" height="6" rx="3"/></g></symbol><symbol id="profil-herz" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 82 C20 62 14 46 18 34 C24 18 44 18 50 32 C56 18 76 18 82 34 C86 46 80 62 50 82Z"/></g></symbol></svg>
 <div id="app"></div>
 <script>
 /* Grundgerüst der Mathe-Web-App von Vargvik (18.12.2026).
@@ -145,7 +150,12 @@ const istIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==
 const IOS_TXT=`<div class="hinweise"><b>iPhone und iPad</b><ol><li>Im Browser auf <b>Teilen</b> <svg class="ic" viewBox="0 0 24 24" aria-label="Teilen-Symbol"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 10H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> tippen. Je nach Browser steckt es hinter dem Knopf mit den drei Punkten.</li><li><b>Zum Home-Bildschirm</b> wählen.</li><li>Auf <b>Hinzufügen</b> tippen und den Mathetrainer dort öffnen.</li></ol></div>`;
 const ANDROID_TXT=`<div class="hinweise" style="margin-top:10px"><b>Android</b><ol><li>Im Browser das Menü <svg class="ic" viewBox="0 0 24 24" aria-label="Drei-Punkte-Menü"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg> öffnen.</li><li><b>Zum Startbildschirm hinzufügen</b> oder <b>App installieren</b> wählen.</li><li>Den Mathetrainer dort öffnen.</li></ol></div>`;
 let E=null; // Einrichtung in Arbeit
-function neuePerson(){E={schritt:D.personen.length?3:(alsApp()||D.startGezeigt?1:0),name:"",themen:[],farbe:"wald",figuren:["wolf","salamander"]};zeige();}
+const SYMBOLE=[["wolfspfote","Wolfspfote"],["sonne","Sonne"],["berg","Berg"],["tanne","Tanne"],["stern","Stern"],["blatt","Blatt"],["dreieck","Dreieck"],["blitz","Blitz"],["kristall","Kristall"],["pi","Pi"],["unendlich","Unendlich"],["wuerfel","Würfel"],["gluehbirne","Glühbirne"],["herz","Herz"]];
+const SFARBEN={wald:["#E4ECDF","#2F5D50","#F2B441"],heide:["#E9E2EE","#5A3F73","#E9B949"],nacht:["#22262E","#F2C14E","#7FC8E8"]};
+const symHTML=(id,f,x="")=>{const [c,h,a]=f?SFARBEN[f]||SFARBEN.wald:["var(--karte)","var(--haupt)","var(--akzent)"];return `<span class="profil" style="--card:${c};--accent:${a};color:${h}"${x}><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#profil-${id||"stern"}"/></svg></span>`;};
+const symWahl=(akt)=>`<div class="symbole" role="group" aria-label="Symbol wählen">${SYMBOLE.map(([id,n])=>`<button class="profil" data-sym="${id}" aria-label="${n}" aria-pressed="${id===akt}" style="--card:var(--karte);--accent:var(--akzent);color:var(--haupt)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#profil-${id}"/></svg></button>`).join("")}</div>`;
+const freiesSymbol=()=>{const weg=D.personen.map(p=>p.symbol),frei=SYMBOLE.map(s=>s[0]).filter(s=>!weg.includes(s));return (frei.length?frei:SYMBOLE.map(s=>s[0]))[Math.floor(Math.random()*(frei.length||SYMBOLE.length))];};
+function neuePerson(){E={schritt:D.personen.length?3:(alsApp()||D.startGezeigt?1:0),name:"",themen:[],farbe:"wald",figuren:["wolf","salamander"],symbol:freiesSymbol()};zeige();}
 
 function zeige(){
   if(E)return einrichtung();
@@ -178,6 +188,7 @@ function einrichtung(){
     <button class="knopf" data-a="weiter">Verstanden</button>`;}
   if(E.schritt===3){h=`${D.personen.length?"":zurueckK()}${punkte(2)}<h1>Wie sollen wir dich nennen?</h1>
     <input type="text" id="name" maxlength="20" autocomplete="off" value="${esc(E.name)}" placeholder="Name">
+    <p class="leise" style="margin:14px 0 0">Such dir ein Symbol aus.</p>${symWahl(E.symbol)}
     <button class="knopf" data-a="name">Weiter</button>${D.personen.length?`<button class="still" data-a="abbrechen">Abbrechen</button>`:""}<img class="kante" src="figuren/zack-kante.webp" alt="">`;}
   else if(E.schritt===4){h=`${zurueckK()}${punkte(3)}<h1>Welche Farben gefallen dir?</h1><p class="leise">Du kannst das Farbschema später in den Einstellungen ändern.</p>
     ${farbKnoepfe("farbe",E.farbe)}
@@ -191,11 +202,11 @@ function einrichtung(){
   app.innerHTML=h;scrollTo(0,0);
 }
 
-function werUebt(){const z=D.personen.find(p=>p.id===D.zuletzt);farbe(z?z.farbe:"wald");app.innerHTML=`${z?`<button class="still zurueck" data-a="zurueckMenue">‹ Menü</button>`:""}${kopf()}<h1>Wer übt heute?</h1>${D.personen.map(p=>`<button class="karte" data-person="${p.id}"><b>${esc(p.name)}</b><span>${p.themen.length} ${p.themen.length===1?"Thema":"Themen"}</span></button>`).join("")}<button class="still" data-a="neu">Neue Person</button><p class="leise">Jede Person hat ihren eigenen Stand, ihre Themen, Farben und Begleiter.</p>${fuss()}`;}
+function werUebt(){const z=D.personen.find(p=>p.id===D.zuletzt);farbe(z?z.farbe:"wald");app.innerHTML=`${z?`<button class="still zurueck" data-a="zurueckMenue">‹ Menü</button>`:""}${kopf()}<h1>Wer übt heute?</h1>${D.personen.map(p=>`<button class="karte mitSym" data-person="${p.id}">${symHTML(p.symbol,p.farbe)}<span style="display:block"><b>${esc(p.name)}</b><span>${p.themen.length} ${p.themen.length===1?"Thema":"Themen"}</span></span></button>`).join("")}<button class="still" data-a="neu">Neue Person</button><p class="leise">Jede Person hat ihren eigenen Stand, ihre Themen, Farben und Begleiter.</p>${fuss()}`;}
 
 function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.floor(Math.random()*p.figuren.length)]);const k=([id,n,t])=>`<button class="karte" data-seite="${id}"><b>${n}</b><span>${t}</span></button>`;
   app.innerHTML=`${banner(p)}
-  <h1 style="text-align:center">Hallo, ${esc(p.name)}!</h1>
+  <h1 class="hallo">${symHTML(p.symbol)}<span>Hallo, ${esc(p.name)}!</span></h1>
   <p class="leise" style="text-align:center">Was möchtest du heute machen?</p>
   ${[["lektionen","Lektionen","Neues Schritt für Schritt lernen"],["ueben","Üben","Deine Themen trainieren"],["kopf","Kopfrechnen","Plus, Minus, Mal, Geteilt, Ketten"],["mix","Mathe-Mix","Gemischt aus dem, was du schon gelernt hast"]].map(k).join("")}
   <div class="trenner"></div>
@@ -210,6 +221,7 @@ function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurue
   <h2>Themen</h2><p class="leise">${p.themen.map(t=>(THEMEN.find(x=>x[0]===t)||[,t])[1]).join(", ")}</p><button class="still" data-a="themenAendern">Themen ändern</button>
   <h2>Farben</h2>${farbKnoepfe("pfarbe",p.farbe)}
   <h2>Begleiter</h2><div class="figuren">${FIGUREN.map(f=>`<button data-pfigur="${f.id}" aria-pressed="${p.figuren.includes(f.id)}"${f.bild?"":" disabled"}>${f.bild?`<img src="${f.bild}" alt="">`:`<div class="leer">?</div>`}${f.name}</button>`).join("")}</div>
+  <h2>Symbol</h2>${symWahl(p.symbol||"stern")}
   <h2>Name</h2><input type="text" id="pname" maxlength="20" value="${esc(p.name)}"><button class="still" data-a="nameSpeichern">Name speichern</button>
   <h2>Stand sichern</h2><p class="leise">Speichert deinen Stand als Datei. Damit kannst du ihn auf einem anderen Gerät oder nach dem Löschen wieder laden.</p>
   <button class="still" data-a="sichern">Stand sichern</button><button class="still" data-a="laden">Stand laden</button><input type="file" id="datei" accept=".json,application/json" hidden>
@@ -217,6 +229,7 @@ function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurue
   <h2>Hinweise</h2><button class="still" data-a="hinweise">Hinweise ansehen</button><button class="still" data-a="startanleitung">Startanleitung ansehen</button>`;scrollTo(0,0);}
 
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,p=ich();
+  if(d.sym){b.parentNode.querySelectorAll("[data-sym]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(E&&!E.nurAnsehen)E.symbol=d.sym;else if(p){p.symbol=d.sym;sichere();}return;}
   if(d.recht){app.innerHTML=`<button class="still zurueck" data-a="${E?"rechtZurueck":"menue"}">‹ Zurück</button><h1>${d.recht==="impressum"?"Impressum":"Datenschutz"}</h1><div class="meldung">Wird gerade erstellt.</div>${d.recht==="datenschutz"?`<p>Kurz vorab: Der Mathetrainer speichert alles nur auf deinem Gerät. Es gibt keine Anmeldung, und die App verschickt keine Daten.</p>`:""}`;scrollTo(0,0);return;}
   if(d.a==="rechtZurueck"){return einrichtung();}
   if(E){
@@ -228,7 +241,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
         if(d.thema){E.themen=E.themen.includes(d.thema)?E.themen.filter(x=>x!==d.thema):[...E.themen,d.thema].slice(0,4);return einrichtung();}
     if(d.farbe){E.farbe=d.farbe;return einrichtung();}
     if(d.figur){E.figuren=E.figuren.includes(d.figur)?E.figuren.filter(x=>x!==d.figur):[...E.figuren,d.figur].slice(-2);return einrichtung();}
-    if(d.a==="fertig"){const id="p"+Date.now().toString(36);D.personen.push({id,name:E.name,themen:E.themen,farbe:E.farbe,figuren:E.figuren,stand:{}});D.aktiv=id;E=null;sichere();return zeige();}
+    if(d.a==="fertig"){const id="p"+Date.now().toString(36);D.personen.push({id,name:E.name,themen:E.themen,farbe:E.farbe,figuren:E.figuren,symbol:E.symbol||freiesSymbol(),stand:{}});D.aktiv=id;E=null;sichere();return zeige();}
     return;
   }
   if(d.person){D.aktiv=d.person;sichere();return zeige();}
