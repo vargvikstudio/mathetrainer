@@ -106,7 +106,7 @@ function tagesaufgabe(p){const t=p.stand.tag;if(t&&t.datum===heute())return t;
  const id=eins(teile),stufe=Math.min(5,st(p,id).stufe+1);let a,i=0;do{a=TEIL[id].stufen[stufe-1]();}while(++i<30&&a.bild);
  p.stand.tag={datum:heute(),teil:id,stufe,a,erledigt:false,ersterVersuch:false,tage:(t&&t.tage)||0};sichere();return p.stand.tag;}
 window.tagKarte=function(p){const t=tagesaufgabe(p);if(!t)return "";
- return `<button class="karte tag${t.erledigt?" erledigt":""}" data-a="tagStart"><b>Tagesaufgabe${t.erledigt?" ✓":""}</b><span>${t.erledigt?"Für heute geschafft. Morgen gibt es eine neue.":"Eine Aufgabe, etwas kniffliger. Jeden Tag eine neue."}</span></button>`;};
+ return `<button class="karte tag${t.erledigt?" erledigt":""}" data-a="tagStart"><b>Tagesaufgabe${t.erledigt?" ✓":""}</b><span>${t.erledigt?"Für heute geschafft.":"Hier wird’s knifflig."}</span></button>`;};
 function neueAufgabe(){if(U.tag)return U.tag.a;const T=TEIL[U.teil],s=U.stufe;let a,i=0;do{a=T.stufen[s-1]();}while(++i<40&&U.war.has(a.l));U.war.add(a.l);return a;}
 function zeige(){const a=U.a=neueAufgabe();U.versuch=0;U.fertig=false;U.aktiv=0;U.zw=["","","",""];U.aktivZw=null;
  const mitZw=(U.stufe>=3||U.teil==="b-gross")&&a.mix&&/\[/.test(a.formel)&&(a.ant.art==="bruch"||a.ant.art==="gem");
