@@ -70,7 +70,10 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .tasten{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .tasten button{min-height:58px;border:0;border-radius:14px;background:var(--karte);color:var(--text);font:inherit;font-size:1.5rem;font-weight:700;cursor:pointer}
 .tasten .ok{background:var(--haupt);color:var(--knopftext)}
-.tasten.aus{display:none}
+.tasten.fertig button:not(.ok){opacity:.35;pointer-events:none}
+.tasten .ok[data-a=kWeiter]{font-size:1.15rem}
+.rueck{min-height:5.6em;margin-top:12px;font-size:1rem;line-height:1.35;text-align:left}
+.gutText{color:var(--haupt)}.fastText{color:var(--hinweis)}
 .unten{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #zettel canvas{display:block;width:100%;height:250px;margin-top:10px;border-radius:14px;background:var(--feld);border:2px dashed var(--linie);touch-action:none}
 .meldung.gut{border-left-color:var(--haupt)}

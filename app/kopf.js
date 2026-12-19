@@ -51,23 +51,22 @@ window.kopfSeite=function(){const p=ich(),k=wahl(p),a=k.auswahl;
  <button class="knopf" data-a="kLos"${a.arten.length?"":" disabled"}>Los geht's</button>
  ${k.runden?`<p class="leise" style="text-align:center;margin-top:12px">Schon ${k.runden} ${k.runden===1?"Runde":"Runden"} geschafft.</p>`:""}`;scrollTo(0,0);};
 
-function zeigeAufgabe(){const A=R.liste[R.i];R.eingabe="";R.versuch=0;R.tippOffen=false;
+function zeigeAufgabe(){const A=R.liste[R.i];R.eingabe="";R.versuch=0;R.fertig=false;
  app.innerHTML=`<div class="rkopf"><button class="still zurueck" data-a="kAbbruch">‹ Beenden</button><span>${R.i+1} von ${R.liste.length}</span></div>
  <div class="balken"><i style="width:${100*R.i/R.liste.length}%"></i></div>
- <div class="aufgabe"><div class="formel">${A.f.replace(/ ([+−·:]) /g," $1&nbsp;")}</div><div class="antwort" id="ant">&nbsp;</div></div>
- <div id="rueck"></div>
- <div class="tasten" id="tasten">${[1,2,3,4,5,6,7,8,9].map(z=>`<button data-z="${z}">${z}</button>`).join("")}<button data-z="weg" aria-label="Löschen">⌫</button><button data-z="0">0</button><button data-z="ok" class="ok" aria-label="Prüfen">✓</button></div>
+ <div class="aufgabe"><div class="formel">${A.f.replace(/ ([+−·:]) /g," $1&nbsp;")}</div><div class="antwort" id="ant">&nbsp;</div><div id="rueck" class="rueck"></div></div>
+ <div class="tasten" id="tasten">${[1,2,3,4,5,6,7,8,9].map(z=>`<button data-z="${z}">${z}</button>`).join("")}<button data-z="weg" aria-label="Löschen">⌫</button><button data-z="0">0</button><button data-z="ok" class="ok" id="okTaste" aria-label="Prüfen">✓</button></div>
  <div class="unten"><button class="still" data-a="kTipp">Tipp</button><button class="still" data-a="kZettel">Schmierzettel</button></div>
  <div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-a="kLeeren">Zettel leeren</button></div>`;
  zettelAn();}
 function antwortZeigen(){document.getElementById("ant").innerHTML=R.eingabe?tzk(+R.eingabe):"&nbsp;";}
 function pruefen(){const A=R.liste[R.i];if(!R.eingabe)return;const rb=document.getElementById("rueck");
- if(+R.eingabe===A.e){if(R.versuch===0)R.richtig++;R.sterne.push(R.versuch===0?2:1);rb.innerHTML=`<div class="meldung gut"><b>Richtig!</b> ${A.w?`<span class="leise">${A.w}</span>`:""}</div><button class="knopf" data-a="kWeiter">Weiter</button>`;fertigTasten();return;}
+ if(+R.eingabe===A.e){if(R.versuch===0)R.richtig++;R.sterne.push(R.versuch===0?2:1);rb.innerHTML=`<b class="gutText">Richtig!</b> <span class="leise">${A.w||""}</span>`;fertigTasten();return;}
  R.versuch++;
- if(R.versuch===1){R.eingabe="";antwortZeigen();rb.innerHTML=`<div class="meldung"><b>Fast!</b> ${A.t}</div>`;return;}
+ if(R.versuch===1){R.eingabe="";antwortZeigen();rb.innerHTML=`<b class="fastText">Fast!</b> ${A.t}`;return;}
  R.sterne.push(0);R.fehler[A.op]=(R.fehler[A.op]||0)+1;
- rb.innerHTML=`<div class="meldung"><b>Es ist ${tzk(A.e)}.</b> <span class="leise">So geht es: ${A.w}</span></div><button class="knopf" data-a="kWeiter">Weiter</button>`;fertigTasten();}
-function fertigTasten(){document.getElementById("tasten").classList.add("aus");}
+ document.getElementById("ant").innerHTML=tzk(A.e);rb.innerHTML=`<b>Es ist ${tzk(A.e)}.</b> <span class="leise">So geht es: ${A.w}</span>`;fertigTasten();}
+function fertigTasten(){R.fertig=true;document.getElementById("tasten").classList.add("fertig");const o=document.getElementById("okTaste");o.textContent="Weiter";o.dataset.z="";o.dataset.a="kWeiter";o.setAttribute("aria-label","Weiter");}
 function ende(){const p=ich(),k=wahl(p);k.runden++;R.liste.forEach(A=>{const s=k.arten[A.op]||(k.arten[A.op]={gerechnet:0});s.gerechnet++;});sichere();
  const f=FIGUREN.find(x=>x.id===eins(p.figuren));const n=R.liste.length,ok=R.richtig;
  const satz=ok===n?"Alles beim ersten Versuch. Stark!":ok>=n*.7?"Richtig gut gerechnet!":ok>=n*.4?"Gut dran geblieben. Weiter so!":"Jede Runde macht dich schneller. Bleib dran!";
@@ -95,13 +94,13 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
  if(d.a==="kAuswahl")return kopfSeite();
  if(d.a==="kAbbruch"){if(R&&R.i>0&&!confirm("Runde beenden? Diese Runde wird nicht gezählt."))return;R=null;return kopfSeite();}
  if(!R)return;
- if(d.z){if(d.z==="ok")return pruefen();if(d.z==="weg")R.eingabe=R.eingabe.slice(0,-1);else if(R.eingabe.length<6)R.eingabe=(R.eingabe==="0"?"":R.eingabe)+d.z;return antwortZeigen();}
+ if(d.z){if(R.fertig)return;if(d.z==="ok")return pruefen();if(d.z==="weg")R.eingabe=R.eingabe.slice(0,-1);else if(R.eingabe.length<6)R.eingabe=(R.eingabe==="0"?"":R.eingabe)+d.z;return antwortZeigen();}
  if(d.a==="kWeiter"){R.i++;return R.i<R.liste.length?zeigeAufgabe():ende();}
- if(d.a==="kTipp"){const rb=document.getElementById("rueck");if(!rb.innerHTML)rb.innerHTML=`<div class="meldung"><b>Tipp:</b> ${R.liste[R.i].t}</div>`;return;}
+ if(d.a==="kTipp"){if(R.fertig)return;document.getElementById("rueck").innerHTML=`<b>Tipp:</b> ${R.liste[R.i].t}`;return;}
  if(d.a==="kZettel"){const z=document.getElementById("zettel");z.hidden=!z.hidden;if(!z.hidden)document.getElementById("blatt")._groesse();return;}
  if(d.a==="kLeeren"){document.getElementById("blatt")._groesse();return;}
 });
-document.addEventListener("keydown",e=>{if(!R||!document.getElementById("tasten")||document.getElementById("tasten").classList.contains("aus"))return;
+document.addEventListener("keydown",e=>{if(!R||!document.getElementById("tasten"))return;if(R.fertig){if(e.key==="Enter"){R.i++;R.i<R.liste.length?zeigeAufgabe():ende();}return;}
  if(/^[0-9]$/.test(e.key)){if(R.eingabe.length<6)R.eingabe=(R.eingabe==="0"?"":R.eingabe)+e.key;antwortZeigen();}
  else if(e.key==="Backspace"){R.eingabe=R.eingabe.slice(0,-1);antwortZeigen();}
  else if(e.key==="Enter")pruefen();});
