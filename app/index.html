@@ -85,8 +85,8 @@ function farbe(f){document.documentElement.dataset.farbe=f||"wald";const m=docum
 const alsApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const istIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 
-const IOS_TXT=`<div class="hinweise"><b>iPhone und iPad</b><ol><li>In Safari auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben). Bei neueren iPhones steckt es hinter dem Knopf mit den drei Punkten.</li><li><b>Zum Home-Bildschirm</b> wählen.</li><li>Auf <b>Hinzufügen</b> tippen und den Mathetrainer dort öffnen.</li></ol></div>`;
-const ANDROID_TXT=`<div class="hinweise" style="margin-top:10px"><b>Android</b><ol><li>Oben rechts das Menü <b>⋮</b> öffnen.</li><li><b>Zum Startbildschirm hinzufügen</b> oder <b>App installieren</b> wählen.</li><li>Den Mathetrainer dort öffnen.</li></ol></div>`;
+const IOS_TXT=`<div class="hinweise"><b>iPhone und iPad</b><ol><li>Im Browser auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben). Je nach Browser steckt es hinter dem Knopf mit den drei Punkten.</li><li><b>Zum Home-Bildschirm</b> wählen.</li><li>Auf <b>Hinzufügen</b> tippen und den Mathetrainer dort öffnen.</li></ol></div>`;
+const ANDROID_TXT=`<div class="hinweise" style="margin-top:10px"><b>Android</b><ol><li>Im Browser das Menü mit den drei Punkten <b>⋮</b> öffnen.</li><li><b>Zum Startbildschirm hinzufügen</b> oder <b>App installieren</b> wählen.</li><li>Den Mathetrainer dort öffnen.</li></ol></div>`;
 let E=null; // Einrichtung in Arbeit
 function neuePerson(){E={schritt:D.personen.length?3:(alsApp()||D.startGezeigt?1:0),name:"",themen:[],farbe:"wald",figuren:["wolf","salamander"]};zeige();}
 
@@ -99,6 +99,7 @@ function zeige(){
 const farbKnoepfe=(attr,akt)=>`<div class="farbwahl">${FARBEN.map(([id,n,m])=>`<button data-${attr}="${id}" aria-pressed="${akt===id}" style="background:${m[0]};color:${m[1]};border-color:${m[1]}"><span>${n}</span><span class="haken">${akt===id?"✓":`<span class="muster">${m.slice(1).map(c=>`<i style="background:${c}"></i>`).join("")}</span>`}</span></button>`).join("")}</div>`;
 const fuss=()=>`<div class="fuss"><img src="logo.svg" alt=""><span>VARGVIK</span></div>`;
 const kopf=()=>`<div class="kopf">Mathetrainer</div>`;
+const zurueckK=()=>E&&E.aendern?`<button class="still zurueck" data-a="zurueckE">‹ Einstellungen</button>`:`<button class="still zurueck" data-a="schrittZurueck">‹ Zurück</button>`;
 function punkte(n){return `<div class="punkte">${[1,2,3,4,5,6].map(i=>`<i class="${i<=n?"an":""}"></i>`).join("")}</div>`;}
 
 function einrichtung(){
@@ -117,31 +118,30 @@ function einrichtung(){
     </ul></div>
     <p class="leise" style="margin-top:14px">Und ganz ehrlich: Nichts ist perfekt. Auch hier kann sich mal ein Fehler verstecken. Wenn du einen findest, sag uns Bescheid, über „Feedback“ im Menü.</p>
     <button class="knopf" data-a="weiter">Verstanden</button>${fuss()}`;}
-  if(E.schritt===3){h=`${punkte(2)}<h1>Wie sollen wir dich nennen?</h1>
+  if(E.schritt===3){h=`${D.personen.length?"":zurueckK()}${punkte(2)}<h1>Wie sollen wir dich nennen?</h1>
     <input type="text" id="name" maxlength="20" autocomplete="off" value="${esc(E.name)}" placeholder="Name">
     <button class="knopf" data-a="name">Weiter</button>${D.personen.length?`<button class="still" data-a="abbrechen">Abbrechen</button>`:""}`;}
-  else if(E.schritt===4){h=`${punkte(3)}<h1>Was möchtest du üben?</h1><p class="leise">Wähle bis zu vier Themen. Du kannst sie jederzeit ändern, dein Stand bleibt erhalten.</p>
-    <div class="wahl">${THEMEN.map(([id,n])=>`<button data-thema="${id}" aria-pressed="${E.themen.includes(id)}"${!E.themen.includes(id)&&E.themen.length>=4?" disabled":""}>${n}</button>`).join("")}</div>
-    <button class="knopf" data-a="weiter"${E.themen.length?"":" disabled"}>Weiter</button>`;}
-  else if(E.schritt===5){h=`${punkte(4)}<h1>Welche Farben gefallen dir?</h1><p class="leise">Du kannst das Farbschema später in den Einstellungen ändern.</p>
+  else if(E.schritt===4){h=`${zurueckK()}${punkte(3)}<h1>Welche Farben gefallen dir?</h1><p class="leise">Du kannst das Farbschema später in den Einstellungen ändern.</p>
     ${farbKnoepfe("farbe",E.farbe)}
     <button class="knopf" data-a="weiter">Weiter</button>`;}
-  else if(E.schritt===6){h=`${punkte(5)}<h1>Wer begleitet dich?</h1><p class="leise">Such dir zwei Begleiter aus. Du kannst sie später in den Einstellungen ändern.</p>
+  else if(E.schritt===5){h=`${zurueckK()}${punkte(4)}<h1>Wer begleitet dich?</h1><p class="leise">Such dir zwei Begleiter aus. Du kannst sie später in den Einstellungen ändern.</p>
     <div class="figuren">${FIGUREN.map(f=>`<button data-figur="${f.id}" aria-pressed="${E.figuren.includes(f.id)}"${f.bild?"":" disabled"}>${f.bild?`<img src="${f.bild}" alt="">`:`<div class="leer">?</div>`}${f.name}</button>`).join("")}</div>
-    <button class="knopf" data-a="fertig"${E.figuren.length===2?"":" disabled"}>Fertig</button>`;}
+    <button class="knopf" data-a="weiter"${E.figuren.length===2?"":" disabled"}>Weiter</button>`;}
+  else if(E.schritt===6){h=`${zurueckK()}${punkte(5)}<h1>Was möchtest du üben?</h1><p class="leise">Wähle bis zu vier Themen. Du kannst sie jederzeit ändern, dein Stand bleibt erhalten.</p>
+    <div class="wahl">${THEMEN.map(([id,n])=>`<button data-thema="${id}" aria-pressed="${E.themen.includes(id)}"${!E.themen.includes(id)&&E.themen.length>=4?" disabled":""}>${n}</button>`).join("")}</div>
+    <button class="knopf" data-a="fertig"${E.themen.length?"":" disabled"}>Fertig</button>`;}
   app.innerHTML=h;scrollTo(0,0);
 }
 
-function werUebt(){farbe("wald");app.innerHTML=`${kopf()}<h1>Wer übt heute?</h1>${D.personen.map(p=>`<button class="karte" data-person="${p.id}"><b>${esc(p.name)}</b><span>${p.themen.length} ${p.themen.length===1?"Thema":"Themen"}</span></button>`).join("")}<button class="still" data-a="neu">Neue Person</button><p class="leise">Jede Person hat ihren eigenen Stand, ihre Themen, Farben und Begleiter.</p>${fuss()}`;}
+function werUebt(){const z=D.personen.find(p=>p.id===D.zuletzt);farbe(z?z.farbe:"wald");app.innerHTML=`${z?`<button class="still zurueck" data-a="zurueckMenue">‹ Menü</button>`:""}${kopf()}<h1>Wer übt heute?</h1>${D.personen.map(p=>`<button class="karte" data-person="${p.id}"><b>${esc(p.name)}</b><span>${p.themen.length} ${p.themen.length===1?"Thema":"Themen"}</span></button>`).join("")}<button class="still" data-a="neu">Neue Person</button><p class="leise">Jede Person hat ihren eigenen Stand, ihre Themen, Farben und Begleiter.</p>${fuss()}`;}
 
 function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.floor(Math.random()*p.figuren.length)]);const k=([id,n,t])=>`<button class="karte" data-seite="${id}"><b>${n}</b><span>${t}</span></button>`;
   app.innerHTML=`${kopf()}${f&&f.bild?`<img class="begleiter" src="${f.bild}" alt="${f.name}">`:""}
   <h1 style="text-align:center">Hallo, ${esc(p.name)}!</h1>
-  <div class="person">${D.personen.length>1?`<button data-a="wechseln">Person wechseln</button>`:`<button data-a="neu">Weitere Person anlegen</button>`}</div>
   <p class="leise" style="text-align:center">Was möchtest du heute machen?</p>
   ${[["lektionen","Lektionen","Neues Schritt für Schritt lernen"],["ueben","Üben","Deine Themen trainieren"],["kopf","Kopfrechnen","Plus, Minus, Mal, Geteilt, Ketten"],["mix","Mathe-Mix","Gemischt aus dem, was du schon gelernt hast"]].map(k).join("")}
   <div class="trenner"></div>
-  ${[["einstellungen","Einstellungen","Themen, Farben, Begleiter, Stand sichern"],["feedback","Feedback","Sag uns, was gut ist und was nicht"]].map(k).join("")}
+  ${[["wer","Wer übt heute?",D.personen.length>1?`${D.personen.length} Personen · wechseln oder neu anlegen`:"Weitere Person anlegen"],["einstellungen","Einstellungen","Themen, Farben, Begleiter, Stand sichern"],["feedback","Feedback","Sag uns, was gut ist und was nicht"]].map(k).join("")}
   ${fuss()}`;scrollTo(0,0);}
 
 function baldSeite(titel){app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>${titel}</h1><div class="meldung">Kommt bald. Hier wird gerade gebaut.</div>`;}
@@ -160,6 +160,8 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
   if(E){
     if(d.a==="weiter"){if(E.schritt===0){D.startGezeigt=true;sichere();}E.schritt=E.schritt===1?3:E.schritt+1;return einrichtung();}
     if(d.a==="abbrechen"){E=null;return zeige();}
+    if(d.a==="schrittZurueck"){if(E.schritt===3)E.schritt=1;else E.schritt--;return einrichtung();}
+    if(d.a==="zurueckE"){E=null;return einstellungen();}
     if(d.a==="name"){const n=document.getElementById("name").value.trim();if(!n)return document.getElementById("name").focus();E.name=n;E.schritt=4;return einrichtung();}
         if(d.thema){E.themen=E.themen.includes(d.thema)?E.themen.filter(x=>x!==d.thema):[...E.themen,d.thema].slice(0,4);return einrichtung();}
     if(d.farbe){E.farbe=d.farbe;return einrichtung();}
@@ -170,13 +172,15 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
   if(d.person){D.aktiv=d.person;sichere();return zeige();}
   if(d.a==="neu")return neuePerson();
   if(d.a==="menue")return zeige();
-  if(d.a==="wechseln"){D.aktiv=null;sichere();return zeige();}
+  if(d.a==="wechseln"){D.zuletzt=D.aktiv;D.aktiv=null;sichere();return zeige();}
+  if(d.a==="zurueckMenue"){D.aktiv=D.zuletzt;sichere();return zeige();}
   if(d.seite==="einstellungen")return einstellungen();
+  if(d.seite==="wer"){D.zuletzt=D.aktiv;D.aktiv=null;sichere();return zeige();}
   if(d.seite){return baldSeite({lektionen:"Lektionen",ueben:"Üben",kopf:"Kopfrechnen",mix:"Mathe-Mix",feedback:"Feedback"}[d.seite]);}
   if(d.pfarbe){p.farbe=d.pfarbe;sichere();farbe(p.farbe);return einstellungen();}
   if(d.pfigur){p.figuren=p.figuren.includes(d.pfigur)?p.figuren.filter(x=>x!==d.pfigur):[...p.figuren,d.pfigur].slice(-2);if(p.figuren.length<1)p.figuren=[d.pfigur];sichere();return einstellungen();}
   if(d.a==="nameSpeichern"){const n=document.getElementById("pname").value.trim();if(n){p.name=n;sichere();}return einstellungen();}
-  if(d.a==="themenAendern"){E={schritt:4,name:p.name,themen:[...p.themen],farbe:p.farbe,figuren:[...p.figuren],aendern:p.id};return einrichtungAendern();}
+  if(d.a==="themenAendern"){E={schritt:6,name:p.name,themen:[...p.themen],farbe:p.farbe,figuren:[...p.figuren],aendern:p.id};return einrichtungAendern();}
   if(d.a==="sichern")return sichernDatei();
   if(d.a==="laden")return document.getElementById("datei").click();
   if(d.a==="loeschen"){if(!confirmFrage(`${p.name} wirklich löschen? Der Stand ist dann weg.`))return;D.personen=D.personen.filter(x=>x.id!==p.id);D.aktiv=null;sichere();return zeige();}
@@ -185,7 +189,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
 });
 /* Hinweise nur ansehen: nach „Verstanden“ zurück zu den Einstellungen */
 const altEin=einrichtung;
-function einrichtungAendern(){altEin();const k=app.querySelector('[data-a="weiter"]');if(k){k.textContent="Speichern";k.dataset.a="themenFertig";}}
+function einrichtungAendern(){altEin();const k=app.querySelector('[data-a="fertig"]');if(k){k.textContent="Speichern";k.dataset.a="themenFertig";}}
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(E&&E.nurAnsehen&&(b.dataset.a==="weiter")){e.stopImmediatePropagation();E=null;return einstellungen();}
   if(b.dataset.a==="themenFertig"){e.stopImmediatePropagation();const p=D.personen.find(x=>x.id===E.aendern);p.themen=E.themen;E=null;sichere();return einstellungen();}
