@@ -59,7 +59,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .banner img{position:absolute;bottom:0;height:100%;width:auto;z-index:2}
 .banner .li{left:0;transform:translateX(-21%)}
 .banner .re{right:0;transform:translateX(21%) scaleX(-1)}
-.kante{display:block;width:min(62vw,280px);height:auto;margin:28px auto 0;pointer-events:none;position:relative;z-index:1}
+.kante{display:block;width:min(62vw,280px);height:auto;margin:28px auto calc(min(62vw,280px) * -.025);pointer-events:none;position:relative;z-index:1}
 #app:has(.boden){display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box;padding-bottom:0}
 .boden{flex:1;min-height:40px;margin:-2px calc(50% - 50vw) 0;background:var(--karte);border-top:2px solid var(--linie)}
 .kopf{text-align:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--haupt);font-size:1.15rem;margin:2px 0 8px}
