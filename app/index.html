@@ -207,7 +207,7 @@ function einrichtung(){
   app.innerHTML=h;scrollTo(0,0);
 }
 
-function werUebt(){const z=D.personen.find(p=>p.id===D.zuletzt);farbe(z?z.farbe:"wald");app.innerHTML=`${z?`<button class="still zurueck" data-a="zurueckMenue">‹ Menü</button>`:""}${kopf()}<h1>Wer übt heute?</h1>${D.personen.map(p=>`<button class="karte mitSym" data-person="${p.id}">${symHTML(p.symbol,p.farbe)}<span style="display:block"><b>${esc(p.name)}</b><span>${p.themen.length} ${p.themen.length===1?"Thema":"Themen"}</span></span></button>`).join("")}<button class="still" data-a="neu">Neue Person</button><p class="leise">Jede Person hat ihren eigenen Stand, ihre Themen, Farben und Begleiter.</p>${fuss()}`;}
+function werUebt(){const z=D.personen.find(p=>p.id===D.zuletzt);farbe(z?z.farbe:"wald");app.innerHTML=`${z?`<button class="still zurueck" data-a="zurueckMenue">‹ Menü</button>`:""}${kopf()}<h1>Wer übt?</h1>${D.personen.map(p=>`<button class="karte mitSym" data-person="${p.id}">${symHTML(p.symbol,p.farbe)}<span style="display:block"><b>${esc(p.name)}</b><span>${p.themen.length} ${p.themen.length===1?"Thema":"Themen"}</span></span></button>`).join("")}<button class="still" data-a="neu">Neue Person</button><p class="leise">Jede Person hat ihren eigenen Stand, ihre Themen, Farben und Begleiter.</p>${fuss()}`;}
 
 function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.floor(Math.random()*p.figuren.length)]);const k=([id,n,t])=>`<button class="karte" data-seite="${id}"><b>${n}</b><span>${t}</span></button>`;
   app.innerHTML=`${banner(p)}
@@ -216,7 +216,7 @@ function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.flo
   ${window.tagKarte?tagKarte(p):""}
   ${[["lektionen","Lektionen","Neues Schritt für Schritt lernen"],["ueben","Üben","Deine Themen trainieren"],["kopf","Kopfrechnen","Plus, Minus, Mal, Geteilt, Ketten"],["mix","Mathe-Mix","Gemischtes aus Gelerntem"]].map(k).join("")}
   <div class="trenner"></div>
-  ${k(["wer","Wer übt heute?","Person wechseln oder neu anlegen"])}
+  ${k(["wer","Wer übt?","Person wechseln oder neu anlegen"])}
   <div class="zweier"><button class="karte zahnrad" data-seite="einstellungen" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="karte" data-seite="feedback"><b>Feedback</b><span>Was ist gut, was nicht?</span></button></div>
   ${fuss()}`;scrollTo(0,0);}
