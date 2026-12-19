@@ -105,9 +105,8 @@ function tagesaufgabe(p){const t=p.stand.tag;if(t&&t.datum===heute())return t;
  const teile=p.themen.flatMap(x=>UTHEMEN[x]?UTHEMEN[x].teile.map(y=>y[0]):[]).filter(id=>id!=="b-gross");if(!teile.length)return null;
  const id=eins(teile),stufe=Math.min(5,st(p,id).stufe+1);let a,i=0;do{a=TEIL[id].stufen[stufe-1]();}while(++i<30&&a.bild);
  p.stand.tag={datum:heute(),teil:id,stufe,a,erledigt:false,ersterVersuch:false,tage:(t&&t.tage)||0};sichere();return p.stand.tag;}
-window.mixSeite=function(){const p=ich(),t=tagesaufgabe(p);
- app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Mathe-Mix</h1><p class="leise">Gemischt aus dem, was du schon gelernt hast.</p>
- ${t?`<button class="karte" data-a="tagStart"><b>Tagesaufgabe${t.erledigt?" ✓":""}</b><span>${t.erledigt?"Für heute geschafft. Morgen gibt es eine neue.":"Eine Aufgabe, etwas kniffliger. Jeden Tag eine neue."}</span></button>`:`<div class="meldung">Wähle in den Einstellungen ein Thema, dann gibt es hier jeden Tag eine Aufgabe.</div>`}`;scrollTo(0,0);};
+window.tagKarte=function(p){const t=tagesaufgabe(p);if(!t)return "";
+ return `<button class="karte tag${t.erledigt?" erledigt":""}" data-a="tagStart"><b>Tagesaufgabe${t.erledigt?" ✓":""}</b><span>${t.erledigt?"Für heute geschafft. Morgen gibt es eine neue.":"Eine Aufgabe, etwas kniffliger. Jeden Tag eine neue."}</span></button>`;};
 function neueAufgabe(){if(U.tag)return U.tag.a;const T=TEIL[U.teil],s=U.stufe;let a,i=0;do{a=T.stufen[s-1]();}while(++i<40&&U.war.has(a.l));U.war.add(a.l);return a;}
 function zeige(){const a=U.a=neueAufgabe();U.versuch=0;U.fertig=false;U.aktiv=0;U.zw=["","","",""];U.aktivZw=null;
  const mitZw=(U.stufe>=3||U.teil==="b-gross")&&a.mix&&/\[/.test(a.formel)&&(a.ant.art==="bruch"||a.ant.art==="gem");
@@ -162,7 +161,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
  if(d.teil)return start(d.teil);
  if(d.a==="uNochmal"&&U)return start(U.teil);
  if(d.a==="tagStart"){const t=tagesaufgabe(ich());U={teil:t.teil,stufe:t.stufe,i:0,n:1,richtig:0,loes:0,war:new Set(),tag:t};return zeige();}
- if(d.a==="tagZurueck"){U=null;return mixSeite();}
+ if(d.a==="tagZurueck"){U=null;return menue();}
  if(d.a==="uListe")return uebenSeite();
  if(d.a==="uAbbruch"){if(U&&U.i>0&&!confirm("Runde beenden? Diese Runde wird nicht gezählt."))return;U=null;return uebenSeite();}
  if(!U||U.nur)return;
