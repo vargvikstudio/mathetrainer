@@ -30,10 +30,10 @@ p{margin:6px 0}
 .zurueck{width:auto;display:inline-block;padding:0 16px;margin:0 0 6px}
 .karte{display:block;width:100%;text-align:left;background:var(--karte);border:2px solid transparent;border-radius:18px;padding:14px 16px;margin:10px 0;color:var(--text);font:inherit;cursor:pointer}
 .karte b{display:block;font-size:1.15rem}
-.gruppe{position:relative;border:3px solid var(--haupt);border-radius:18px;background:var(--grund);overflow:hidden;padding:0 14px 10px;margin:6px 0 16px}
-.gruppe .gtitel{font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;color:var(--haupt);text-align:center;font-size:clamp(1rem,5vw,1.5rem);padding:20px 0 14px}
-.gruppe img{position:relative;z-index:1;display:block;width:100%;height:auto}
-.gruppe i{position:absolute;left:0;right:0;bottom:0;height:34px;background:radial-gradient(ellipse 46% 55% at 50% 38%,rgba(0,0,0,.22),transparent 70%),var(--karte);border-top:2px solid var(--linie)}
+/* Gruppenbild von Eila und Nora mit eigenem dunklem Hintergrund und Boden (19.12.2026) */
+.gruppe{position:relative;border:3px solid var(--haupt);border-radius:18px;background:#17191E;overflow:hidden;padding:0;margin:6px 0 16px}
+.gruppe .gtitel{font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;color:#F2C14E;text-align:center;font-size:clamp(1rem,5vw,1.5rem);padding:20px 0 4px}
+.gruppe img{display:block;width:100%;height:auto}
 .karte.tag{border-color:var(--akzent)}.karte.tag.erledigt{border-color:transparent;opacity:.75}
 .profil{display:inline-grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--card);border:2px solid currentColor;padding:0}.profil svg{width:76%;height:76%}
 .karte.mitSym{display:flex;align-items:center;gap:14px}
@@ -180,7 +180,7 @@ const kopf=()=>`<div class="kopf">Mathetrainer</div>`;
 const zurueckK=()=>E&&E.aendern?`<button class="still zurueck" data-a="zurueckE">‹ Einstellungen</button>`:`<button class="still zurueck" data-a="schrittZurueck">‹ Zurück</button>`;
 function punkte(n){return `<div class="punkte">${[1,2,3,4,5,6].map(i=>`<i class="${i<=n?"an":""}"></i>`).join("")}</div>`;}
 
-const GRUPPE=`<div class="gruppe"><div class="gtitel">Mathetrainer</div><img src="figuren/gruppe.webp" alt="Vektor, Zack, Elli und Prisma"><i></i></div>`;
+const GRUPPE=`<div class="gruppe"><div class="gtitel">Mathetrainer</div><img src="figuren/gruppe.webp" alt="Vektor, Zack, Elli und Prisma"></div>`;
 function einrichtung(){
   farbe(E.farbe);const s=E.schritt;let h="";
   if(s===0){h=`${GRUPPE}
