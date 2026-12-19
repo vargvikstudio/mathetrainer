@@ -51,10 +51,11 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .gruss{display:flex;justify-content:center;gap:6px;margin:10px 0}
 .gruss img{height:120px;width:auto}
 .banner{position:relative;height:clamp(118px,36vw,170px);border:3px solid var(--haupt);border-radius:18px;background:var(--grund);overflow:hidden;margin:4px 0 14px}
-.banner .titel{position:absolute;inset:0;display:grid;place-items:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:var(--haupt);font-size:clamp(.85rem,4.2vw,1.35rem);padding:0 31%;text-align:center;z-index:1}
+.banner .titel{position:absolute;inset:0;display:grid;place-items:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;color:var(--haupt);font-size:clamp(.72rem,3.7vw,1.35rem);padding:0 29%;text-align:center;white-space:nowrap;z-index:3}
 .banner img{position:absolute;bottom:0;height:100%;width:auto;z-index:2}
 .banner .li{left:-9%}
 .banner .re{right:-3%;transform:scaleX(-1)}
+.kante{display:block;width:min(62vw,280px);height:auto;margin:28px auto -40px;pointer-events:none}
 .kopf{text-align:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--haupt);font-size:1.15rem;margin:2px 0 8px}
 .fuss{display:flex;align-items:center;justify-content:center;gap:8px;margin:36px 0 0;color:var(--leise);font-family:"Tektur",system-ui,sans-serif;font-weight:500;letter-spacing:.22em;font-size:.9rem}
 .fuss img{width:30px;height:auto}
@@ -141,7 +142,7 @@ function einrichtung(){
     <p>So startet er wie eine App, und dein Stand ist dort sicher aufgehoben.</p>
     ${(istIOS?[IOS_TXT,ANDROID_TXT]:[ANDROID_TXT,IOS_TXT]).join("")}
     <p class="leise">Wichtig auf dem iPhone: Browser und Startbildschirm speichern getrennt. Wer im Browser übt, findet den Stand in der App nicht wieder.</p>
-    <button class="still" data-a="weiter">Trotzdem im Browser weiter</button>`;}
+    <button class="still" data-a="weiter">Trotzdem im Browser weiter</button><img class="kante" src="figuren/zack-kante.webp" alt="">`;}
   else if(s===1){h=`${punkte(1)}<div class="gruss">${FIGUREN.filter(f=>f.bild).map(f=>`<img src="${f.bild}" alt="${f.name}">`).join("")}</div>
     <h1>Hallo!</h1><p>Schön, dass du da bist. Bevor es losgeht, kurz das Wichtigste:</p>
     <div class="hinweise"><ul>
@@ -149,7 +150,7 @@ function einrichtung(){
       <li>Löschst du das Symbol oder die Browserdaten, ist der Stand weg. Dagegen hilft „Stand sichern“ in den Einstellungen.</li>
     </ul></div>
     <p class="leise" style="margin-top:14px">Und ganz ehrlich: Nichts ist perfekt. Auch hier kann sich mal ein Fehler verstecken. Wenn du einen findest, sag uns Bescheid, über „Feedback“ im Menü.</p>
-    <button class="knopf" data-a="weiter">Verstanden</button>`;}
+    <button class="knopf" data-a="weiter">Verstanden</button><img class="kante" src="figuren/zack-kante.webp" alt="">`;}
   if(E.schritt===3){h=`${D.personen.length?"":zurueckK()}${punkte(2)}<h1>Wie sollen wir dich nennen?</h1>
     <input type="text" id="name" maxlength="20" autocomplete="off" value="${esc(E.name)}" placeholder="Name">
     <button class="knopf" data-a="name">Weiter</button>${D.personen.length?`<button class="still" data-a="abbrechen">Abbrechen</button>`:""}`;}
