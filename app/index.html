@@ -36,6 +36,7 @@ p{margin:6px 0}
 input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border-radius:14px;background:var(--feld);color:var(--text);font:inherit;padding:0 14px}
 .hinweise{background:var(--karte);border-radius:18px;padding:12px 18px}
 .hinweise li{margin:6px 0}
+.ic{width:1.25em;height:1.25em;vertical-align:-.25em;display:inline-block;color:var(--haupt);background:var(--feld);border-radius:6px;padding:1px}
 .figuren{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .figuren button{border:3px solid var(--linie);border-radius:18px;background:var(--karte);padding:8px;color:var(--text);font:inherit;font-weight:600;cursor:pointer;min-height:150px}
 .figuren button[aria-pressed=true]{border-color:var(--haupt)}
@@ -86,8 +87,8 @@ function farbe(f){document.documentElement.dataset.farbe=f||"wald";const m=docum
 const alsApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const istIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 
-const IOS_TXT=`<div class="hinweise"><b>iPhone und iPad</b><ol><li>Im Browser auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben). Je nach Browser steckt es hinter dem Knopf mit den drei Punkten.</li><li><b>Zum Home-Bildschirm</b> wählen.</li><li>Auf <b>Hinzufügen</b> tippen und den Mathetrainer dort öffnen.</li></ol></div>`;
-const ANDROID_TXT=`<div class="hinweise" style="margin-top:10px"><b>Android</b><ol><li>Im Browser das Menü mit den drei Punkten <b>⋮</b> öffnen.</li><li><b>Zum Startbildschirm hinzufügen</b> oder <b>App installieren</b> wählen.</li><li>Den Mathetrainer dort öffnen.</li></ol></div>`;
+const IOS_TXT=`<div class="hinweise"><b>iPhone und iPad</b><ol><li>Im Browser auf <b>Teilen</b> <svg class="ic" viewBox="0 0 24 24" aria-label="Teilen-Symbol"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 10H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> tippen. Je nach Browser steckt es hinter dem Knopf mit den drei Punkten.</li><li><b>Zum Home-Bildschirm</b> wählen.</li><li>Auf <b>Hinzufügen</b> tippen und den Mathetrainer dort öffnen.</li></ol></div>`;
+const ANDROID_TXT=`<div class="hinweise" style="margin-top:10px"><b>Android</b><ol><li>Im Browser das Menü <svg class="ic" viewBox="0 0 24 24" aria-label="Drei-Punkte-Menü"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg> öffnen.</li><li><b>Zum Startbildschirm hinzufügen</b> oder <b>App installieren</b> wählen.</li><li>Den Mathetrainer dort öffnen.</li></ol></div>`;
 let E=null; // Einrichtung in Arbeit
 function neuePerson(){E={schritt:D.personen.length?3:(alsApp()||D.startGezeigt?1:0),name:"",themen:[],farbe:"wald",figuren:["wolf","salamander"]};zeige();}
 
@@ -142,7 +143,7 @@ function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.flo
   <p class="leise" style="text-align:center">Was möchtest du heute machen?</p>
   ${[["lektionen","Lektionen","Neues Schritt für Schritt lernen"],["ueben","Üben","Deine Themen trainieren"],["kopf","Kopfrechnen","Plus, Minus, Mal, Geteilt, Ketten"],["mix","Mathe-Mix","Gemischt aus dem, was du schon gelernt hast"]].map(k).join("")}
   <div class="trenner"></div>
-  ${[["wer","Wer übt heute?",D.personen.length>1?`${D.personen.length} Personen · wechseln oder neu anlegen`:"Weitere Person anlegen"],["einstellungen","Einstellungen","Themen, Farben, Begleiter, Stand sichern"],["feedback","Feedback","Sag uns, was gut ist und was nicht"]].map(k).join("")}
+  ${[["wer","Wer übt heute?","Person wechseln oder neu anlegen"],["einstellungen","Einstellungen","Themen, Farben, Begleiter, Stand sichern"],["feedback","Feedback","Sag uns, was gut ist und was nicht"]].map(k).join("")}
   ${fuss()}`;scrollTo(0,0);}
 
 function baldSeite(titel){app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>${titel}</h1><div class="meldung">Kommt bald. Hier wird gerade gebaut.</div>`;}
