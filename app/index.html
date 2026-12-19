@@ -64,7 +64,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .banner .re{right:0;transform:translateX(21%) scaleX(-1)}
 /* Zack ist im Bild schmaler, deshalb weniger weit nach außen (Eila, 19.12.2026) */
 .banner .li.f-salamander{transform:translateX(-9%)}.banner .re.f-salamander{transform:translateX(9%) scaleX(-1)}
-.kante{width:min(62vw,280px);margin:28px auto 0;pointer-events:none;position:relative;z-index:1}.kante img{display:block;width:100%;height:auto;margin-bottom:-2.5%}.kante i{position:absolute;left:22%;right:22%;bottom:0;height:2px;background:var(--linie)}
+.kante{width:min(62vw,280px);margin:28px auto 0;pointer-events:none;position:relative;z-index:1}.kante img{display:block;width:100%;height:auto;margin-bottom:-2.5%}.kante.otter img{margin-bottom:0}.kante.otter i{left:20%;right:20%}.kante i{position:absolute;left:22%;right:22%;bottom:0;height:2px;background:var(--linie)}
 #app:has(.boden){display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box;padding-bottom:0}
 .boden{flex:1;min-height:40px;margin:-2px calc(50% - 50vw) 0;background:var(--karte);border-top:2px solid var(--linie)}
 .kopf{text-align:center;font-family:"Tektur",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--haupt);font-size:1.15rem;margin:2px 0 8px}
@@ -205,7 +205,7 @@ function einrichtung(){
     <button class="knopf" data-a="weiter"${E.figuren.length===2?"":" disabled"}>Weiter</button>`;}
   else if(E.schritt===6){h=`${zurueckK()}${punkte(5)}<h1>Was möchtest du üben?</h1><p class="leise">Wähle bis zu vier Themen. Du kannst sie jederzeit ändern, dein Stand bleibt erhalten.</p>
     <div class="wahl">${THEMEN.map(([id,n])=>`<button data-thema="${id}" aria-pressed="${E.themen.includes(id)}"${!E.themen.includes(id)&&E.themen.length>=4?" disabled":""}>${n}</button>`).join("")}</div>
-    <button class="knopf" data-a="fertig"${E.themen.length?"":" disabled"}>Fertig</button>`;}
+    <button class="knopf" data-a="fertig"${E.themen.length?"":" disabled"}>Fertig</button>${kanteHTML(OTTER_KANTE)}`;}
   app.innerHTML=h;scrollTo(0,0);
 }
 
@@ -223,7 +223,8 @@ function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.flo
   <button class="karte" data-seite="feedback"><b>Feedback</b><span>Was ist gut, was nicht?</span></button></div>
   ${fuss()}`;scrollTo(0,0);}
 
-const kanteHTML=(bild="figuren/zack-kante.webp")=>`<div class="kante"><img src="${bild}" alt=""><i></i></div><div class="boden"></div>`;
+const OTTER_KANTE="figuren/otter-kante.webp";
+const kanteHTML=(bild="figuren/zack-kante.webp")=>`<div class="kante${bild===OTTER_KANTE?" otter":""}"><img src="${bild}" alt=""><i></i></div><div class="boden"></div>`;
 function baldSeite(titel){app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>${titel}</h1><div class="meldung">Kommt bald. Hier wird gerade gebaut.</div>`;}
 
 function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Einstellungen</h1>

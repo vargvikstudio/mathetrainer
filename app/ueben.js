@@ -121,7 +121,7 @@ function zeige(){const a=U.a=neueAufgabe();U.versuch=0;U.fertig=false;U.aktiv=0;
  ${a.wahl?`<div class="optionen" id="tasten">${misch2([a.richtig,...a.falsch]).map(o=>`<button data-opt="${encodeURIComponent(o)}">${bruchHTML(o)}</button>`).join("")}</div><div class="unten"><button class="still" data-a="uTipp" disabled>Tipp</button><button class="still" data-a="uZettel">Schmierzettel</button></div>`:
  `<div class="tasten" id="tasten">${[1,2,3,4,5,6,7,8,9].map(z=>`<button data-uz="${z}">${z}</button>`).join("")}<button data-uz="weg" aria-label="Löschen">⌫</button><button data-uz="0">0</button><button data-uz="ok" class="ok" id="okTaste" aria-label="Prüfen">✓</button></div>
  <div class="unten${mitZw?" drei":""}"><button class="still" data-a="uTipp">Tipp</button>${mitZw?`<button class="still" data-a="uZw">Zwischen&shy;schritte</button>`:""}<button class="still" data-a="uZettel">Schmierzettel</button></div>`}
- <div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-a="uLeeren">Zettel leeren</button></div>${U.tag?kanteHTML():""}`;
+ <div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-a="uLeeren">Zettel leeren</button></div>${U.tag?kanteHTML(OTTER_KANTE):""}`;
  felder();window.zettelAn&&zettelAn();}
 function felder(){document.querySelectorAll("[data-feld]").forEach((b,i)=>{b.textContent=U.f[i]||"";b.classList.toggle("akt",U.aktivZw===null&&i===U.aktiv&&!U.fertig);});document.querySelectorAll("[data-zw]").forEach((b,i)=>{b.textContent=U.zw[i]||"";b.classList.toggle("akt",U.aktivZw===i&&!U.fertig);});}
 function fertig(){U.fertig=true;felder();const t=document.getElementById("tasten");t.classList.add("fertig");
