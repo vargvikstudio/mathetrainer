@@ -70,12 +70,22 @@ for(const k of ["r-klammer","r-erweitern","r-kuerzen"])FL[k]=bis100(FL[k],mixTxt
 const app=document.getElementById("app");
 /* Bruch-Darstellung: [z/n] untereinander, ? als Kästchen */
 const bruchHTML=s=>String(s).replace(/\[([^\/\]]+)\/([^\]]+)\]/g,(_,z,n)=>`<span class="br"><span>${z==="?"?"□":z}</span><span>${n==="?"?"□":n}</span></span>`).replace(/ ([+−·:=]) /g," $1&nbsp;");
+/* Brüche mit großen Zahlen (Eila, 19.12.2026): querbeet Kürzen, Plus/Minus, Mal, Geteilt. Größte Zahl je Stufe: 30, 48, 72, 100, 144. */
+const GL=[30,48,72,100,144],GD=[12,15,18,24,30];
+const gross=n=>{const L=GL[n-1],art=r(0,3);
+ if(art===0){let z,m,k;do{[z,m]=echt(2,12);k=r(3,24);}while(m*k>L||m*k<L/2);return M("r-gross",KU,`${BZ(z*k,m*k)} =`,bz(z,m),`${z*k} : ${k} = ${z} und ${m*k} : ${k} = ${m}`,`Teile oben und unten durch die gleiche Zahl. Fang zum Beispiel mit ${kleinster(k)} an.`);}
+ if(art===1){let a,m,c,k,N,z,pl;do{pl=Math.random()<.5;m=r(4,GD[n-1]);k=r(4,GD[n-1]);a=r(1,m-1);c=r(1,k-1);N=kgv(m,k);z=a*N/m+(pl?1:-1)*c*N/k;}while(m===k||m%k===0||k%m===0||ggt(m,k)<2||N>L||N<L/3||z<=0||z>=N||ggt(a,m)>1||ggt(c,k)>1||kurz(z,N)[1]===1);
+  const u=pl?"+":"−";return M("r-gross",KU,`${BZ(a,m)} ${u} ${BZ(c,k)} =`,bz(z,N),`${BZ(a*N/m,N)} ${u} ${BZ(c*N/k,N)} = ${gek(z,N)}`,`Such den kleinsten gemeinsamen Nenner. Hier ist es ${N}, nicht ${m*k}.`);}
+ const geteilt=art===3;let a,m,c,k,b1,b2;do{[a,m]=[r(2,L),r(3,L)];[c,k]=[r(2,L),r(3,L)];b1=geteilt?c:k;b2=geteilt?k:c;}while(a>=m||c>=k||ggt(a,m)>1||ggt(c,k)>1||ggt(a,b1)<2||ggt(b2,m)<2||Math.max(m,k)<L/3||kurz(a*b2,m*b1)[1]===1||n<5&&a*b2>=m*b1||kurz(a*b2,m*b1)[1]>GD[n-1]||kurz(a*b2,m*b1)[0]>40);
+ const g1=ggt(a,b1),g2=ggt(b2,m),zz=a*b2/(g1*g2),nn=m*b1/(g1*g2),mal=`${BZ(a,m)} · ${BZ(b2,b1)}`,kurzW=`Über Kreuz kürzen: ${a} und ${b1} durch ${g1}, ${b2} und ${m} durch ${g2}. ${BZ(a/g1,m/g2)} · ${BZ(b2/g2,b1/g1)} = ${kB(zz,nn)}`;
+ return M("r-gross",KU,`${BZ(a,m)} ${geteilt?":":"·"} ${BZ(c,k)} =`,bz(a*b2,m*b1),(geteilt?`${mal}. `:"")+kurzW,(geteilt?"Erst Kehrwert vom zweiten Bruch, dann mal. ":"")+"Kürze vor dem Malnehmen über Kreuz, dann bleiben die Zahlen klein.");};
 const UTHEMEN={
  brueche:{name:"Brüche",teile:[
   ["b-erweitern","Erweitern",FLS("r-erweitern")],["b-kuerzen","Kürzen",FLS("r-kuerzen")],["b-vergleichen","Vergleichen",bis(1,5).map(n=>()=>bVergleich(n))],
   ["b-bruchteil","Bruchteil von etwas",bis(1,5).map(n=>()=>ohneProzent(n))],["b-plusminus","Plus und Minus",FLS("r-bruchplus")],["b-mal","Mal",FLS("r-bruchmal")],
   ["b-geteilt","Geteilt",FLS("r-bruchdurch")],["b-gemischt","Gemischte Zahlen",FLS("r-gemischt")],
-  ["b-alles","Alles gemischt",bis(1,5).map(n=>()=>eins([FL["r-erweitern"],FL["r-kuerzen"],bVergleich,ohneProzent,FL["r-bruchplus"],FL["r-bruchmal"],FL["r-bruchdurch"],FL["r-gemischt"]])(n))]]},
+  ["b-alles","Alles gemischt",bis(1,5).map(n=>()=>eins([FL["r-erweitern"],FL["r-kuerzen"],bVergleich,ohneProzent,FL["r-bruchplus"],FL["r-bruchmal"],FL["r-bruchdurch"],FL["r-gemischt"]])(n))],
+  ["b-gross","Brüche mit großen Zahlen",bis(1,5).map(n=>()=>gross(n))]]},
  rechenregeln:{name:"Rechenregeln anwenden",teile:[["punkt-vor-strich","Punkt vor Strich und Klammern",FLS("r-klammer")]]}
 };
 const TEIL={};for(const [tid,t] of Object.entries(UTHEMEN))for(const [id,name,stufen] of t.teile)TEIL[id]={id,name,stufen,thema:tid};
@@ -86,12 +96,12 @@ let U=null;
 window.uebenSeite=function(){const p=ich();
  const gew=p.themen.map(t=>[t,UTHEMEN[t]]);
  app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Üben</h1><p class="leise">Deine Themen. Die Sterne zeigen deine Stufe, sie wächst mit.</p>
- ${gew.map(([tid,t])=>t?`<h2>${t.name}</h2>${t.teile.map(([id,n])=>{const s=st(p,id);return `<button class="karte teil" data-teil="${id}"><b>${n}</b><span class="stufe" aria-label="Stufe ${s.stufe} von 5">${sterne(s.stufe)}</span></button>`;}).join("")}`:`<h2>${(THEMEN.find(x=>x[0]===tid)||[,tid])[1]}</h2><div class="meldung">Kommt bald.</div>`).join("")}
+ ${gew.map(([tid,t])=>t?`<h2>${t.name}</h2>${t.teile.map(([id,n])=>{const s=st(p,id);return `<button class="karte teil" data-teil="${id}"><b>${n}${id==="b-gross"?`<small class="leise" style="display:block;font-weight:400;font-size:.85rem">Erst, wenn „Alles gemischt“ sitzt.</small>`:""}</b><span class="stufe" aria-label="Stufe ${s.stufe} von 5">${sterne(s.stufe)}</span></button>`;}).join("")}`:`<h2>${(THEMEN.find(x=>x[0]===tid)||[,tid])[1]}</h2><div class="meldung">Kommt bald.</div>`).join("")}
  <p class="leise" style="margin-top:18px">Andere Themen wählst du in den Einstellungen.</p>`;scrollTo(0,0);};
 
 function neueAufgabe(){const T=TEIL[U.teil],s=U.stufe;let a,i=0;do{a=T.stufen[s-1]();}while(++i<40&&U.war.has(a.l));U.war.add(a.l);return a;}
 function zeige(){const a=U.a=neueAufgabe();U.versuch=0;U.fertig=false;U.aktiv=0;U.zw=["","","",""];U.aktivZw=null;
- const mitZw=U.stufe>=3&&a.mix&&/\[/.test(a.formel)&&(a.ant.art==="bruch"||a.ant.art==="gem");
+ const mitZw=(U.stufe>=3||U.teil==="b-gross")&&a.mix&&/\[/.test(a.formel)&&(a.ant.art==="bruch"||a.ant.art==="gem");
  const zop=/ : | · /.test(a.formel)?"·":/ − /.test(a.formel)?"−":"+";
  const zf=i=>`<button class="feld" data-zw="${i}"></button>`;
  const art=a.wahl?"wahl":a.ant.art;U.f=art==="wahl"?[]:Array({zahl:1,bruch:2,gem:3}[art]).fill("");
