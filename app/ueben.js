@@ -263,7 +263,7 @@ window.uebenSeite=function(){const p=ich();
 /* Tagesaufgabe (Eila, 19.12.2026): eine Aufgabe pro Tag aus den eigenen Themen, eine Stufe über der eigenen. Gleiche Aufgabe den ganzen Tag. Unten schaut eine Figur über die Kante (Platzhalter Zack, später der Otter). */
 const heute=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
 function tagesaufgabe(p){const t=p.stand.tag;if(t&&t.datum===heute())return t;
- const teile=p.themen.flatMap(x=>UTHEMEN[x]?UTHEMEN[x].teile.map(y=>y[0]):[]).filter(id=>id!=="b-gross");if(!teile.length)return null;
+ const teile=p.themen.flatMap(x=>UTHEMEN[x]?UTHEMEN[x].teile.map(y=>y[0]):[]).filter(id=>!["b-gross","selbst-schreiben","gemischt","b-alles","klammern-mix"].includes(id));if(!teile.length)return null;
  const id=eins(teile),stufe=Math.min(5,st(p,id).stufe+1);let a,i=0;do{a=TEIL[id].stufen[stufe-1]();}while(++i<30&&a.bild);
  p.stand.tag={datum:heute(),teil:id,stufe,a,erledigt:false,ersterVersuch:false,tage:(t&&t.tage)||0};sichere();return p.stand.tag;}
 window.tagKarte=function(p){const t=tagesaufgabe(p);if(!t)return "";
