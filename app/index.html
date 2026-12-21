@@ -153,6 +153,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .optionen.fertig button{pointer-events:none}
 .teil{display:flex;justify-content:space-between;align-items:center}
 .stufe{font-size:1.1rem;letter-spacing:.1em}.voll{color:var(--akzent)}.leer{color:var(--linie)}
+.recht-text h2{font-size:1.05rem;margin:20px 0 6px}.recht-text p{line-height:1.5;margin:0 0 10px}.recht-text a{color:var(--haupt)}
 .meldung{background:var(--karte);border-left:5px solid var(--hinweis);border-radius:12px;padding:10px 14px;margin:12px 0}
 </style>
 </head>
@@ -197,6 +198,27 @@ function zeige(){
   farbe(ich().farbe);menue();
 }
 const farbKnoepfe=(attr,akt)=>`<div class="farbwahl">${FARBEN.map(([id,n,m])=>`<button data-${attr}="${id}" aria-pressed="${akt===id}" style="background:${m[0]};color:${m[1]};border-color:${m[1]}"><span>${n}</span><span class="haken">${akt===id?"✓":`<span class="muster">${m.slice(1).map(c=>`<i style="background:${c}"></i>`).join("")}</span>`}</span></button>`).join("")}</div>`;
+const DSE=`<div class="recht-text">
+<p><b>Kurz gesagt:</b> Der Mathetrainer speichert alles nur auf deinem Gerät. Es gibt keine Anmeldung, keine Cookies, kein Tracking und keine Werbung. Die App schickt keine Daten an uns.</p>
+<h2>Wer verantwortlich ist</h2>
+<div class="meldung">Name und Anschrift folgen mit dem Impressum.</div>
+<h2>Was auf deinem Gerät gespeichert wird</h2>
+<p>Damit du weiterüben kannst, merkt sich die App im Speicher deines Browsers: die Namen der Personen, die du anlegst, die gewählten Themen, Farben, Begleiter und Symbole sowie Stufen und Ergebnisse der Runden. Diese Daten bleiben auf deinem Gerät und werden nicht übertragen. Wir können sie nicht sehen.</p>
+<p>Ein echter Name ist nicht nötig, ein Spitzname reicht.</p>
+<p>Das Speichern ist nötig, damit die App so funktioniert, wie du sie nutzen willst (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<p>Löschen kannst du alles selbst: in den Einstellungen mit „… löschen“ für eine Person oder, für alles, indem du im Browser die Websitedaten dieser Seite löschst.</p>
+<h2>Stand sichern</h2>
+<p>„Stand sichern“ erstellt eine Datei auf deinem Gerät. Sie wird nicht an uns geschickt. Wo du sie aufbewahrst, entscheidest du.</p>
+<h2>Hosting bei GitHub Pages</h2>
+<p>Die App liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technische Daten, die jeder Browser mitschickt, zum Beispiel IP-Adresse, Zeitpunkt, aufgerufene Datei und Browserangaben. GitHub speichert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken. Wir haben auf diese Daten keinen Zugriff und werten sie nicht aus.</p>
+<p>Rechtsgrundlage ist unser berechtigtes Interesse, die App sicher und zuverlässig bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert, für die Übermittlung in die USA gilt damit der Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).</p>
+<p>Mehr dazu: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+<h2>Was es hier nicht gibt</h2>
+<p>Keine Cookies, keine Analyse- oder Werbedienste, keine Anmeldung. Die Schrift liegt auf demselben Server wie die App, es werden keine Inhalte von anderen Anbietern geladen.</p>
+<h2>Deine Rechte</h2>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Widerspruch (Art. 15 bis 18 und 21 DSGVO). Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>
+<p class="leise">Stand: Dezember 2026</p>
+</div>`;
 const fuss=()=>`<div class="fuss"><img src="logo.svg" alt=""><span>VARGVIK</span></div><div class="recht"><button data-recht="impressum">Impressum</button><button data-recht="datenschutz">Datenschutz</button></div>`;
 const banner=p=>{const [a,b]=p.figuren;const im=(id,cl)=>{const f=FIGUREN.find(x=>x.id===id);return f&&f.bild?`<img class="${cl} f-${id}" src="figuren/banner-${id}.webp" alt="${f.name}">`:"";};return `<div class="banner">${im(a,"li")}<div class="titel">Mathetrainer</div>${im(b,"re")}</div>`;};
 const kopf=()=>`<div class="kopf">Mathetrainer</div>`;
@@ -267,7 +289,7 @@ function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurue
 
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,p=ich();
   if(d.sym){b.parentNode.querySelectorAll("[data-sym]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(E&&!E.nurAnsehen)E.symbol=d.sym;else if(p){p.symbol=d.sym;sichere();}return;}
-  if(d.recht){app.innerHTML=`<button class="still zurueck" data-a="${E?"rechtZurueck":"menue"}">‹ Zurück</button><h1>${d.recht==="impressum"?"Impressum":"Datenschutz"}</h1><div class="meldung">Wird gerade erstellt.</div>${d.recht==="datenschutz"?`<p>Kurz vorab: Der Mathetrainer speichert alles nur auf deinem Gerät. Es gibt keine Anmeldung, und die App verschickt keine Daten.</p>`:""}`;scrollTo(0,0);return;}
+  if(d.recht){app.innerHTML=`<button class="still zurueck" data-a="${E?"rechtZurueck":"menue"}">‹ Zurück</button><h1>${d.recht==="impressum"?"Impressum":"Datenschutz"}</h1>${d.recht==="datenschutz"?DSE:`<div class="meldung">Wird gerade erstellt.</div>`}`;scrollTo(0,0);return;}
   if(d.a==="rechtZurueck"){return einrichtung();}
   if(E){
     if(d.a==="weiter"){if(E.schritt===0){D.startGezeigt=true;sichere();}E.schritt=E.schritt===1?3:E.schritt+1;return einrichtung();}
