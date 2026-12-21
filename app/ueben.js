@@ -170,8 +170,67 @@ const akInnen=()=>{const n=r(2,9),[a,c]=akPaar(n,Math.random()<.6),op=eins(["+",
 const akWahl=()=>{const n=r(2,9),[a,c]=akPaar(n,Math.random()<.5),op=eins(["+","−"]),A=n*a,C=n*c,L=`${A===1?"":A+" · "}x ${op} ${C}`,R0=`${n} · (${xs(a)} ${op} ${c})`,f=[`${n} · (${xs(a)} ${op} ${C})`,`${n} · (${xs(A)} ${op} ${c})`,`${n+1} · (${xs(a)} ${op} ${c})`].filter((v,i,l)=>v!==R0&&l.indexOf(v)===i);return {...q(`Wie sieht ${L} ausgeklammert aus?`,R0,f,`In ${A} und ${C} steckt ${n}. ${A} : ${n} = ${a} und ${C} : ${n} = ${c}.`)(),s:"ak-wahl"};};
 const AKL=[akFaktor("ak-zahl",false,true),akFaktor("ak-x",true,false,false),akInnen,akFaktor("ak-mehr",true,true),()=>eins([akFaktor("ak-mehr",true,true),akInnen,akWahl,akWahl])()];
 
-return {PM,MG,ZWEI,BEIDE,TEXTE,HZ,BR,W2,W3,KM,AKL};})();
-const konv=a=>{if(a.wahl)return {...a,weg:a.warum,l:a.frage+a.richtig};
+const wKlein=a=>{const d=Math.random()<.3,l=a.l.replace(/X/g,"x"),re=a.r.replace(/X/g,"x");return d?[re,l]:[l,re];};
+const SEL=[[()=>eins([plus,minusA])(40),"sel-1"],[()=>eins([()=>mal(bis(2,10),2,10),()=>durchA(bis(2,10),2,10)])(),"sel-1"],[()=>eins([zsMal(2,10,2,10,20),zsDurch(10,10,10)])(),"sel-2"],[()=>eins([bsEinf(5,2,5,10),bsMinus(false)])(),"sel-3"],[()=>eins([bsZwei(1,5,5,10),bsMinus(true)])(),"sel-3"]].map(([g,s])=>()=>{const a=g(),[l,re]=wKlein(a);return {schreib:true,s,x:a.x,l,r:re,tipp:""};});
+return {PM,MG,ZWEI,BEIDE,TEXTE,HZ,BR,W2,W3,KM,AKL,SEL};})();
+/* Alles selbst schreiben: Logik aus der Werkstatt (21.12.2026) */
+const WS=(()=>{const $=q=>document.querySelector(q);
+const kx=s=>String(s).replace(/\[([^\/\]]+)\/([^\]]+)\]/g,'<span class="bruch"><span>$1</span><span>$2</span></span>').replace(/(?<![a-z])x(?![a-z])/g,'<span class="x">x</span>').replace(/□/g,'<span class="kluecke">?</span>');
+const kZeilen=L=>{const m=Math.max(0,...L.map(z=>z[0].length))+Math.max(0,...L.map(z=>z[1].length+(z[2]?z[2].length+2:0))),E=t=>kx(m>25?String(t).replace(/ ([·:]) /g,"$1"):t);return `<div class="kzeilen${m>29?" mini":m>21?" klein":m>14?" mittel":""}">`+L.map(([l,re,o])=>`<span class="kli">${E(l)}</span><span>=</span><span>${E(re)}</span><span class="kop">${o?"| "+E(o):""}</span>`).join("")+"</div>";};
+/* Alles selbst schreiben: rechts hinter den Strich, was auf beiden Seiten passiert, darunter gleich die ausgerechnete nächste Zeile. */
+const wNah=(a,b)=>Math.abs(a-b)<1e-7*Math.max(1,Math.abs(a),Math.abs(b));
+// Liest eine Seite wie 5·x+2 als a·x+b. null: unvollständig, {f}: nicht erlaubt
+function wLies(s){s=s.replace(/ /g,"");let i=0,xt=0,ct=0,krumm=false;const halt=f=>{throw {f};};
+  const zahl=()=>{let z="";while(/\d/.test(s[i]||""))z+=s[i++];return z;};
+  const fak=()=>{if(s[i]==="−"){i++;const v=fak();return {a:-v.a,b:-v.b,neg:true,x:v.x};}if(s[i]==="x"){i++;return {a:1,b:0,x:true};}const z=zahl();if(!z)halt(0);return {a:0,b:Number(z)};};
+  const term=()=>{let v=fak(),n=1,x=v.x,eins1=!v.x&&v.b===1;while(i<s.length&&!/[+−]/.test(s[i])){let op="·";if(/[·:]/.test(s[i]))op=s[i++];const w=fak();n++;if(!w.x&&w.b===1)eins1=true;if(op==="·"){if(v.x&&w.x)halt("x mal x brauchen wir hier nicht.");v=v.x?{a:v.a*w.b,b:0,x:true}:{a:v.b*w.a,b:v.b*w.b,x:w.x};}else{if(w.x)halt("Durch x teilen wir hier nicht.");if(!w.b)halt("Durch 0 darf man nicht teilen.");v={a:v.a/w.b,b:v.b/w.b,x:v.x};}}
+    if(v.x){xt++;if(n>2||n===2&&eins1||!v.a)krumm=true;}else{ct++;if(n>1)krumm=true;}return v;};
+  try{let v=term(),a=v.a,b=v.b;while(i<s.length){const op=s[i++],w=term();a+=op==="+"?w.a:-w.a;b+=op==="+"?w.b:-w.b;}if(xt>1||ct>1||xt&&ct&&!b)krumm=true;return {a,b,krumm};}catch(e){if(e&&"f" in e)return e.f?{f:e.f}:null;throw e;}}
+const wQ=n=>{for(let q=1;q<500;q++)if(wNah(Math.round(n*q),n*q)){const p=Math.round(n*q);return [p,q];}return [n,1];};
+const wb=n=>{const [p,q]=wQ(Math.abs(n));return q===1?String(p):`${p} : ${q}`;},wa=n=>{const [p,q]=wQ(Math.abs(n));return (p===1?"x":`${p} · x`)+(q===1?"":` : ${q}`);};
+const wSchoen=v=>{if(wNah(v.a,0))return (v.b<0?"−":"")+wb(v.b);if(wNah(v.b,0))return (v.a<0?"−":"")+wa(v.a);return v.a<0&&v.b>0?`${wb(v.b)} − ${wa(v.a)}`:`${v.a<0?"−":""}${wa(v.a)} ${v.b<0?"−":"+"} ${wb(v.b)}`;};
+const wForm=s=>s.replace(/ /g,"").replace(/(^|[+−·:])([+−·:])?/g,(m,o,n)=>(o?` ${o} `:"")+(n||"")).trim().replace(/^− /,"−");
+// Was als Nächstes hilft, zum Beispiel ": 7"
+function wHilft([l,re]){const L=wLies(l),R=wLies(re),hL=!wNah(L.a,0),hR=!wNah(R.a,0);if(hL&&hR){const m=Math.min(L.a,R.a);return `${m>0?"−":"+"} ${wa(m)}`;}const V=hL?L:R;if(V.a<0)return `+ ${wa(V.a)}`;if(!wNah(V.b,0))return `${V.b>0?"−":"+"} ${wb(V.b)}`;const [p,q]=wQ(V.a);return q>1?`· ${q}`:`: ${p}`;}
+const wRechne=(v,o)=>{const t=wLies(o.slice(1));return o[0]==="+"?{a:v.a+t.a,b:v.b+t.b}:o[0]==="−"?{a:v.a-t.a,b:v.b-t.b}:o[0]==="·"?{a:v.a*t.b,b:v.b*t.b}:{a:v.a/t.b,b:v.b/t.b};};
+const wSoll=([l,re,o])=>{const op=o.replace(/ /g,"");return [wRechne(wLies(l),op),wRechne(wLies(re),op)];};
+const wOpF=o=>{o=o.replace(/ /g,"");return /^[+−·:]./.test(o)?o[0]+" "+wForm(o.slice(1)):o;};
+// Prüft, was hinter dem Strich steht. art: gut oder hinweis
+function wOp([l,re],o){const h=t=>({art:"hinweis",t});o=o.replace(/ /g,"");if(!o)return h("Was machst du auf beiden Seiten? Schreib es hinter den Strich.");if(!/^[+−·:]/.test(o))return h("Fang mit einem Rechenzeichen an: +, −, · oder :");const t=/^.[+−·:]/.test(o)?null:wLies(o.slice(1));if(!t)return h("Da fehlt noch etwas hinter dem Rechenzeichen.");if(t.f)return h(t.f);
+  if(/^[·:]/.test(o)){if(!wNah(t.a,0))return h("Mal x oder durch x brauchen wir hier nicht.");if(wNah(t.b,0))return h(o[0]===":"?"Durch 0 darf man nicht teilen.":"Mal 0 macht alles zu 0. Dann ist x weg.");if(wNah(t.b,1))return h("Damit ändert sich nichts.");}else if(wNah(t.a,0)&&wNah(t.b,0))return h("Damit ändert sich nichts.");
+  const gut=v=>{const z=n=>wNah(n,Math.round(n));return z(v.b)&&(z(v.a)||z(1/v.a));},[A,B1]=wSoll([l,re,o]);return gut(A)&&gut(B1)?{art:"gut"}:h("Das geht, gibt aber krumme Zahlen. Findest du einen besseren Schritt?");}
+// Prüft die nächste Zeile. art: gut, fertig, falsch, hinweis
+function wZeile(letzte,l,re){const L=wLies(l),R=wLies(re),h=t=>({art:"hinweis",t});if(!l||!re)return h("Schreib beide Seiten auf.");if(!L||!R)return h("Da fehlt noch etwas. Schau dir die Zeile noch einmal an.");if(L.f||R.f)return h(L.f||R.f);
+  const [A,B1]=wSoll(letzte),gl=(u,v)=>wNah(u.a,v.a)&&wNah(u.b,v.b),a=gl(L,A),b=gl(R,B1),o=letzte[2];if(!a||!b)return {art:"falsch",t:!a&&!b?`Beide Seiten stimmen noch nicht. Rechne links und rechts ${o}.`:a?`Links stimmt. Rechne rechts noch einmal: ${letzte[1]} ${o}`:`Rechts stimmt. Rechne links noch einmal: ${letzte[0]} ${o}`};
+  if(L.krumm||R.krumm)return h("Das stimmt. Rechne es gleich ganz aus.");const e=(p,q)=>p==="x"&&/^\d+$/.test(q),k=t=>t.replace(/ /g,"");return {art:e(k(l),k(re))||e(k(re),k(l))?"fertig":"gut"};}
+let W=null;window.__W=()=>W;const wAn=()=>W&&!W.aus&&$("#wz");
+const wTasten=`<div class="tasten vier eng" id="tasten">${["7","8","9","weg","4","5","6","+","1","2","3","−","x","0","·",":"].map(z=>`<button data-w="${z}"${z==="weg"?' aria-label="Löschen"':""}>${z==="weg"?"⌫":kx(z)}</button>`).join("")}<button data-w="=" aria-label="Andere Seite">=</button><button class="ok dreier" data-w="ok">Zeile fertig</button></div>`;
+const wHTML=()=>`<div id="wl"></div><div class="wz" id="wz"><button class="wf" data-ws="0" aria-label="Linke Seite"></button><span>=</span><button class="wf" data-ws="1" aria-label="Rechte Seite"></button></div><div class="sagt ksagt" id="sagt" aria-live="polite"></div>${wTasten}<div class="unten" id="unten"></div>`;
+// strich: gerade wird hinter den Strich geschrieben, sonst die nächste Zeile
+const wTipp=()=>{const z=W.zl[W.zl.length-1];return W.strich?`Das hilft auf beiden Seiten: „${wHilft(z)}“. Schreib es hinter den Strich.`:`Links: ${z[0]} ${z[2]}. Rechts: ${z[1]} ${z[2]}. Schreib gleich auf, was herauskommt.`;};
+function wStart(l,re,x,opt){W={zl:[[l,re]],x,e:["","",""],s:2,strich:true,fehler:0,hier:0,tipp:false,raus:false,...opt};wZeig();wSag(W.hilf?wTipp():"Was machst du auf beiden Seiten?");}
+const wSag=(t,b="")=>{$("#sagt").innerHTML=b+`<span>${kx(t)}</span>`;};
+function wZeig(){$("#wl").innerHTML=kZeilen(W.zl.map((z,i)=>W.strich&&i===W.zl.length-1?[z[0],z[1],"□"]:z));const o=$("#wl .kluecke");if(o){o.innerHTML=kx(wOpF(W.e[2]))||"&nbsp;";o.classList.add("voll","wstrich");}
+  $("#wz").hidden=W.strich;document.querySelectorAll(".wf").forEach((b,i)=>{b.innerHTML=kx(wForm(W.e[i]))||"&nbsp;";b.classList.toggle("akt",i===W.s);});$('[data-w="="]').disabled=W.strich;$('[data-w="ok"]').textContent=W.strich?"Weiter":"Zeile fertig";
+  $("#unten").innerHTML=W.probe?"":W.tipp||W.hier>1?'<button class="still" data-w="zeig">Zeig mir, wie es weitergeht</button>':'<button class="still" data-w="tipp">Tipp</button>';}
+function wFertig(){W.aus=true;$("#wz").hidden=true;$("#wl").innerHTML=kZeilen(W.zl);W.ende(W.raus?"s3":W.tipp||W.fehler>1?"s2":"s1");}
+function wNimmOp(o){W.zl[W.zl.length-1][2]=wOpF(o);W.strich=false;W.s=0;W.e=["","",o];W.hier=0;wZeig();wSag("Wie sieht die nächste Zeile aus?");}
+function wNimm(z,art){W.zl.push(z.map(wForm));W.e=["","",""];W.strich=true;W.s=2;W.hier=0;if(art==="fertig")return wFertig();wZeig();wSag("Was machst du jetzt?",`<b>✓ ${eins(["Stimmt!","Genau!","Passt!"])}</b>`);}
+const wVor=z=>wSoll(z).map(wSchoen);
+function wTaste(z){if(!wAn())return;const letzte=W.zl[W.zl.length-1];
+  if(z==="="){if(!W.strich)W.s=1-W.s;}
+  else if(z==="weg"){if(W.strich||W.e[W.s])W.e[W.s]=W.e[W.s].slice(0,-1);else if(W.s)W.s=0;else if(!W.e[1]){letzte.length=2;W.strich=true;W.s=2;wZeig();return wSag("Was machst du auf beiden Seiten?");}}
+  else if(z==="tipp"){W.tipp=true;wZeig();return wSag(wTipp());}
+  else if(z==="zeig"){W.raus=true;if(W.strich)return wNimmOp(wHilft(letzte));const n=wVor(letzte);return wNimm(n,wZeile(letzte,...n).art);}
+  else if(z==="ok"){if(W.strich){const p=wOp(letzte,W.e[2]);return p.art==="gut"?wNimmOp(W.e[2]):wSag(p.t);}
+    if(W.e[0]&&!W.e[1]&&!W.s){W.s=1;return wZeig();}const p=wZeile(letzte,W.e[0],W.e[1]);if(p.art==="gut"||p.art==="fertig")return wNimm(W.e.slice(0,2),p.art);if(p.art==="hinweis")return wSag(p.t);
+    W.fehler++;W.hier++;if(W.probe&&W.fehler>2){W.raus=true;for(let i=0;i<15;i++){const y=W.zl[W.zl.length-1];y[2]=y[2]||wHilft(y);const n=wVor(y),q=wZeile(y,...n);W.zl.push(n);if(q.art==="fertig")break;}return wFertig();}wZeig();return wSag(p.t,"<b>↻ Fast!</b>");}
+  else if(W.e[W.s].length<(W.strich?7:20))W.e[W.s]+=z;wZeig();}
+
+return {wStart,wTaste,wTasten,wZeig,seite:i=>{if(W&&!W.aus){W.s=i;wZeig();}}};})();
+
+const konv=a=>{if(a.schreib)return {schreib:true,l:a.l+"="+a.r,sl:a.l,sr:a.r,x:a.x,satz:"Schreib selbst, Zeile für Zeile, bis x allein steht.",ant:{art:"zahl",w:a.x},weg:`Probe: ${a.l.replace(/x/g,"("+a.x+")")} = ${a.r.replace(/x/g,"("+a.x+")")}`,tipp:""};
+ if(a.wahl)return {...a,weg:a.warum,l:a.frage+a.richtig};
  const z=x=>({art:"zahl",w:x});
  if(a.rechne)return {mix:true,l:a.l,satz:a.frage,formel:"",bild:a.bild||"",ant:z(a.x),ein:a.ein||"",weg:String(a.weg||"").trim(),tipp:a.tipp,falle:a.falle||{}};
  if(a.probe)return {mix:true,l:a.l,satz:"Was ergibt die Wurzel?",formel:a.l+" =",bild:"",ant:z(a.x),ein:"",weg:a.probe(a.x),tipp:a.tipp,falle:{}};
@@ -179,7 +238,7 @@ const konv=a=>{if(a.wahl)return {...a,weg:a.warum,l:a.frage+a.richtig};
 const GW=L=>L.map(f=>()=>konv(f()));
 const GMIX=Ls=>bis(0,4).map(i=>()=>konv(eins(Ls)[i]()));
 const UTHEMEN={
- gleichungen:{name:"Gleichungen",teile:[["plus-minus","Plus und Minus",GW(WG.PM)],["mal-geteilt","Mal und Geteilt",GW(WG.MG)],["zwei-schritte","Zwei Schritte",GW(WG.ZWEI)],["beide-seiten","x auf beiden Seiten",GW(WG.BEIDE)],["text-gleichung","Textaufgaben",GW(WG.TEXTE)],["g-brueche","Mit Brüchen",GW(WG.BR)],["gemischt","Alles gemischt",GMIX([WG.PM,WG.MG,WG.ZWEI,WG.BEIDE,WG.BR])]]},
+ gleichungen:{name:"Gleichungen",teile:[["plus-minus","Plus und Minus",GW(WG.PM)],["mal-geteilt","Mal und Geteilt",GW(WG.MG)],["zwei-schritte","Zwei Schritte",GW(WG.ZWEI)],["beide-seiten","x auf beiden Seiten",GW(WG.BEIDE)],["text-gleichung","Textaufgaben",GW(WG.TEXTE)],["g-brueche","Mit Brüchen",GW(WG.BR)],["gemischt","Alles gemischt",GMIX([WG.PM,WG.MG,WG.ZWEI,WG.BEIDE,WG.BR])],["selbst-schreiben","Alles selbst schreiben",GW(WG.SEL)]]},
  klammern:{name:"Klammern auflösen",teile:[["ausmultiplizieren","Ausmultiplizieren",GW(WG.KM)],["ausklammern","Ausklammern",GW(WG.AKL)],["klammern-mix","Beides gemischt",GMIX([WG.KM,WG.AKL])]]},
  potenzen:{name:"Hochzahlen und Wurzeln",teile:[["hochzahlen","Hochzahlen",GW(WG.HZ)],["wurzel-2","Zweite Wurzel",GW(WG.W2)],["wurzel-3","Dritte Wurzel",GW(WG.W3)]]},
  brueche:{name:"Brüche",teile:[
@@ -210,7 +269,15 @@ function tagesaufgabe(p){const t=p.stand.tag;if(t&&t.datum===heute())return t;
 window.tagKarte=function(p){const t=tagesaufgabe(p);if(!t)return "";
  return `<button class="karte tag${t.erledigt?" erledigt":""}" data-a="tagStart"><b>Tagesaufgabe${t.erledigt?" ✓":""}</b><span>${t.erledigt?"Für heute geschafft.":"Hier wird’s knifflig."}</span></button>`;};
 function neueAufgabe(){if(U.tag)return U.tag.a;const T=TEIL[U.teil],s=U.stufe;let a,i=0;do{a=T.stufen[s-1]();}while(++i<40&&U.war.has(a.l));U.war.add(a.l);return a;}
-function zeige(){const a=U.a=neueAufgabe();U.versuch=0;U.fertig=false;U.aktiv=0;U.zw=["","","",""];U.aktivZw=null;
+function zeige(){const a=U.a=neueAufgabe();
+ if(a.schreib){U.versuch=0;U.fertig=false;U.f=[];
+  app.innerHTML=`<div class="rkopf"><button class="still zurueck" data-a="${U.tag?"tagZurueck":"uAbbruch"}">‹ ${U.tag?"Zurück":"Beenden"}</button><span>${U.tag?"Tagesaufgabe":`${U.i+1} von ${U.n}`}</span></div>
+ <div class="balken"><i style="width:${U.tag?0:100*U.i/U.n}%"></i></div>
+ <div class="aufgabe schreibA"><div class="satz">${a.satz}</div><div id="wl"></div><div class="wz" id="wz"><button class="wf" data-ws="0" aria-label="Linke Seite"></button><span>=</span><button class="wf" data-ws="1" aria-label="Rechte Seite"></button></div><div class="sagt ksagt" id="sagt" aria-live="polite"></div><div id="rueck" class="rueck"></div></div>
+ ${WS.wTasten}<div class="unten" id="unten"></div>${U.tag?kanteHTML(OTTER_KANTE):""}`;
+  WS.wStart(a.sl,a.sr,a.x,{hilf:!U.tag&&U.i<1,ende:k=>{if(k==="s1")U.richtig++;if(k!=="s3")U.loes++;else U.versuch=2;
+   document.getElementById("rueck").innerHTML=k==="s3"?`<b>So geht es. x ist ${a.x}.</b>`:`<b class="gutText">${k==="s1"?"Richtig!":"Geschafft!"}</b> <span class="leise">${bruchHTML(a.weg)}</span>`;
+   document.getElementById("sagt").innerHTML="";const o=document.querySelector("[data-w=ok]");if(o){o.id="okTaste";o.dataset.w="";}const un=document.getElementById("unten");if(un)un.style.visibility="hidden";fertig();}});return;}U.versuch=0;U.fertig=false;U.aktiv=0;U.zw=["","","",""];U.aktivZw=null;
  const mitZw=(U.stufe>=3||U.teil==="b-gross")&&a.mix&&/\[/.test(a.formel)&&(a.ant.art==="bruch"||a.ant.art==="gem");
  const zop=/ : | · /.test(a.formel)?"·":/ − /.test(a.formel)?"−":"+";
  const zf=i=>`<button class="feld" data-zw="${i}"></button>`;
@@ -260,6 +327,8 @@ function ende(){if(U.tag)return tagEnde();const p=ich(),s=st(p,U.teil);s.runden+
 function start(teil){const s=st(ich(),teil);U={teil,stufe:s.stufe,i:0,n:10,richtig:0,loes:0,war:new Set()};zeige();}
 
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;if(!ich())return;
+ if(d.w!==undefined&&d.w!==""){WS.wTaste(d.w);return;}
+ if(d.ws!==undefined){WS.seite(Number(d.ws));return;}
  if(d.teil)return start(d.teil);
  if(d.a==="uNochmal"&&U)return start(U.teil);
  if(d.a==="tagStart"){const t=tagesaufgabe(ich());U={teil:t.teil,stufe:t.stufe,i:0,n:1,richtig:0,loes:0,war:new Set(),tag:t};return zeige();}
