@@ -254,11 +254,16 @@ const st=(p,id)=>{const u=p.stand.ueben||(p.stand.ueben={});return u[id]||(u[id]
 const sterne=n=>`<span class="voll">${"★".repeat(n)}</span><span class="leer">${"★".repeat(5-n)}</span>`;
 let U=null;
 
+/* Üben (Eila, 21.12.2026): erst die Themen als Karten, dann pro Thema eine eigene Seite mit den Teilen, wie in der Werkstatt */
+const UBSP={gleichungen:"X + 12 = 33",klammern:"3 · (X + 2)",rechenregeln:"3 + 4 · 5",brueche:"[3/4]",potenzen:"3^2 = 9"};
 window.uebenSeite=function(){const p=ich();
- const gew=p.themen.map(t=>[t,UTHEMEN[t]]);
- app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Üben</h1><p class="leise">Deine Themen. Die Sterne zeigen deine Stufe, sie wächst mit.</p>
- ${gew.map(([tid,t])=>t?`<h2>${t.name}</h2>${t.teile.map(([id,n])=>{const s=st(p,id);return `<button class="karte teil" data-teil="${id}"><b>${n}${id==="b-gross"?`<small class="leise" style="display:block;font-weight:400;font-size:.85rem">Erst, wenn „Alles gemischt“ sitzt.</small>`:""}</b><span class="stufe" aria-label="Stufe ${s.stufe} von 5">${sterne(s.stufe)}</span></button>`;}).join("")}`:`<h2>${(THEMEN.find(x=>x[0]===tid)||[,tid])[1]}</h2><div class="meldung">Kommt bald.</div>`).join("")}
+ app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Üben</h1><p class="leise">Deine Themen. Tipp eins an, dann suchst du dir aus, was du üben willst.</p>
+ ${p.themen.map(tid=>{const t=UTHEMEN[tid],name=t?t.name:(THEMEN.find(x=>x[0]===tid)||[,tid])[1];if(!t)return `<div class="karte teil"><b>${name}</b><span class="leise">Kommt bald</span></div>`;
+  return `<button class="karte thema" data-uthema="${tid}"><span><b>${name}</b><span class="leise">${t.teile.length} ${t.teile.length===1?"Teil":"Teile"}</span></span><span class="tbsp">${bruchHTML(UBSP[tid]||"")}</span></button>`;}).join("")}
  <p class="leise" style="margin-top:18px">Andere Themen wählst du in den Einstellungen.</p>`;scrollTo(0,0);};
+const themaSeite=tid=>{const p=ich(),t=UTHEMEN[tid];
+ app.innerHTML=`<button class="still zurueck" data-a="uUebersicht">‹ Üben</button><h1>${t.name}</h1><p class="leise">Die Sterne zeigen deine Stufe, sie wächst mit.</p>
+ ${t.teile.map(([id,n])=>{const s=st(p,id);return `<button class="karte teil" data-teil="${id}"><b>${n}${id==="b-gross"?`<small class="leise" style="display:block;font-weight:400;font-size:.85rem">Erst, wenn „Alles gemischt“ sitzt.</small>`:""}</b><span class="stufe" aria-label="Stufe ${s.stufe} von 5">${sterne(s.stufe)}</span></button>`;}).join("")}`;scrollTo(0,0);};
 
 /* Tagesaufgabe (Eila, 19.12.2026): eine Aufgabe pro Tag aus den eigenen Themen, eine Stufe über der eigenen. Gleiche Aufgabe den ganzen Tag. Unten schaut eine Figur über die Kante (Platzhalter Zack, später der Otter). */
 const heute=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
@@ -333,8 +338,10 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
  if(d.a==="uNochmal"&&U)return start(U.teil);
  if(d.a==="tagStart"){const t=tagesaufgabe(ich());U={teil:t.teil,stufe:t.stufe,i:0,n:1,richtig:0,loes:0,war:new Set(),tag:t};return zeige();}
  if(d.a==="tagZurueck"){U=null;return menue();}
- if(d.a==="uListe")return uebenSeite();
- if(d.a==="uAbbruch"){if(U&&U.i>0&&!confirm("Runde beenden? Diese Runde wird nicht gezählt."))return;U=null;return uebenSeite();}
+ if(d.a==="uListe"){const t=U&&TEIL[U.teil];return t?themaSeite(t.thema):uebenSeite();}
+ if(d.a==="uUebersicht")return uebenSeite();
+ if(d.uthema)return themaSeite(d.uthema);
+ if(d.a==="uAbbruch"){if(U&&U.i>0&&!confirm("Runde beenden? Diese Runde wird nicht gezählt."))return;const t=U&&TEIL[U.teil];U=null;return t?themaSeite(t.thema):uebenSeite();}
  if(!U||U.nur)return;
  if(d.feld!==undefined&&!U.fertig){U.aktiv=+d.feld;U.aktivZw=null;return felder();}
  if(d.zw!==undefined&&!U.fertig){U.aktivZw=+d.zw;return felder();}
