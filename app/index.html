@@ -178,6 +178,9 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
    Speichert nur auf diesem Gerät (localStorage). Kein Konto, keine Übertragung. */
 const VERSION=1, SCHLUESSEL="vargvik-mathe";
 const app=document.getElementById("app");
+/* Doppeltipp-Schutz: nach neuer Aufgabe und nach der Auswertung kurz keine Tipps annehmen */
+let ruhe=0;const pause=()=>{ruhe=performance.now()+350;};
+app.addEventListener("click",e=>{if(performance.now()<ruhe&&e.target.closest("button")){e.stopPropagation();e.preventDefault();}},true);
 const FARBEN=[["wald","Wald",["#FAF6EC","#2F5D50","#F2B441"]],["heide","Heide",["#F7F4F8","#5A3F73","#E9B949"]],["nacht","Mitternacht",["#16181D","#F2C14E","#7FC8E8"]]];
 const FIGUREN=[{id:"wolf",name:"Vektor",bild:"figuren/wolf.webp"},{id:"salamander",name:"Zack",bild:"figuren/salamander.webp"},{id:"fuechsin",name:"Prisma",bild:"figuren/fuechsin.webp"},{id:"otter",name:"Elli",bild:"figuren/otter.webp"}];
 const THEMEN=[["gleichungen","Gleichungen"],["klammern","Klammern auflösen"],["rechenregeln","Rechenregeln anwenden"],["brueche","Brüche"],["potenzen","Hochzahlen und Wurzeln"]];

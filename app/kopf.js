@@ -43,7 +43,7 @@ const KG={
   else if(q>10&&d<10){const [hi,lo]=zerl(q);if(lo){tipp=`Zerleg ${tzk(c)} in ${tzk(hi*d)} und ${tzk(lo*d)}. Teil beides durch ${d}.`;weg=`${tzk(hi*d)} : ${d} = ${tzk(hi)} und ${tzk(lo*d)} : ${d} = ${lo}, zusammen ${tzk(q)}`;}}
   return [`${tzk(c)} : ${tzk(d)} =`,q,weg,tipp];},
  kette:B=>{const n=r(3,4),mx=B===10?5:Math.round(B/4);let z,w;do{z=[r(1,mx)];w=[z[0]];let ok=true;for(let i=1;i<n;i++){const pl=Math.random()<.55,b=r(B===10?1:Math.max(2,Math.round(mx/10)),mx),v=pl?w[i-1]+b:w[i-1]-b;if(v<0||v>B){ok=false;break;}z.push((pl?"+ ":"− ")+tzk(b));w.push(v);}if(ok)break;}while(true);
-  return [`${tzk(z[0])} ${z.slice(1).join(" ")} =`,w[n-1],w.slice(1).map(tz).join(", dann "),"Rechne von links nach rechts. Schreib dir jedes Zwischenergebnis auf."];}
+  return [`${tzk(z[0])} ${z.slice(1).join(" ")} =`,w[n-1],w.slice(1).map(tzk).join(", dann "),"Rechne von links nach rechts. Schreib dir jedes Zwischenergebnis auf."];}
 };
 
 const ARTEN=[["plus","Plus"],["minus","Minus"],["mal","Mal"],["geteilt","Geteilt"],["kette","Ketten"]],RAUM=[10,100,1000,5000],LAENGE=[10,20,30];
@@ -63,7 +63,7 @@ window.kopfSeite=function(){const p=ich(),k=wahl(p),a=k.auswahl;
  <button class="knopf" data-a="kLos"${a.arten.length?"":" disabled"}>Los geht's</button>
  ${k.runden?`<p class="leise" style="text-align:center;margin-top:12px">Schon ${k.runden} ${k.runden===1?"Runde":"Runden"} geschafft.</p>`:""}`;scrollTo(0,0);};
 
-function zeigeAufgabe(){const A=R.liste[R.i];R.eingabe="";R.versuch=0;R.fertig=false;
+function zeigeAufgabe(){pause();const A=R.liste[R.i];R.eingabe="";R.versuch=0;R.fertig=false;
  app.innerHTML=`<div class="rkopf"><button class="still zurueck" data-a="kAbbruch">‹ Beenden</button><span>${R.i+1} von ${R.liste.length}</span></div>
  <div class="balken"><i style="width:${100*R.i/R.liste.length}%"></i></div>
  <div class="aufgabe"><div class="formel">${A.f.replace(/ ([+−·:]) /g," $1&nbsp;")}</div><div class="antwort" id="ant">&nbsp;</div><div id="rueck" class="rueck"></div></div>
@@ -78,8 +78,8 @@ function pruefen(){const A=R.liste[R.i];if(!R.eingabe)return;const rb=document.g
  if(R.versuch===1){R.eingabe="";antwortZeigen();rb.innerHTML=`<b class="fastText">Fast!</b> ${A.t}`;return;}
  R.sterne.push(0);R.fehler[A.op]=(R.fehler[A.op]||0)+1;
  document.getElementById("ant").innerHTML=tzk(A.e);rb.innerHTML=`<b>Es ist ${tzk(A.e)}.</b> <span class="leise">So geht es: ${A.w}</span>`;fertigTasten();}
-function fertigTasten(){R.fertig=true;document.getElementById("tasten").classList.add("fertig");const o=document.getElementById("okTaste");o.textContent="Weiter";o.dataset.z="";o.dataset.a="kWeiter";o.setAttribute("aria-label","Weiter");}
-function ende(){const p=ich(),k=wahl(p);k.runden++;R.liste.forEach(A=>{const s=k.arten[A.op]||(k.arten[A.op]={gerechnet:0});s.gerechnet++;});sichere();
+function fertigTasten(){pause();R.fertig=true;document.getElementById("tasten").classList.add("fertig");const o=document.getElementById("okTaste");o.textContent="Weiter";o.dataset.z="";o.dataset.a="kWeiter";o.setAttribute("aria-label","Weiter");}
+function ende(){pause();const p=ich(),k=wahl(p);k.runden++;R.liste.forEach(A=>{const s=k.arten[A.op]||(k.arten[A.op]={gerechnet:0});s.gerechnet++;});sichere();
  const f=FIGUREN.find(x=>x.id===eins(p.figuren));const n=R.liste.length,ok=R.richtig;
  const satz=ok===n?"Alles beim ersten Versuch. Stark!":ok>=n*.7?"Richtig gut gerechnet!":ok>=n*.4?"Gut dran geblieben. Weiter so!":"Jede Runde macht dich schneller. Bleib dran!";
  app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Runde geschafft!</h1>
