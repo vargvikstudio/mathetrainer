@@ -22,10 +22,10 @@ const zerl=(b)=>{const st=b<100?10:b<1000?100:1000,hi=b-b%st;return [hi,b-hi];};
 const KG={
  plus:B=>{let a,b;do{if(B===10){a=r(1,9);b=r(1,10-a);}else if(B===100){a=r(2,89);b=r(2,100-a);}else{a=r(B/20,B*.8);b=r(B/50,B-a);}}while(B>10&&a<10&&b<10||a+b>B);
   const [hi,lo]=zerl(b),weg=hi&&lo?`${tzk(a)} + ${tzk(hi)} = ${tzk(a+hi)}, dann + ${tzk(lo)} = ${tzk(a+b)}`:`${tzk(a)} + ${tzk(b)} = ${tzk(a+b)}`;
-  return [`${tzk(a)} + ${tzk(b)} =`,a+b,weg,B>=1000?"Schreib die Zahlen untereinander und rechne von rechts nach links.":hi&&lo?`Erst + ${tzk(hi)}, dann + ${tzk(lo)}.`:b<10&&a%10+b>10?`Geh über die Zehn: erst bis ${a+10-a%10}, dann den Rest.`:"Zähl in Gedanken weiter."];},
+  return [`${tzk(a)} + ${tzk(b)} =`,a+b,weg,B>=1000?"Schreib die Zahlen untereinander und rechne von rechts nach links.":hi&&lo?`Erst + ${tzk(hi)}, dann + ${tzk(lo)}.`:b<10&&a%10+b>10?`Geh über die Zehn: erst bis ${a+10-a%10}, dann den Rest.`:b<10?"Zähl in Gedanken weiter.":a<10?`Tausch die Zahlen: ${b} + ${a}.`:a%10?`Rechne erst ${a-a%10} + ${b}, dann noch + ${a%10}.`:`Rechne ${a/10} + ${b/10} und häng die Null an.`];},
  minus:B=>{let a,b;do{if(B===10){a=r(2,10);b=r(1,a-1);}else if(B===100){a=r(11,100);b=r(2,a-1);}else{a=r(B/10,B);b=r(B/50,a-1);}}while(B>10&&b<10&&a-b<10);
   const [hi,lo]=zerl(b),weg=hi&&lo?`${tzk(a)} − ${tzk(hi)} = ${tzk(a-hi)}, dann − ${tzk(lo)} = ${tzk(a-b)}`:`${tzk(a)} − ${tzk(b)} = ${tzk(a-b)}`;
-  return [`${tzk(a)} − ${tzk(b)} =`,a-b,weg,B>=1000?"Schreib die Zahlen untereinander und rechne von rechts nach links.":hi&&lo?`Erst − ${tzk(hi)}, dann − ${tzk(lo)}.`:b<10&&a%10<b?`Geh über die Zehn: erst bis ${a-a%10}, dann den Rest.`:"Zähl in Gedanken rückwärts."];},
+  return [`${tzk(a)} − ${tzk(b)} =`,a-b,weg,B>=1000?"Schreib die Zahlen untereinander und rechne von rechts nach links.":hi&&lo?`Erst − ${tzk(hi)}, dann − ${tzk(lo)}.`:b<10&&a>10&&a%10===0?`Rechne erst ${a} − 10 = ${a-10}, dann ${10-b} wieder dazu.`:b<10&&a%10&&a%10<b?`Geh über die Zehn: erst bis ${a-a%10}, dann den Rest.`:b<10||a<20?"Zähl in Gedanken rückwärts.":a%10?`Rechne erst ${a-a%10} − ${b}, dann ${a%10} wieder dazu.`:`Rechne ${a/10} − ${b/10} und häng die Null an.`];},
  mal:B=>{let a,b,rund=false;
   if(B===10){do{a=r(2,5);b=r(2,5);}while(a*b>10);}else if(B===100){a=r(2,10);b=r(2,10);}
   else{rund=Math.random()<.4;do{if(rund){const x=r(2,9),y=r(2,9),za=B===1000?eins([[10,1],[1,10],[10,10]]):eins([[10,10],[100,1],[1,100],[10,1]]);a=x*za[0];b=y*za[1];}else{a=r(2,9);b=B===1000?r(11,99):r(11,eins([99,999]));}}while(a*b>B);}
@@ -86,7 +86,8 @@ function ende(){pause();const p=ich(),k=wahl(p);k.runden++;R.liste.forEach(A=>{c
  <p style="text-align:center"><b>${ok} von ${n}</b> beim ersten Versuch richtig.</p><p class="leise" style="text-align:center">${satz}</p>
  <button class="knopf" data-a="kNochmal">Noch eine Runde</button><button class="still" data-a="kAuswahl">Andere Auswahl</button><button class="still" data-a="menue">Zum Menü</button>`;R=null;scrollTo(0,0);}
 function start(){const a=wahl(ich()).auswahl,liste=[],war=new Set();let n=0;
- while(liste.length<a.n&&n<a.n*30){n++;const A=aufgabe(a);if(war.has(A.f))continue;war.add(A.f);liste.push(A);}
+ /* Gibt es zu wenig verschiedene Aufgaben, fängt es von vorn an, aber nie zweimal direkt hintereinander */
+ while(liste.length<a.n){const A=aufgabe(a);if(war.has(A.f)){if(++n<80)continue;war.clear();liste.slice(-2).forEach(x=>war.add(x.f));n=0;continue;}n=0;war.add(A.f);liste.push(A);}
  R={liste,i:0,richtig:0,sterne:[],fehler:{},eingabe:"",versuch:0};zeigeAufgabe();}
 
 /* Schmierzettel */
@@ -113,7 +114,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
  if(d.a==="kZettel"){const z=document.getElementById("zettel");z.hidden=!z.hidden;if(!z.hidden)document.getElementById("blatt")._groesse();return;}
  if(d.a==="kLeeren"){document.getElementById("blatt")._groesse();return;}
 });
-document.addEventListener("keydown",e=>{if(!R||!document.getElementById("tasten"))return;if(R.fertig){if(e.key==="Enter"){R.i++;R.i<R.liste.length?zeigeAufgabe():ende();}return;}
+document.addEventListener("keydown",e=>{if(!R||!document.getElementById("tasten")||!document.getElementById("ant"))return;if(e.key==="Enter"){e.preventDefault();if(e.repeat||performance.now()<ruhe)return;}if(R.fertig){if(e.key==="Enter"){R.i++;R.i<R.liste.length?zeigeAufgabe():ende();}return;}
  if(/^[0-9]$/.test(e.key)){if(R.eingabe.length<6)R.eingabe=(R.eingabe==="0"?"":R.eingabe)+e.key;antwortZeigen();}
  else if(e.key==="Backspace"){R.eingabe=R.eingabe.slice(0,-1);antwortZeigen();}
  else if(e.key==="Enter")pruefen();});
