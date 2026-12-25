@@ -226,7 +226,9 @@ let ruhe=0;const pause=()=>{ruhe=performance.now()+350;};
 app.addEventListener("click",e=>{if(performance.now()<ruhe&&e.target.closest("button")){e.stopPropagation();e.preventDefault();}},true);
 const FARBEN=[["wald","Wald",["#FAF6EC","#2F5D50","#F2B441"]],["heide","Heide",["#F7F4F8","#5A3F73","#E9B949"]],["nacht","Mitternacht",["#16181D","#F2C14E","#7FC8E8"]]];
 const FIGUREN=[{id:"wolf",name:"Vektor",bild:"figuren/wolf.webp"},{id:"salamander",name:"Zack",bild:"figuren/salamander.webp"},{id:"fuechsin",name:"Prisma",bild:"figuren/fuechsin.webp"},{id:"otter",name:"Elli",bild:"figuren/otter.webp"}];
-const THEMEN=[["gleichungen","Gleichungen"],["klammern","Klammern auflösen"],["rechenregeln","Rechenregeln anwenden"],["brueche","Brüche"],["potenzen","Hochzahlen und Wurzeln"],["teiler","Teiler und Vielfache"]];
+/* Reihenfolge nach Lehrplan, Grundlagen zuerst (Eila, 25.12.2026). Gilt für Auswahl, Üben, Lektionen und Einstellungen */
+const THEMEN=[["teiler","Teiler und Vielfache"],["rechenregeln","Rechenregeln anwenden"],["brueche","Brüche"],["gleichungen","Gleichungen"],["klammern","Klammern auflösen"],["potenzen","Hochzahlen und Wurzeln"]];
+const ordne=T=>THEMEN.map(t=>t[0]).filter(id=>T.includes(id));
 /* Bilder vorab laden, damit am Rundenende sofort jemand da ist */
 const VORAB=FIGUREN.map(f=>{const i=new Image();i.src=f.bild;return i;});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -236,7 +238,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function gueltig(x,datei){const ob=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
   if(!ob(x)||!Array.isArray(x.personen)||datei&&!x.personen.length)return null;const ids=new Set(),P=[];
   for(const p of x.personen){if(!ob(p)||typeof p.id!=="string"||!/^[\w-]{1,40}$/.test(p.id)||ids.has(p.id)||typeof p.name!=="string"||!p.name.trim()||!Array.isArray(p.themen))return null;
-    const themen=[...new Set(p.themen)].filter(t=>THEMEN.some(y=>y[0]===t)).slice(0,4);if(!themen.length)return null;ids.add(p.id);
+    const themen=ordne([...new Set(p.themen)].filter(t=>THEMEN.some(y=>y[0]===t)).slice(0,4));if(!themen.length)return null;ids.add(p.id);
     let figuren=(Array.isArray(p.figuren)?p.figuren:[]).filter(f=>FIGUREN.some(y=>y.id===f)).slice(0,2);if(!figuren.length)figuren=["wolf","salamander"];
     const stand=ob(p.stand)?{...p.stand}:{},k=stand.kopf;
     if(k!==undefined&&!(ob(k)&&ob(k.auswahl)&&Array.isArray(k.auswahl.arten)&&k.auswahl.arten.every(a=>["plus","minus","mal","geteilt","kette","kette4"].includes(a))&&[10,100,1000,5000].includes(k.auswahl.bis)&&[10,20,30].includes(k.auswahl.n)&&ob(k.arten)))delete stand.kopf;
@@ -385,7 +387,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
         if(d.thema){E.themen=E.themen.includes(d.thema)?E.themen.filter(x=>x!==d.thema):[...E.themen,d.thema].slice(0,4);return bleib(einrichtung);}
     if(d.farbe){E.farbe=d.farbe;return bleib(einrichtung);}
     if(d.figur){E.figuren=E.figuren.includes(d.figur)?E.figuren.filter(x=>x!==d.figur):[...E.figuren,d.figur].slice(-2);return bleib(einrichtung);}
-    if(d.a==="fertig"){const id="p"+Date.now().toString(36);D.personen.push({id,name:E.name,themen:E.themen,farbe:E.farbe,figuren:E.figuren,symbol:E.symbol||freiesSymbol(),stand:{neu:neuNr()}});D.aktiv=id;E=null;sichere();return zeige();}
+    if(d.a==="fertig"){const id="p"+Date.now().toString(36);D.personen.push({id,name:E.name,themen:ordne(E.themen),farbe:E.farbe,figuren:E.figuren,symbol:E.symbol||freiesSymbol(),stand:{neu:neuNr()}});D.aktiv=id;E=null;sichere();return zeige();}
     return;
   }
   if(d.person){D.aktiv=d.person;sichere();return zeige();}
@@ -417,7 +419,7 @@ const altEin=einrichtung;
 function einrichtungAendern(){altEin();const k=app.querySelector('[data-a="fertig"]');if(k){k.textContent="Speichern";k.dataset.a="themenFertig";}}
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(E&&E.nurAnsehen&&(b.dataset.a==="weiter")){e.stopImmediatePropagation();E=null;return einstellungen();}
-  if(b.dataset.a==="themenFertig"){e.stopImmediatePropagation();const p=D.personen.find(x=>x.id===E.aendern);p.themen=E.themen;E=null;sichere();return einstellungen();}
+  if(b.dataset.a==="themenFertig"){e.stopImmediatePropagation();const p=D.personen.find(x=>x.id===E.aendern);p.themen=ordne(E.themen);E=null;sichere();return einstellungen();}
   if(E&&E.aendern&&b.dataset.thema){setTimeout(()=>bleib(einrichtungAendern),0);}
 },true);
 function confirmFrage(t){return window.confirm(t);}
@@ -430,11 +432,11 @@ app.addEventListener("change",e=>{if(e.target.id!=="datei")return;const f=e.targ
     if(!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="karte.js?v=261229"></script>
-<script src="kopf.js?v=261229"></script>
-<script src="ueben.js?v=261229"></script>
-<script src="lektionen.js?v=261229"></script>
-<script src="neu.js?v=261229"></script>
+<script src="karte.js?v=261230"></script>
+<script src="kopf.js?v=261230"></script>
+<script src="ueben.js?v=261230"></script>
+<script src="lektionen.js?v=261230"></script>
+<script src="neu.js?v=261230"></script>
 <script>zeige();</script>
 </body>
 </html>

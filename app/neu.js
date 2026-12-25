@@ -14,6 +14,7 @@ Ausgenommen: Schrift Tektur (SIL Open Font License, siehe app/tektur-LICENSE.txt
    Bei jedem Update mit spürbarer Neuerung oben einen Eintrag ergänzen: nächste Nummer, Datum, höchstens drei kurze Punkte.
    Reine Fehlerkorrekturen bekommen keinen Eintrag. */
 const NEU=[
+ {nr:2,datum:"25.12.2026",punkte:["Die <b>Themen sind neu sortiert</b>: Grundlagen stehen jetzt zuerst."]},
  {nr:1,datum:"25.12.2026",punkte:["<b>Lektionen</b> sind da: Lerne ein Thema Schritt für Schritt.","Neues Thema: <b>Teiler und Vielfache</b>.","<b>Klammern, Hochzahlen und Wurzeln</b> haben neue Stufen."]}
 ];
 const neuNr=()=>NEU[0].nr;

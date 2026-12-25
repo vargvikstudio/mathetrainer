@@ -226,8 +226,8 @@ const UTHEMEN={
  klammern:{name:"Klammern auflösen",teile:[["ausmultiplizieren","Ausmultiplizieren",VK.KM],["ausklammern","Ausklammern",VK.AKL],["klammern-mix","Beides gemischt",bis(0,4).map(i=>()=>eins([VK.KM,VK.AKL])[i]())]]},
  potenzen:{name:"Hochzahlen und Wurzeln",teile:[["hochzahlen","Hochzahlen",VK.HZ],["wurzel-2","Zweite Wurzel",VK.W2],["wurzel-3","Dritte Wurzel",VK.W3,6]]},
  brueche:{name:"Brüche",teile:[
-  ["b-erweitern","Erweitern",FLS("r-erweitern")],["b-kuerzen","Kürzen",FLS("r-kuerzen")],["b-vergleichen","Vergleichen",bis(1,5).map(n=>()=>bVergleich(n))],
-  ["b-bruchteil","Bruchteil von etwas",bis(1,5).map(n=>()=>ohneProzent(n))],["b-plusminus","Plus und Minus",FLS("r-bruchplus")],["b-mal","Mal",FLS("r-bruchmal")],
+  ["b-bruchteil","Bruchteil von etwas",bis(1,5).map(n=>()=>ohneProzent(n))],["b-erweitern","Erweitern",FLS("r-erweitern")],["b-kuerzen","Kürzen",FLS("r-kuerzen")],["b-vergleichen","Vergleichen",bis(1,5).map(n=>()=>bVergleich(n))],
+  ["b-plusminus","Plus und Minus",FLS("r-bruchplus")],["b-mal","Mal",FLS("r-bruchmal")],
   ["b-geteilt","Geteilt",FLS("r-bruchdurch")],["b-gemischt","Gemischte Zahlen",FLS("r-gemischt")],
   ["b-alles","Alles gemischt",bis(1,5).map(n=>()=>eins([FL["r-erweitern"],FL["r-kuerzen"],bVergleich,ohneProzent,...["r-bruchplus","r-bruchmal","r-bruchdurch","r-gemischt"].map(k=>n=>VK.bruchZw(FL[k](n),n))])(n))],
   ["b-gross","Brüche mit großen Zahlen",bis(1,5).map(n=>()=>VK.bruchZw(gross(n),n,true))]]},

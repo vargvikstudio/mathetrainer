@@ -324,6 +324,7 @@ KURSE.push({id:"kurs-teiler",name:"Teiler und Vielfache",satz:"Acht Lektionen. D
  {name:"Gemischt",bsp:"?",gib:kMix(kTeilJa,kRegel,kQuer,kVierSechs,kGgtK,kKgvK),
   sehen:[[[["ggT","passt in beide hinein"],["kgV","beide passen hinein"]],"Der ggT ist <b>höchstens so groß wie die kleinere</b> Zahl. Das kgV ist <b>mindestens so groß wie die größere</b>. So verwechselst du sie nicht."]],
   anders:[[[["4 und 6","ggT 2"],["4 und 6","kgV 12"]],"2 steckt in 4 und in 6. Und 4 und 6 stecken in 12."]]}]});
+const KFOLGE=["teiler","rechenregeln","brueche","gleichungen","ausmultiplizieren","ausklammern"];KURSE.sort((a,b)=>KFOLGE.indexOf(a.id.slice(5))-KFOLGE.indexOf(b.id.slice(5)));
 KURSE.forEach(k=>k.lektionen.forEach((l,i)=>{l.nr=i+1;l.n=l.n||5;l.ab=l.ab||4;l.u=l.u||8;l.top=l.top||7;l.mit=l.mit||5;}));
 const kOk=(s,nr)=>!!(s.ok[nr]||s.best&&s.best[nr]>=6),kStand=k=>{const s={frei:1,ok:{},...ST[k.id]};while(s.frei<k.lektionen.length&&kOk(s,s.frei))s.frei++;return s;},kBild=b=>typeof b==="string"&&b.startsWith("<div")?b:typeof b==="string"?`<div class="bild kwaage">${b}</div>`:kZeilen(b);
 let AK=null; // aktueller Kurs
