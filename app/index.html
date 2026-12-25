@@ -170,6 +170,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .optionen.fertig button{pointer-events:none}
 .teil{display:flex;justify-content:space-between;align-items:center}
 .stufe{font-size:1.1rem;letter-spacing:.1em}.voll{color:var(--stern)}.leer{color:var(--linie)}
+.kiHinweis{text-align:center;color:var(--leise);font-size:.85rem;margin:2px 0 0}
 .recht-text h2{font-size:1.05rem;margin:20px 0 6px}.recht-text p{line-height:1.5;margin:0 0 10px}.recht-text a{color:var(--haupt)}
 .antwort.alt{text-decoration:line-through;color:var(--leise);border-color:var(--linie)}.formel.mittel{font-size:clamp(1.15rem,6vw,1.8rem);line-height:1.6}.satz.gross{font-size:1.2rem;font-weight:700;color:var(--text)}
 .tippkarte{background:var(--karte);border:2px solid var(--akzent);border-radius:18px;padding:12px 16px;margin:14px 0}
@@ -301,7 +302,7 @@ const DSE=`<div class="recht-text">
 <p>Hast du Fragen oder möchtest du wissen, was gespeichert ist? Schreib uns gern an <a href="mailto:vargvikstudio@gmail.com">vargvikstudio@gmail.com</a>. Nach der DSGVO hast du außerdem Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Widerspruch und kannst dich an eine Datenschutz-Aufsichtsbehörde wenden.</p>
 <p class="leise">Stand: Dezember 2026</p>
 </div>`;
-const fuss=()=>`<div class="fuss"><img src="logo.svg" alt=""><span>VARGVIK</span></div><div class="recht"><button data-recht="impressum">Impressum</button><button data-recht="datenschutz">Datenschutz</button></div>`;
+const fuss=()=>`<div class="fuss"><img src="logo.svg" alt=""><span>VARGVIK</span></div><div class="recht"><button data-recht="impressum">Impressum</button><button data-recht="datenschutz">Datenschutz</button></div><p class="kiHinweis">Die Figuren wurden mit KI erstellt.</p>`;
 const banner=p=>{const [a,b]=p.figuren;const im=(id,cl)=>{const f=FIGUREN.find(x=>x.id===id);return f&&f.bild?`<img class="${cl} f-${id}" src="figuren/banner-${id}.webp" alt="${f.name}">`:"";};return `<div class="banner">${im(a,"li")}<div class="titel">Mathetrainer</div>${im(b,"re")}</div>`;};
 const kopf=()=>`<div class="kopf">Mathetrainer</div>`;
 const zurueckK=()=>E&&E.aendern?`<button class="still zurueck" data-a="zurueckE">‹ Einstellungen</button>`:`<button class="still zurueck" data-a="schrittZurueck">‹ Zurück</button>`;
