@@ -36,10 +36,12 @@ Ausgenommen: Schrift Tektur (SIL Open Font License, siehe app/tektur-LICENSE.txt
 <style>
 @font-face{font-family:"Tektur";src:url(tektur-500.woff2) format("woff2");font-weight:500;font-display:swap}
 /* Farbschemata von Nora (Auswahl Eila, 18.12.2026) */
-:root,[data-farbe=wald]{--grund:#FAF6EC;--karte:#E4ECDF;--linie:#B5C8BA;--haupt:#2F5D50;--akzent:#F2B441;--hinweis:#E07A3F;--fast:#A34A17;--text:#22332E;--leise:#4C625A;--knopftext:#FAF6EC;--feld:#fff}
-[data-farbe=heide]{--grund:#F7F4F8;--karte:#E9E2EE;--linie:#C6B8D0;--haupt:#5A3F73;--akzent:#E9B949;--hinweis:#D9733F;--fast:#A34717;--text:#2A2131;--leise:#5E5068;--knopftext:#fff;--feld:#fff}
-[data-farbe=nacht]{color-scheme:dark;--grund:#16181D;--karte:#22262E;--linie:#3A404B;--haupt:#F2C14E;--akzent:#7FC8E8;--hinweis:#F08A3C;--fast:#F08A3C;--text:#ECEDEF;--leise:#A3AAB5;--knopftext:#16181D;--feld:#2A2F38}
-*{box-sizing:border-box}
+:root,[data-farbe=wald]{--grund:#FAF6EC;--karte:#E4ECDF;--linie:#B5C8BA;--haupt:#2F5D50;--akzent:#F2B441;--hinweis:#E07A3F;--fast:#A34A17;--text:#22332E;--leise:#4C625A;--stern:#A86A00;--knopftext:#FAF6EC;--feld:#fff}
+[data-farbe=heide]{--grund:#F7F4F8;--karte:#E9E2EE;--linie:#C6B8D0;--haupt:#5A3F73;--akzent:#E9B949;--hinweis:#D9733F;--fast:#A34717;--text:#2A2131;--leise:#5E5068;--stern:#8A6410;--knopftext:#fff;--feld:#fff}
+[data-farbe=nacht]{color-scheme:dark;--grund:#16181D;--karte:#22262E;--linie:#3A404B;--haupt:#F2C14E;--akzent:#7FC8E8;--hinweis:#F08A3C;--fast:#F08A3C;--text:#ECEDEF;--leise:#A3AAB5;--stern:#F2C14E;--knopftext:#16181D;--feld:#2A2F38}
+:root{--vk-karte:var(--karte);--vk-linie:var(--linie);--vk-haupt:var(--haupt);--vk-text:var(--text);--vk-leise:var(--leise);--vk-feld:var(--feld);--vk-fast:var(--fast);--vk-knopf:var(--knopftext)}
+/* Doppeltipp zoomt nicht mehr, mit zwei Fingern vergrößern geht weiter (Eila, 25.12.2026) */
+*{box-sizing:border-box;touch-action:manipulation}
 html,body{margin:0}
 body{background:var(--grund);color:var(--text);font:18px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100dvh}
 #app{max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 40px}
@@ -66,7 +68,7 @@ p{margin:6px 0}
 .wf{min-height:48px;border:3px solid var(--linie);border-radius:14px;background:var(--grund);color:var(--text);font:inherit;font-size:1.1rem;line-height:1.2;padding:4px 8px;text-align:right;font-variant-numeric:tabular-nums}.wf:last-child{text-align:left}.wf.akt{border-color:var(--haupt)}
 .ksagt{min-height:3.2em;font-size:.95rem;text-align:center;margin-top:8px}.ksagt b{display:block}
 .schreibA .rueck{min-height:0}.schreibA{min-height:330px;box-sizing:border-box}
-.xv{font-family:Georgia,serif;font-style:italic;font-weight:700}.wz{white-space:nowrap}.wz sup{font-size:.55em;margin-right:-.25em}.wzi{border-top:2px solid currentColor;padding:0 .1em}.formel sup{font-size:.6em}
+.xv{font-family:Georgia,serif;font-style:italic;font-weight:700}.wuz{white-space:nowrap}.wuz sup{font-size:.55em;margin-right:-.25em}.wzi{border-top:2px solid currentColor;padding:0 .1em}.formel sup{font-size:.6em}
 .aufgabe .bild{margin:6px 0 2px}.aufgabe .bild .kmz{font-size:clamp(1.15rem,5.6vw,1.6rem)!important;white-space:normal!important}
 /* Gruppenbild von Eila und Nora mit eigenem dunklem Hintergrund und Boden (19.12.2026) */
 .gruppe{position:relative;border:3px solid var(--haupt);border-radius:18px;background:#17191E;overflow:hidden;padding:0;margin:6px 0 16px}
@@ -77,7 +79,7 @@ p{margin:6px 0}
 .karte.mitSym{display:flex;align-items:center;gap:14px}
 .hallo{display:flex;align-items:center;justify-content:center;gap:12px}.hallo .profil{width:44px;height:44px}
 .symbole{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 16px}.symbole button{width:100%;aspect-ratio:1;height:auto;cursor:pointer;opacity:.55}.symbole button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--akzent)}
-.karte span{color:var(--leise);font-size:.92rem}
+.karte span{color:var(--leise);font-size:.92rem}.karte .stufe{font-size:1.15rem;white-space:nowrap}.karte .stufe .voll{color:var(--stern);font-size:inherit}.karte .stufe .leer{color:var(--linie);font-size:inherit}
 .wahl{display:flex;flex-wrap:wrap;gap:8px}
 .wahl button{flex:1 1 40%;min-height:52px;border:2px solid var(--linie);border-radius:14px;background:none;color:var(--text);font:inherit;font-weight:600;padding:6px 10px;cursor:pointer}
 .wahl button[aria-pressed=true]{background:var(--haupt);border-color:var(--haupt);color:var(--knopftext)}
@@ -134,7 +136,7 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .rueck{min-height:4.2em;margin-top:8px;font-size:1rem;line-height:1.35;text-align:left}
 .gutText{color:var(--haupt)}.fastText{color:var(--fast)}
 .unten{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.unten.drei{grid-template-columns:1fr 1.3fr 1fr}.unten.drei .still{font-size:.9rem;padding:0 4px}
+.unten.drei{grid-template-columns:.75fr 1.25fr 1.2fr}.unten.drei .still{font-size:.85rem;padding:0 2px;overflow-wrap:normal}
 .zwisch{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:6px;border:2px dashed var(--linie);border-radius:12px}
 .zwisch b{font-size:1.3rem}
 .zwisch[hidden]{display:none}.aufgabe.mitZw .satz{display:none}.aufgabe.mitZw .rueck{min-height:3.6em}.zwisch .brIn{gap:2px}.zwisch .brIn i{width:58px;height:3px}.zwisch .feld{min-width:52px;min-height:34px;font-size:1.05rem;border-width:2px}
@@ -167,8 +169,12 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .optionen button.falschOpt{opacity:.45}
 .optionen.fertig button{pointer-events:none}
 .teil{display:flex;justify-content:space-between;align-items:center}
-.stufe{font-size:1.1rem;letter-spacing:.1em}.voll{color:var(--akzent)}.leer{color:var(--linie)}
+.stufe{font-size:1.1rem;letter-spacing:.1em}.voll{color:var(--stern)}.leer{color:var(--linie)}
 .recht-text h2{font-size:1.05rem;margin:20px 0 6px}.recht-text p{line-height:1.5;margin:0 0 10px}.recht-text a{color:var(--haupt)}
+.antwort.alt{text-decoration:line-through;color:var(--leise);border-color:var(--linie)}.formel.mittel{font-size:clamp(1.15rem,6vw,1.8rem);line-height:1.6}.satz.gross{font-size:1.2rem;font-weight:700;color:var(--text)}
+.tippkarte{background:var(--karte);border:2px solid var(--akzent);border-radius:18px;padding:12px 16px;margin:14px 0}
+.still[aria-pressed=true]{border-color:var(--haupt);color:var(--haupt)}
+.sicher{text-align:center;padding-top:8vh}
 .meldung{background:var(--karte);border-left:5px solid var(--hinweis);border-radius:12px;padding:10px 14px;margin:12px 0}
 </style>
 </head>
@@ -181,11 +187,15 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 const VERSION=1, SCHLUESSEL="vargvik-mathe";
 const app=document.getElementById("app");
 /* Doppeltipp-Schutz: nach neuer Aufgabe und nach der Auswertung kurz keine Tipps annehmen */
+/* Safari: zweiten schnellen Tipp neben den Tasten abfangen, sonst zoomt die Seite */
+let tipZeit=0;document.addEventListener("touchend",e=>{const t=Date.now();if(t-tipZeit<350&&e.changedTouches.length===1&&!e.target.closest("button,a,input,canvas,label"))e.preventDefault();tipZeit=t;},{passive:false});
 let ruhe=0;const pause=()=>{ruhe=performance.now()+350;};
 app.addEventListener("click",e=>{if(performance.now()<ruhe&&e.target.closest("button")){e.stopPropagation();e.preventDefault();}},true);
 const FARBEN=[["wald","Wald",["#FAF6EC","#2F5D50","#F2B441"]],["heide","Heide",["#F7F4F8","#5A3F73","#E9B949"]],["nacht","Mitternacht",["#16181D","#F2C14E","#7FC8E8"]]];
 const FIGUREN=[{id:"wolf",name:"Vektor",bild:"figuren/wolf.webp"},{id:"salamander",name:"Zack",bild:"figuren/salamander.webp"},{id:"fuechsin",name:"Prisma",bild:"figuren/fuechsin.webp"},{id:"otter",name:"Elli",bild:"figuren/otter.webp"}];
-const THEMEN=[["gleichungen","Gleichungen"],["klammern","Klammern auflösen"],["rechenregeln","Rechenregeln anwenden"],["brueche","Brüche"],["potenzen","Hochzahlen und Wurzeln"]];
+const THEMEN=[["gleichungen","Gleichungen"],["klammern","Klammern auflösen"],["rechenregeln","Rechenregeln anwenden"],["brueche","Brüche"],["potenzen","Hochzahlen und Wurzeln"],["teiler","Teiler und Vielfache"]];
+/* Bilder vorab laden, damit am Rundenende sofort jemand da ist */
+const VORAB=FIGUREN.map(f=>{const i=new Image();i.src=f.bild;return i;});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* Speicher */
@@ -196,7 +206,7 @@ function gueltig(x,datei){const ob=o=>!!o&&typeof o==="object"&&!Array.isArray(o
     const themen=[...new Set(p.themen)].filter(t=>THEMEN.some(y=>y[0]===t)).slice(0,4);if(!themen.length)return null;ids.add(p.id);
     let figuren=(Array.isArray(p.figuren)?p.figuren:[]).filter(f=>FIGUREN.some(y=>y.id===f)).slice(0,2);if(!figuren.length)figuren=["wolf","salamander"];
     const stand=ob(p.stand)?{...p.stand}:{},k=stand.kopf;
-    if(k!==undefined&&!(ob(k)&&ob(k.auswahl)&&Array.isArray(k.auswahl.arten)&&k.auswahl.arten.every(a=>["plus","minus","mal","geteilt","kette"].includes(a))&&[10,100,1000,5000].includes(k.auswahl.bis)&&[10,20,30].includes(k.auswahl.n)&&ob(k.arten)))delete stand.kopf;
+    if(k!==undefined&&!(ob(k)&&ob(k.auswahl)&&Array.isArray(k.auswahl.arten)&&k.auswahl.arten.every(a=>["plus","minus","mal","geteilt","kette","kette4"].includes(a))&&[10,100,1000,5000].includes(k.auswahl.bis)&&[10,20,30].includes(k.auswahl.n)&&ob(k.arten)))delete stand.kopf;
     if(ob(stand.ueben))stand.ueben=Object.fromEntries(Object.entries(stand.ueben).filter(([,s])=>ob(s)).map(([id,s])=>[id,{...s,stufe:Math.min(5,Math.max(1,Math.round(Number(s.stufe))||1)),runden:Number(s.runden)||0,geloest:Number(s.geloest)||0}]));else delete stand.ueben;
     if(datei||stand.tag&&!(ob(stand.tag)&&ob(stand.tag.a)&&typeof stand.tag.teil==="string"))delete stand.tag;
     P.push({...p,name:p.name.trim().slice(0,20),themen,figuren,farbe:FARBEN.some(f=>f[0]===p.farbe)?p.farbe:"nacht",symbol:SYMBOLE.some(y=>y[0]===p.symbol)?p.symbol:"stern",stand});}
@@ -321,6 +331,8 @@ function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurue
   <h2>Personen</h2><p class="leise">Du kannst weitere Personen anlegen, zum Beispiel für Geschwister. Jede hat ihren eigenen Stand.</p><button class="still" data-a="neu">Person hinzufügen</button>${D.personen.length>1?`<button class="still" data-a="wechseln">Person wechseln</button>`:""}<button class="still" data-a="loeschen">${esc(p.name)} löschen</button>
   <h2>Hinweise</h2><button class="still" data-a="hinweise">Hinweise ansehen</button><button class="still" data-a="startanleitung">Startanleitung ansehen</button>${kanteHTML()}`;scrollTo(0,0);}
 
+/* Zweite Frage vor dem Löschen (Eila, 25.12.2026). „Behalten“ ist der auffällige Knopf. */
+function sicherFrage(p){app.innerHTML=`<div class="sicher">${symHTML(p.symbol)}<h1>Bist du ganz sicher?</h1><p>Alle Sterne und alles, was <b>${esc(p.name)}</b> geschafft hat, sind dann für immer weg. Das lässt sich nicht rückgängig machen.</p><button class="knopf" data-a="behalten">Behalten</button><button class="still" data-a="endgueltig" data-pid="${esc(p.id)}">Endgültig löschen</button></div>`;pause();scrollTo(0,0);}
 /* Neu zeichnen, ohne nach oben zu springen */
 const bleib=f=>{const y=scrollY,n=document.getElementById("pname"),v=n&&n.value;f();const m=document.getElementById("pname");if(m&&n)m.value=v;scrollTo(0,y);};
 const nameFehlt=id=>{const i=document.getElementById(id),m=document.getElementById(id+"-meld");m.textContent="Schreib hier erst einen Namen hin.";i.setAttribute("aria-invalid","true");i.focus();};
@@ -356,7 +368,9 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
   if(d.a==="themenAendern"){E={schritt:6,name:p.name,themen:[...p.themen],farbe:p.farbe,figuren:[...p.figuren],aendern:p.id};return einrichtungAendern();}
   if(d.a==="sichern")return sichernDatei();
   if(d.a==="laden")return document.getElementById("datei").click();
-  if(d.a==="loeschen"){if(!confirmFrage(`${p.name} wirklich löschen? Der Stand ist dann weg.`))return;D.personen=D.personen.filter(x=>x.id!==p.id);D.aktiv=null;sichere();return zeige();}
+  if(d.a==="loeschen"){if(!confirmFrage(`${p.name} wirklich löschen? Der Stand ist dann weg.`))return;return sicherFrage(p);}
+  if(d.a==="behalten")return einstellungen();
+  if(d.a==="endgueltig"){if(d.pid!==p.id)return;D.personen=D.personen.filter(x=>x.id!==p.id);D.aktiv=null;sichere();return zeige();}
   if(d.a==="hinweise"){E={schritt:1,nurAnsehen:true,farbe:p.farbe};einrichtung();return;}
   if(d.a==="startanleitung"){E={schritt:0,nurAnsehen:true,farbe:p.farbe};einrichtung();return;}
 });
@@ -378,8 +392,9 @@ app.addEventListener("change",e=>{if(e.target.id!=="datei")return;const f=e.targ
     if(!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="kopf.js"></script>
-<script src="ueben.js"></script>
+<script src="karte.js?v=261226"></script>
+<script src="kopf.js?v=261226"></script>
+<script src="ueben.js?v=261226"></script>
 <script>zeige();</script>
 </body>
 </html>

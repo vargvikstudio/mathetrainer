@@ -12,7 +12,7 @@ Ausgenommen: Schrift Tektur (SIL Open Font License, siehe app/tektur-LICENSE.txt
 */
 /* Üben für die Mathe-Web-App von Vargvik.
    Aufgaben-Erzeugung übernommen aus der Mathetrainer Werkstatt (Stand 19.12.2026).
-   Themen bisher: Brüche, Rechenregeln anwenden. Weitere folgen. */
+   Aufgabenkarte (Eingabe, Prüfen, Lösung) und neuere Aufgaben liegen in karte.js. */
 (function(){
 const zeichne=()=>"";
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),eins=l=>l[r(0,l.length-1)];
@@ -37,8 +37,8 @@ const FL={
   const p=r(2,98);return f===1?M("r-prozent","Wie viel Prozent sind das?",`${km(p/100)} =`,zl(p),`${km(p/100)} = ${BZ(p,100)} = ${p} %`,p%10?"Zwei Stellen nach dem Komma sind Hundertstel.":`${km(p/100)} ist das Gleiche wie ${km(p/100)}0. Das sind ${p} Hundertstel.`,{ein:"%"}):M("r-prozent","Schreibe als Kommazahl.",`${p} % =`,kz(p/100),`${p} % = ${BZ(p,100)} = ${km(p/100)}`,"Prozent heißt: geteilt durch 100.");},
 "r-anteil":n=>{const e0=eins(["kg","€","m","km","g"]);if(n>3&&Math.random()<.4){const [p,m]=eins([[10,10],[20,5],[25,4],[50,2],[1,100]]),t=p===1?r(2,9):r(3,30);return M("r-anteil","Rechne aus.",`${p} % von ${m*t} ${e0} =`,zl(t),`${m*t} : ${m} = ${t}`,`${p} % sind ${BZ(1,m)}. Teile durch ${m}.`,{ein:e0});}
   const [z,m]=n<2?[1,r(2,8)]:echt(3,n<4?8:10),t=n<3?r(2,10):10*r(1,9),nl=m*t>=100;return M("r-anteil","Rechne aus.",`${BZ(z,m)} von ${m*t} ${e0} =`,zl(z*t),`${m*t} : ${m} = ${t}`+(z>1?`, dann ${t} · ${z} = ${z*t}`:""),nl?`Rechne ${m*t/10} : ${m} und häng die Null wieder an${z>1?`. Dann mal ${z}`:""}.`:`Erst durch ${m} teilen${z>1?`, dann mal ${z}`:""}.`,{ein:e0,falle:z>1?{[t]:`Das ist erst ${BZ(1,m)}. Jetzt noch mal ${z}.`}:{}});},
-"r-bruchplus":n=>{let a,m,c,k,pl,z,N;do{pl=Math.random()<.5;if(n<3){m=k=r(4,12);a=r(1,m-1);c=r(1,m-1);}else if(n<4){m=r(2,8);k=m*r(2,4);a=r(1,m-1);c=r(1,k-1);if(Math.random()<.5)[a,m,c,k]=[c,k,a,m];}else if(n<5){[a,m]=echt(2,6);[c,k]=echt(2,6);}else{[a,m]=echt(2,7);[c,k]=echt(2,9);}N=kgv(m,k);z=a*N/m+(pl?1:-1)*c*N/k;}while(z<=0||z>=N||N>60||n>2&&(ggt(a,m)>1||ggt(c,k)>1)||n>3&&(m===k||m%k===0||k%m===0));
-  const u=pl?"+":"−",A1=a*N/m,C1=c*N/k;return M("r-bruchplus",KU,`${BZ(a,m)} ${u} ${BZ(c,k)} =`,bz(z,N),(m===k?`${a} ${u} ${c} = ${z}, also `:`${BZ(A1,N)} ${u} ${BZ(C1,N)} = `)+gek(z,N),m===k?"Unten bleibt die Zahl gleich. Rechne nur oben.":`Mach zuerst beide Nenner gleich, zum Beispiel ${N}.`);},
+"r-bruchplus":n=>{let a,m,c,k,pl,z,N;do{pl=Math.random()<.5;if(n<3){m=k=r(4,12);a=r(1,m-1);c=r(1,m-1);}else if(n<4){m=r(2,8);k=m*r(2,4);a=r(1,m-1);c=r(1,k-1);if(Math.random()<.5)[a,m,c,k]=[c,k,a,m];}else if(n<5){[a,m]=echt(2,6);[c,k]=echt(2,6);}else{[a,m]=echt(2,7);[c,k]=echt(2,9);}N=kgv(m,k);z=a*N/m+(pl?1:-1)*c*N/k;}while(z<=0||z>=N||N>60||n===1&&ggt(z,N)>1||n>2&&(ggt(a,m)>1||ggt(c,k)>1)||n>3&&(m===k||m%k===0||k%m===0));
+  const u=pl?"+":"−",A1=a*N/m,C1=c*N/k;return M("r-bruchplus",n===1?"Rechne aus.":KU,`${BZ(a,m)} ${u} ${BZ(c,k)} =`,bz(z,N),(m===k?`${a} ${u} ${c} = ${z}, also `:`${BZ(A1,N)} ${u} ${BZ(C1,N)} = `)+gek(z,N),m===k?"Unten bleibt die Zahl gleich. Rechne nur oben.":`Mach zuerst beide Nenner gleich, zum Beispiel ${N}.`);},
 "r-bruchmal":n=>{if(n<3){let z,m,k;do{[z,m]=echt(4,15);k=r(2,6);}while(z*k>=m);return M("r-bruchmal",KU,`${k} · ${BZ(z,m)} =`,bz(z*k,m),`${k} · ${z} = ${z*k}, also ${gek(z*k,m)}`,`Nimm nur oben mal: ${k} · ${z}. Unten bleibt ${m}.`);}
   if(n<5){const [a,m]=echt(2,9),[c,k]=echt(2,9);return M("r-bruchmal",KU,`${BZ(a,m)} · ${BZ(c,k)} =`,bz(a*c,m*k),`${a} · ${c} = ${a*c} und ${m} · ${k} = ${m*k}, also ${gek(a*c,m*k)}`,"Oben mal oben, unten mal unten.");}
   let z,m,k;do{[z,m]=echt(2,9);k=r(3,9);}while(z*k<m||z*k%m===0);const g=Math.floor(z*k/m);return M("r-bruchmal","Schreibe als gemischte Zahl und kürze.",`${k} · ${BZ(z,m)} =`,gz(g,z*k-g*m,m),`${BZ(z*k,m)} = ${g}${kB(z*k-g*m,m)}`,`Oben mal ${k}. Dann: Wie oft passt die ${m} ganz hinein?`);},
@@ -62,7 +62,7 @@ const FL={
 "r-potenz":n=>{const p=(a,k)=>Array(k).fill(a).join(" · ");if(n>2&&Math.random()<.5){const a=r(2,n<5?6:12),s=a*a;if(Math.random()<.5){const c=r(2,9);return M("r-potenz","Rechne aus.",`${c} · ${a}^2 =`,zl(c*s),`${a}^2 = ${s}, dann ${c} · ${s} = ${c*s}`,"Zuerst die Hochzahl.",{falle:{[(c*a)**2]:`Nur die ${a} wird hoch 2 genommen.`}});}const c=r(20,400);return M("r-potenz","Rechne aus.",`${c} + ${a}^2 =`,zl(c+s),`${a}^2 = ${s}, dann ${c} + ${s} = ${c+s}`,"Zuerst die Hochzahl.");}
   const [a,k]=n<2?[r(2,10),2]:n<3?eins([[11,2],[12,2],[2,3],[2,4],[3,3],[15,2]]):n<4?eins([[2,5],[4,3],[5,3],[3,4],[13,2],[20,2]]):eins([[2,6],[2,7],[25,2],[6,3],[5,4],[8,3],[2,9]]);return M("r-potenz","Rechne aus.",`${a}^${k} =`,zl(a**k),`${p(a,k)} = ${a**k}`,`${a}^${k} heißt ${p(a,k)}.`,{falle:{[a*k]:`Nicht ${a} · ${k}, sondern ${p(a,k)}.`}});},
 "r-klammer":n=>{const a=r(2,9),b=r(2,9),c=r(2,9),d=r(2,12);const L=[()=>[`${a} · (${b} + ${c})`,a*(b+c),`${b} + ${c} = ${b+c}, dann ${a} · ${b+c} = ${a*(b+c)}`],()=>[`${d} + ${a} · ${b}`,d+a*b,`${a} · ${b} = ${a*b}, dann ${d} + ${a*b} = ${d+a*b}`],()=>[`${d} + ${a} · (${b} + ${c})`,d+a*(b+c),`${b+c} in der Klammer, ${a} · ${b+c} = ${a*(b+c)}, dann ${a*(b+c)} + ${d} = ${d+a*(b+c)}`],()=>{const x=a*b+r(2,9);return [`(${x} − ${a} · ${b}) · ${c}`,(x-a*b)*c,`${a} · ${b} = ${a*b}, ${x} − ${a*b} = ${x-a*b}, dann ${x-a*b} · ${c} = ${(x-a*b)*c}`];},()=>{const q1=r(2,8);return [`${q1*a} : (${a+b} − ${b}) + ${d}`,q1+d,`${a+b} − ${b} = ${a}, ${q1*a} : ${a} = ${q1}, dann ${q1} + ${d} = ${q1+d}`];}];
-  const [f,x,w]=eins(n<2?L.slice(0,2):n<4?L.slice(0,3):L.slice(2))();return M("r-klammer",/\(/.test(f)?"Klammer zuerst, dann Punkt vor Strich.":"Punkt vor Strich.",f+" =",zl(x),w,/\(/.test(f)?"Fang in der Klammer an.":"Zuerst mal, dann plus.");},
+  const [f,x,w]=eins(n<2?L.slice(0,2):n<4?L.slice(0,3):L.slice(2))();return M("r-klammer","Rechne aus.",f+" =",zl(x),w,/\(/.test(f)?"Zuerst die Klammer, dann Punkt vor Strich.":"Punkt vor Strich: zuerst mal, dann plus.");},
 "r-einsetzen":n=>{const x=n<3?r(2,9):r(3,10),a=r(2,9),b=r(2,9),q1=x*x,c=a*x+r(1,50),d=x*r(2,9);const [f,w,g]=eins([()=>[`${c} + ${a} · x`,c+a*x,`${c} + ${a*x} = ${c+a*x}`],()=>[`${c} − ${a} · x`,c-a*x,`${c} − ${a*x} = ${c-a*x}`],()=>[`${a+9} · x + ${b} · x`,(a+9+b)*x,`${(a+9)*x} + ${b*x} = ${(a+9+b)*x}`],()=>[`${q1+c} − x^2`,c,`${q1+c} − ${q1} = ${c}`],()=>[`${d} : x + ${c}`,d/x+c,`${d/x} + ${c} = ${d/x+c}`]].slice(0,n<2?2:n<4?4:5))();return M("r-einsetzen",`Setze für x die Zahl ${x} ein.`,f+" =",zl(w),g,`Schreib überall ${x} statt x. Dann Punkt vor Strich.`);},
 "r-strahl":n=>{if(n<2){const x=5*r(1,19);return M("r-strahl","Welche Zahl ist markiert?","",zl(x),`Ein kleiner Schritt ist 5. Die Zahl ist ${x}.`,"Ein kleiner Schritt ist 5.",{l:"s"+x,bild:strahl(0,100,20,5,x,km)});}
   if(n<4){const [v,b]=n<3?[-100,100]:eins([[-50,50],[-100,0]]),st=n<3?10:5;let x;do{x=v+st*r(1,(b-v)/st-1);}while(x%50===0);return M("r-strahl","Welche Zahl ist markiert?","",zl(x,{minus:true}),`Ein kleiner Schritt ist ${n<3?10:5}. Die Zahl ist ${km(x)}.`,`Ein kleiner Schritt ist ${n<3?10:5}. Links von der Null ist Minus.`,{l:"s"+x,bild:strahl(v,b,50,st,x,km),falle:{[-x]:"Schau, auf welcher Seite der Null sie steht."}});}
@@ -71,7 +71,7 @@ const FL={
 "r-tabelle":n=>{const [d,D,v,V,e0]=eins([["Kiste","Kisten","wiegt","wiegen","kg"],["Karte","Karten","kostet","kosten","€"]]),p=n<3?r(3,12):n<4?r(6,25):r(12,45),a=n<2?1:r(2,n<4?4:6);let b;do{b=n<3?a*r(2,5):r(2,10);}while(b===a);return M("r-tabelle",`${a} ${a===1?d:D} ${a===1?v:V} ${a*p} ${e0}. Wie viel ${V} ${b} ${b===1?d:D}?`,"",zl(b*p),a===1?`${p} · ${b} = ${b*p}`:`${a*p} : ${a} = ${p}, dann ${p} · ${b} = ${b*p}`,a===1?`Nimm mal ${b}.`:"Rechne zuerst aus, wie viel es bei einer ist.",{ein:e0});}
 };
 const FLN={"r-erweitern":"Brüche erweitern, Zahl fehlt","r-kuerzen":"Brüche kürzen","r-prozent":"Bruch, Komma, Prozent","r-anteil":"Bruchteil von etwas","r-bruchplus":"Brüche plus und minus","r-bruchmal":"Brüche mal","r-bruchdurch":"Brüche geteilt","r-gemischt":"Gemischte Zahlen","r-kommabruch":"Kommazahl und Bruch","r-kommamal":"Kommazahlen mal","r-kommadurch":"Kommazahlen geteilt","r-geld":"Geld rechnen","r-mal":"Mal mit großen Zahlen","r-durch":"Geteilt mit großen Zahlen","r-plusminus":"Plus und Minus bis 5000","r-potenz":"Hochzahlen ausrechnen","r-klammer":"Klammern, Punkt vor Strich","r-einsetzen":"Für x einsetzen","r-strahl":"Zahlenstrahl","r-kreis":"Prozent im Kreis","r-tabelle":"Von einem auf viele"};
-const FLS=k=>bis(1,5).map(n=>()=>FL[k](n)),ohneProzent=n=>{let a;do{a=FL["r-anteil"](n);}while(/%/.test(a.l));return a;};
+const FLS=k=>bis(1,5).map(n=>()=>VK.bruchZw(FL[k](n),n)),ohneProzent=n=>{let a;do{a=FL["r-anteil"](n);}while(/%/.test(a.l));return a;};
 const bVergleich=n=>{let a,m,c,k,gleich=n>2&&Math.random()<.2;do{if(n===1){m=k=r(3,12);a=r(1,m-1);c=r(1,m-1);}else if(n===2){a=c=r(1,4);m=r(a+1,10);k=r(a+1,10);}else{[a,m]=echt(2,n<5?8:12);[c,k]=echt(2,n<5?8:12);}if(gleich){const f=r(2,4);c=a*f;k=m*f;}}while(!gleich&&(a*k===c*m||m===k&&n>1)||c>=k||kgv(m,k)>100);
   const A=BZ(a,m),C=BZ(c,k),gl=a*k===c*m,R0=gl?"Beide gleich groß":a*k>c*m?A:C,N=kgv(m,k),w=gl?`${A} lässt sich zu ${C} erweitern.`:m===k?"Gleicher Nenner: Der größere Zähler gewinnt.":a===c?"Gleicher Zähler: Je kleiner die Teile, desto weniger. Der kleinere Nenner gewinnt.":`Mach die Nenner gleich: ${BZ(a*N/m,N)} und ${BZ(c*N/k,N)}.`;
   return {...q("Welcher Bruch ist größer?",R0,[gl?A:a*k>c*m?C:A,gl?C:"Beide gleich groß"],w)(),l:`${A}|${C}`,s:"b-vergleich"};};
@@ -81,7 +81,7 @@ const mixTxt=a=>[a.formel,a.weg,a.ant&&a.ant.z,a.ant&&a.ant.n,a.ant&&Number.isIn
 for(const k of ["r-klammer","r-erweitern","r-kuerzen"])FL[k]=bis100(FL[k],mixTxt);
 const app=document.getElementById("app");
 /* Bruch-Darstellung: [z/n] untereinander, ? als Kästchen */
-const bruchHTML=s=>String(s).replace(/\[([^\/\]]+)\/([^\]]+)\]/g,(_,z,n)=>`<span class="br"><span>${z==="?"?"□":z}</span><span>${n==="?"?"□":n}</span></span>`).replace(/\{(\d+):(\d+)\}/g,(_,n,m)=>`<span class="wz">${n==="2"?"":`<sup>${n}</sup>`}√<span class="wzi">${m}</span></span>`).replace(/(\d+)\^(\d+)/g,"$1<sup>$2</sup>").replace(/\bX\b/g,'<i class="xv">x</i>').replace(/ ([+−·:=]) /g," $1&nbsp;");
+const bruchHTML=s=>String(s).replace(/\[([^\/\]]+)\/([^\]]+)\]/g,(_,z,n)=>`<span class="br"><span>${z==="?"?"□":z}</span><span>${n==="?"?"□":n}</span></span>`).replace(/\{(\d+):(\d+)\}/g,(_,n,m)=>`<span class="wuz">${n==="2"?"":`<sup>${n}</sup>`}√<span class="wzi">${m}</span></span>`).replace(/(\d+)\^(\d+)/g,"$1<sup>$2</sup>").replace(/\bX\b/g,'<i class="xv">x</i>').replace(/ ([+−·:=]) /g," $1&nbsp;");
 /* Brüche mit großen Zahlen (Eila, 19.12.2026): querbeet Kürzen, Plus/Minus, Mal, Geteilt. Größte Zahl je Stufe: 30, 48, 72, 100, 144. */
 const GL=[30,48,72,100,144],GD=[12,15,18,24,30];
 const gross=n=>{const L=GL[n-1],art=r(0,3);
@@ -105,25 +105,16 @@ const kurz=(z,n)=>{const g=ggt(z,n);return [z/g,n/g];};
 const bis=(a,z)=>Array.from({length:z-a+1},(_,i)=>a+i);
 const PM=[()=>eins([plus,plus,minusA])(20),()=>eins([plus,minusA,minusX])(50),()=>eins([plus,minusA,minusX])(100),()=>eins([plus,minusA,minusX])(1000),
   ()=>{const x=r(5,120),a=r(5,80),c=r(2,a+x-1);return Math.random()<.5?A(`X + ${a} − ${c}`,x+a-c,x,e=>e+a-c,`Rechne rückwärts: erst ${x+a-c} + ${c}, dann − ${a}.`):(()=>{const c2=r(1,x-1);return A(`X − ${c2} + ${a}`,x-c2+a,x,e=>e-c2+a,`Rechne rückwärts: erst ${x-c2+a} − ${a}, dann + ${c2}.`);})();}];
-const MG=[()=>mal([2,3,4,5,10],2,10),()=>eins([()=>mal(bis(2,10),2,10),()=>durchA(bis(2,10),2,10)])(),()=>eins([()=>mal(bis(3,10),3,10),()=>durchA(bis(3,10),2,10),()=>durchX(bis(2,10),2,10)])(),
+/* Mal und Geteilt gleich oft (Eila, 25.12.2026) */
+const bMG=VK.beutel(),bSEL=VK.beutel();
+const MG=[()=>mal([2,3,4,5,10],2,10),()=>[()=>mal(bis(2,10),2,10),()=>durchA(bis(2,10),2,10)][bMG()](),()=>eins([()=>mal(bis(3,10),3,10),()=>durchA(bis(3,10),2,10),()=>durchX(bis(2,10),2,10)])(),
   ()=>eins([()=>mal(bis(3,12),11,25),()=>durchA(bis(3,12),8,20),()=>durchX(bis(3,12),6,20)])(),
   ()=>{const a=r(2,9),x=r(2,12),c=r(1,20);return eins([()=>A(`${a} · X + ${c}`,a*x+c,x,e=>a*e+c,`Erst ${a*x+c} − ${c}, dann durch ${a} teilen.`),()=>{const d=r(1,a*x-1);return A(`${a} · X − ${d}`,a*x-d,x,e=>a*e-d,`Erst ${a*x-d} + ${d}, dann durch ${a} teilen.`);},()=>A(`X : ${a} + ${c}`,x+c,a*x,e=>e/a+c,`Erst ${x+c} − ${c}, dann mal ${a}.`)])();}];
-const wert=(a,n)=>a**n,hoch=(a,n)=>`${a}^${n}`,als=(a,n)=>`${a}^${n} heißt ${Array(n).fill(a).join(" · ")}`;
-const HZ=[()=>{const a=r(2,11);return A("X",hoch(a,2),a*a,e=>e,als(a,2)+".");},
-  ()=>{const a=r(2,6),q=a*a,x=r(1,20);return eins([A(`X + ${hoch(a,2)}`,x+q,x,e=>e+q,`${als(a,2)}, also ${q}. Dann ${x+q} − ${q}.`),A(`${hoch(a,2)} + X`,x+q,x,e=>e+q,`${als(a,2)}, also ${q}. Dann ${x+q} − ${q}.`)]);},
-  ()=>{const [a,n]=eins([[3,2],[4,2],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[2,3],[3,3]]),q=wert(a,n);return eins([()=>{const x=r(1,q-1);return A(`${hoch(a,n)} − X`,q-x,x,e=>q-e,`${als(a,n)}, also ${q}. Was musst du wegnehmen?`);},()=>{const c=r(1,30);return A(`X − ${hoch(a,n)}`,c,q+c,e=>e-q,`${als(a,n)}, also ${q}. Dann ${c} + ${q}.`);}])();},
-  ()=>{const [a,n]=eins([[2,2],[3,2],[4,2],[5,2],[10,2],[2,3],[10,3]]),q=wert(a,n),x=r(2,9);return eins([()=>A(`${hoch(a,n)} · X`,q*x,x,e=>q*e,`${als(a,n)}, also ${q}. Dann ${q*x} : ${q}.`),()=>A(`X : ${hoch(a,n)}`,x,q*x,e=>e/q,`${als(a,n)}, also ${q}. Dann ${x} · ${q}.`)])();},
-  ()=>{const a=r(2,8),c=r(2,6),p=a*a,q=c*c;return eins([()=>{const x=r(1,30);return A(`${hoch(a,2)} + ${hoch(c,2)} + X`,p+q+x,x,e=>p+q+e,`Rechne erst ${hoch(a,2)} und ${hoch(c,2)} aus. Zusammen sind das ${p+q}.`);},()=>{const x=r(1,30),d=Math.min(c,p-1);return A(`X + ${hoch(a,2)} − ${d}`,x+p-d,x,e=>e+p-d,`${als(a,2)}, also ${p}. Dann rückwärts: erst + ${d}, dann − ${p}.`);},()=>{const [g,n]=eins([[2,4],[2,5],[3,3],[4,3],[5,3]]),w=wert(g,n),x=r(1,w-1);return A(`${hoch(g,n)} − X`,w-x,x,e=>w-e,`${als(g,n)}, also ${w}.`);}])();}];
 const BR=[()=>{const n=r(4,12);if(Math.random()<.3){const x=r(1,n-1);return A(b("X",n),b(x,n),x,e=>e/n,"Unten steht überall das Gleiche. Schau nur nach oben.");}const s=r(3,n),a=r(1,s-1);return A(`${b("X",n)} + ${b(a,n)}`,b(s,n),s-a,e=>(e+a)/n,`Unten steht überall ${n}. Rechne nur oben: ${s} − ${a}.`);},
   ()=>{const n=r(5,15),o=r(3,n),x=r(1,o-1),c=o-x;return eins([A(`${b(o,n)} − ${b("X",n)}`,b(c,n),x,e=>(o-e)/n,`Rechne nur oben: ${o} − ${c}.`),A(`${b("X",n)} − ${b(x,n)}`,b(c,n),o,e=>(e-x)/n,`Rechne nur oben: ${c} + ${x}.`)]);},
   ()=>{const n=r(2,8),[z,m]=kurz(r(1,n-1),n),k=r(2,6);return eins([A(b("X",m*k),b(z,m),z*k,e=>e/(m*k),`Unten wird ${m} mal ${k} gerechnet. Oben auch.`),A(b(z*k,"X"),b(z,m),m*k,e=>z*k/e,`Oben wird ${z} mal ${k} gerechnet. Unten auch.`)]);},
   ()=>{const n=r(2,8),z=Math.random()<.5?1:r(1,n-1),[p,q]=kurz(z,n),k=r(2,10);return A(`${b(p,q)} · X`,p*k,q*k,e=>p*e/q,p===1?`${b(p,q)} von x ist ${k}. Rechne ${k} · ${q}.`:`Erst ${p*k} : ${p}, dann mal ${q}.`);},
   ()=>{const m=r(2,5),k=r(2,4),n=m*k,z=r(1,m-1),x=r(1,n-z*k),s=z*k+x;return eins([A(`${b(z,m)} + ${b("X",n)}`,b(s,n),x,e=>(z*k+e)/n,`${b(z,m)} ist das Gleiche wie ${b(z*k,n)}.`),A(`${b("X",n)} + ${b(z,m)}`,b(s,n),x,e=>(z*k+e)/n,`${b(z,m)} ist das Gleiche wie ${b(z*k,n)}.`)]);}];
-/* Wurzeln: {n:Zahl} wird ein Wurzelzeichen. probe = die Rechnung, die man zur Kontrolle macht. */
-const wurzel=(n,v,b)=>()=>{const x=r(v,b),m=e=>Array(n).fill(e).join(" · ");return {l:`{${n}:${x**n}}`,r:"?",x,probe:e=>`${m(e)} = ${e**n}`,ziel:x**n,
-  tipp:n===2?`Welche Zahl mal sich selbst ergibt ${x**n}?`:`Welche Zahl musst du dreimal nehmen, also ? · ? · ?, damit ${x**n} herauskommt?`};};
-
-const W2=[[1,10],[2,12],[4,15],[7,18],[9,20]].map(([v,b])=>wurzel(2,v,b)),W3=[[1,4],[1,5],[2,7],[2,9],[3,10]].map(([v,b])=>wurzel(3,v,b));
 const q=(frage,richtig,falsch,warum,bild="")=>()=>({wahl:true,l:frage,r:richtig,frage,richtig,falsch,warum,bild});
 const R=(frage,bild,x,ein,weg,tipp,falle={})=>({rechne:true,l:frage+weg,r:"",frage,bild,x,ein,weg,tipp,falle});
 const G2=(s,l,re,x,f,tipp,g)=>({...A(l,re,x,f,tipp),s,g});
@@ -161,30 +152,9 @@ const tSeiten=()=>{const b=r(2,5),d=r(2,3),a=b+d,x=r(3,10),m=d*x,w=`erst − ${b
  ()=>tAuf("tx-seiten",`Im Kletterpark A kostet jede Stunde ${a} €. Im Park B zahlst du ${m} € Eintritt und ${b} € pro Stunde. Bei wie vielen Stunden kostet beides gleich viel?`,x,"Stunden",`${a} · x = ${b} · x + ${m}`,w)])();};
 const TEXTE=[()=>eins([tPlus,tMinus,tMal])(),()=>eins([tPlus,tMinus,tMal,tTeil,tGesch1,tGesch1])(),()=>eins([tSatz2,tSatz2,tGesch1])(),()=>eins([tGesch2,tGesch2,tSatz2])(),()=>eins([tSeiten,tSeiten,tGesch2])()];
 
-/* Übungen Klammern: Ausmultiplizieren (km-) und Ausklammern (ak-) */
-const teiler=n=>bis(2,n-1).filter(d=>n%d===0),kmB=t=>`<div class="kmz" style="font-size:1.6rem;font-weight:800;text-align:center;white-space:nowrap;line-height:1.4">${t}</div>`;
-const kmT=(n,t,op)=>`${n} · (${t[0]} ${op} ${t[1]})`,xs=a=>a===1?"x":`${a} · x`;
-// Ausmultiplizieren: eine Lücke im Ergebnis
-const kmLuecke=(s,mehr,minus)=>()=>{const n=r(2,9),a=mehr?r(2,6):1,c=r(2,9),op=minus===undefined?eins(["+","−"]):minus?"−":"+",um=Math.random()<.25,xT=mehr||Math.random()<.85?xs(a):null;
-  if(!xT){let b=r(2,9);while(b===c)b=r(2,9);const vorn=Math.random()<.5,t=[b,c];return {s:"km-zahl",...R("Welche Zahl fehlt?",kmB(`${kmT(n,t,op)} = ${vorn?"□":n*b} ${op} ${vorn?n*c:"□"}`),vorn?n*b:n*c,"",` ${n} · ${b} ${op} ${n} · ${c}`,`Die ${n} muss zu beiden: ${n} · ${b} und ${n} · ${c}.`,{[vorn?b:c]:`Rechne ${n} · ${vorn?b:c}.`})};}
-  const t=um?[c,xT]:[xT,c],ez=um?[n*c,"x"]:["x",n*c],koef=Math.random()<.5;
-  if(koef){const zeile=um?`${n*c} ${op} □ · x`:`□ · x ${op} ${n*c}`;return {...R("Welche Zahl fehlt?",kmB(`${kmT(n,t,op)} = ${zeile}`),n*a,"",` ${n} · ${xT} = ${n*a} · x`,a>1?`Rechne ${n} · ${a}.`:`${n} mal x ist ${n} · x.`,{[a]:`Die ${n} muss auch zum x.`}),s};}
-  const zeile=um?`□ ${op} ${n*a} · x`:`${n*a} · x ${op} □`;return {...R("Welche Zahl fehlt?",kmB(`${kmT(n,t,op)} = ${zeile}`),n*c,"",` ${n} · ${c} = ${n*c}`,`Rechne ${n} · ${c}.`,{[c]:`Die ${n} muss auch zur ${c}.`}),s};};
-const kmZahl=()=>({...kmLuecke("km-zahl")(),s:"km-zahl"});
-const kmZ=()=>{const n=r(2,9),op=eins(["+","−"]);let b,c;do{b=r(3,10);c=r(2,9);}while(b<=c);const vorn=Math.random()<.5;return {...R("Welche Zahl fehlt?",kmB(`${kmT(n,[b,c],op)} = ${vorn?"□":n*b} ${op} ${vorn?n*c:"□"}`),vorn?n*b:n*c,"",` ${n} · ${b} ${op} ${n} · ${c}`,`Die ${n} muss zu beiden: ${n} · ${b} und ${n} · ${c}.`,{[vorn?b:c]:`Rechne ${n} · ${vorn?b:c}.`}),s:"km-zahl"};};
-const kmWahl=()=>{const n=r(2,9),a=r(1,5),c=r(2,9),op=eins(["+","−"]),G=op==="+"?"−":"+",t=[xs(a),c],R0=`${n*a} · x ${op} ${n*c}`,f=[`${n*a} · x ${op} ${c}`,`${xs(a)} ${op} ${n*c}`,op==="−"?`${n*a} · x ${G} ${n*c}`:`${n+a} · x ${op} ${n*c}`].filter((v,i,l)=>v!==R0&&l.indexOf(v)===i);return {...q(`Was ist ${kmT(n,t,op)} ausmultipliziert?`,R0,f,`${n} · ${xs(a)} = ${n*a} · x und ${n} · ${c} = ${n*c}.`)(),s:"km-wahl"};};
-const KM=[kmZ,()=>({...kmLuecke("km-x",false,false)(),s:"km-x"}),()=>({...kmLuecke("km-minus",false,true)(),s:"km-minus"}),()=>({...kmLuecke("km-mehr",true)(),s:"km-mehr"}),()=>eins([kmLuecke("km-x"),kmLuecke("km-mehr",true),kmWahl,kmWahl])()];
-// Ausklammern
-const akPaar=(n,mehr,minus)=>{let a,c;do{a=mehr?r(2,6):1;c=r(1,9);}while(ggt(a,c)!==1||a===c&&a>1||minus&&a<=c);return [a,c];};
-const akFalle=(n,A,C)=>Object.fromEntries(teiler(n).map(d=>[d,`Stimmt, die ${d} passt. Da geht noch mehr: Welche größere Zahl steckt in ${A} und in ${C}?`]));
-const akFaktor=(s,x,mehr,minus)=>()=>{const n=r(2,9),op=minus===undefined?eins(["+","−"]):minus?"−":"+",[a,c]=akPaar(n,mehr,!x&&op==="−"),A=n*a,C=n*c,L=x?`${A===1?"":A+" · "}x ${op} ${C}`:`${A} ${op} ${C}`,rest=x?`${xs(a)} ${op} ${c}`:`${a} ${op} ${c}`;return {...R("Welche Zahl kommt vor die Klammer?",kmB(`${L} = □ · ( … )`),n,"",` ${L} = ${n} · (${rest})`,`Was ist die größte Zahl, durch die du ${A} und ${C} teilen kannst?${x?"":" Denk ans Einmaleins."}`,akFalle(n,A,C)),s};};
-const akInnen=()=>{const n=r(2,9),[a,c]=akPaar(n,Math.random()<.6),op=eins(["+","−"]),A=n*a,C=n*c,L=`${A===1?"":A+" · "}x ${op} ${C}`,koef=a>1&&Math.random()<.5;return {...R("Welche Zahl fehlt in der Klammer?",kmB(`${L} = ${n} · (${koef?`□ · x ${op} ${c}`:`${xs(a)} ${op} □`})`),koef?a:c,"",` ${L} = ${n} · (${xs(a)} ${op} ${c})`,`Rechne ${koef?A:C} : ${n}.`,{[koef?A:C]:`Das steht schon draußen. Teile ${koef?A:C} durch ${n}.`}),s:"ak-innen"};};
-const akWahl=()=>{const n=r(2,9),[a,c]=akPaar(n,Math.random()<.5),op=eins(["+","−"]),A=n*a,C=n*c,L=`${A===1?"":A+" · "}x ${op} ${C}`,R0=`${n} · (${xs(a)} ${op} ${c})`,f=[`${n} · (${xs(a)} ${op} ${C})`,`${n} · (${xs(A)} ${op} ${c})`,`${n+1} · (${xs(a)} ${op} ${c})`].filter((v,i,l)=>v!==R0&&l.indexOf(v)===i);return {...q(`Wie sieht ${L} ausgeklammert aus?`,R0,f,`In ${A} und ${C} steckt ${n}. ${A} : ${n} = ${a} und ${C} : ${n} = ${c}.`)(),s:"ak-wahl"};};
-const AKL=[akFaktor("ak-zahl",false,true),akFaktor("ak-x",true,false,false),akInnen,akFaktor("ak-mehr",true,true),()=>eins([akFaktor("ak-mehr",true,true),akInnen,akWahl,akWahl])()];
-
 const wKlein=a=>{const d=Math.random()<.3,l=a.l.replace(/X/g,"x"),re=a.r.replace(/X/g,"x");return d?[re,l]:[l,re];};
-const SEL=[[()=>eins([plus,minusA])(40),"sel-1"],[()=>eins([()=>mal(bis(2,10),2,10),()=>durchA(bis(2,10),2,10)])(),"sel-1"],[()=>eins([zsMal(2,10,2,10,20),zsDurch(10,10,10)])(),"sel-2"],[()=>eins([bsEinf(5,2,5,10),bsMinus(false)])(),"sel-3"],[()=>eins([bsZwei(1,5,5,10),bsMinus(true)])(),"sel-3"]].map(([g,s])=>()=>{const a=g(),[l,re]=wKlein(a);return {schreib:true,s,x:a.x,l,r:re,tipp:""};});
-return {PM,MG,ZWEI,BEIDE,TEXTE,HZ,BR,W2,W3,KM,AKL,SEL};})();
+const SEL=[[()=>eins([plus,minusA])(40),"sel-1"],[()=>[()=>mal(bis(2,10),2,10),()=>durchA(bis(2,10),2,10)][bSEL()](),"sel-1"],[()=>eins([zsMal(2,10,2,10,20),zsDurch(10,10,10)])(),"sel-2"],[()=>eins([bsEinf(5,2,5,10),bsMinus(false)])(),"sel-3"],[()=>eins([bsZwei(1,5,5,10),bsMinus(true)])(),"sel-3"]].map(([g,s])=>()=>{const a=g(),[l,re]=wKlein(a);return {schreib:true,s,x:a.x,l,r:re,tipp:""};});
+return {PM,MG,ZWEI,BEIDE,TEXTE,BR,SEL};})();
 /* Alles selbst schreiben: Logik aus der Werkstatt (21.12.2026) */
 const WS=(()=>{const $=q=>document.querySelector(q);
 const kx=s=>String(s).replace(/\[([^\/\]]+)\/([^\]]+)\]/g,'<span class="bruch"><span>$1</span><span>$2</span></span>').replace(/(?<![a-z])x(?![a-z])/g,'<span class="x">x</span>').replace(/□/g,'<span class="kluecke">?</span>');
@@ -221,13 +191,14 @@ let W=null;window.__W=()=>W;const wAn=()=>W&&!W.aus&&$("#wz");
 const wTasten=`<div class="tasten vier eng" id="tasten">${["7","8","9","weg","4","5","6","+","1","2","3","−","x","0","·",":"].map(z=>`<button data-w="${z}"${z==="weg"?' aria-label="Löschen"':""}>${z==="weg"?"⌫":kx(z)}</button>`).join("")}<button data-w="=" aria-label="Andere Seite">=</button><button class="ok dreier" data-w="ok">Zeile fertig</button></div>`;
 const wHTML=()=>`<div id="wl"></div><div class="wz" id="wz"><button class="wf" data-ws="0" aria-label="Linke Seite"></button><span>=</span><button class="wf" data-ws="1" aria-label="Rechte Seite"></button></div><div class="sagt ksagt" id="sagt" aria-live="polite"></div>${wTasten}<div class="unten" id="unten"></div>`;
 // strich: gerade wird hinter den Strich geschrieben, sonst die nächste Zeile
+const WSO="So geht’s: Schreib hinter den Strich, was du auf beiden Seiten machst. Danach kommt die nächste Zeile.";
 const wTipp=()=>{const z=W.zl[W.zl.length-1];return W.strich?`Das hilft auf beiden Seiten: „${wHilft(z)}“. Schreib es hinter den Strich.`:`Links: ${z[0]} ${z[2]}. Rechts: ${z[1]} ${z[2]}. Schreib gleich auf, was herauskommt.`;};
-function wStart(l,re,x,opt){W={zl:[[l,re]],x,e:["","",""],s:2,strich:true,fehler:0,hier:0,tipp:false,raus:false,...opt};wZeig();wSag(W.hilf?wTipp():"Was machst du auf beiden Seiten?");}
+function wStart(l,re,x,opt){W={zl:[[l,re]],x,e:["","",""],s:2,strich:true,fehler:0,hier:0,tipp:false,raus:false,...opt};wZeig();wSag(W.hilf?WSO:"Was machst du auf beiden Seiten?");}
 const wSag=(t,b="")=>{$("#sagt").innerHTML=b+`<span>${kx(t)}</span>`;};
 function wZeig(){$("#wl").innerHTML=kZeilen(W.zl.map((z,i)=>W.strich&&i===W.zl.length-1?[z[0],z[1],"□"]:z));const o=$("#wl .kluecke");if(o){o.innerHTML=kx(wOpF(W.e[2]))||"&nbsp;";o.classList.add("voll","wstrich");}
   $("#wz").hidden=W.strich;document.querySelectorAll(".wf").forEach((b,i)=>{b.innerHTML=kx(wForm(W.e[i]))||"&nbsp;";b.classList.toggle("akt",i===W.s);});$('[data-w="="]').disabled=W.strich;$('[data-w="ok"]').textContent=W.strich?"Weiter":"Zeile fertig";
   $("#unten").innerHTML=W.probe?"":W.tipp||W.hier>1?'<button class="still" data-w="zeig">Zeig mir, wie es weitergeht</button>':'<button class="still" data-w="tipp">Tipp</button>';}
-function wFertig(){W.aus=true;$("#wz").hidden=true;$("#wl").innerHTML=kZeilen(W.zl);W.ende(W.raus?"s3":W.tipp||W.fehler>1?"s2":"s1");}
+function wFertig(){W.aus=true;$("#wz").hidden=true;$("#wl").innerHTML=kZeilen(W.zl);W.ende(W.raus?"s3":W.tipp||W.fehler>1?"s2":"s1",W.tipp&&W.fehler<2);}
 function wNimmOp(o){W.zl[W.zl.length-1][2]=wOpF(o);W.strich=false;W.s=0;W.e=["","",o];W.hier=0;wZeig();wSag("Wie sieht die nächste Zeile aus?");}
 function wNimm(z,art){W.zl.push(z.map(wForm));W.e=["","",""];W.strich=true;W.s=2;W.hier=0;if(art==="fertig")return wFertig();wZeig();wSag("Was machst du jetzt?",`<b>✓ ${eins(["Stimmt!","Genau!","Passt!"])}</b>`);}
 const wVor=z=>wSoll(z).map(wSchoen);
@@ -245,31 +216,30 @@ return {wStart,wTaste,wTasten,wZeig,seite:i=>{if(W&&!W.aus){W.s=i;wZeig();}}};})
 
 const konv=a=>{if(a.schreib)return {schreib:true,l:a.l+"="+a.r,sl:a.l,sr:a.r,x:a.x,satz:"Schreib selbst, Zeile für Zeile, bis x allein steht.",ant:{art:"zahl",w:a.x},weg:`Probe: ${a.l.replace(/x/g,"("+a.x+")")} = ${a.r.replace(/x/g,"("+a.x+")")}`,tipp:""};
  if(a.wahl)return {...a,weg:a.warum,l:a.frage+a.richtig};
- const z=x=>({art:"zahl",w:x});
- if(a.rechne)return {mix:true,l:a.l,satz:a.frage,formel:"",bild:a.bild||"",ant:z(a.x),ein:a.ein||"",weg:String(a.weg||"").trim(),tipp:a.tipp,falle:a.falle||{}};
- if(a.probe)return {mix:true,l:a.l,satz:"Was ergibt die Wurzel?",formel:a.l+" =",bild:"",ant:z(a.x),ein:"",weg:a.probe(a.x),tipp:a.tipp,falle:{}};
- return {mix:true,l:a.l+"="+a.r,satz:"Welche Zahl ist x?",formel:`${a.l} = ${a.r}`,bild:"",ant:z(a.x),ein:"",gl:true,weg:`Probe: ${a.l.replace(/X/g,a.x)} = ${String(a.r).replace(/X/g,a.x)}`,tipp:a.tipp,falle:{}};};
+ if(a.rechne)return {mix:true,s:a.s,l:a.l,satz:"",text:a.frage,formel:"",bild:a.bild||"",ant:{art:"zahl",w:a.x},ein:a.ein||"",weg:String(a.weg||"").trim(),tipp:a.tipp,falle:a.falle||{}};
+ return VK.gleichung(a,/^(zs|bs)-/.test(a.s||""));};
 const GW=L=>L.map(f=>()=>konv(f()));
 const GMIX=Ls=>bis(0,4).map(i=>()=>konv(eins(Ls)[i]()));
 const UTHEMEN={
- gleichungen:{name:"Gleichungen",teile:[["plus-minus","Plus und Minus",GW(WG.PM)],["mal-geteilt","Mal und Geteilt",GW(WG.MG)],["zwei-schritte","Zwei Schritte",GW(WG.ZWEI)],["beide-seiten","x auf beiden Seiten",GW(WG.BEIDE)],["text-gleichung","Textaufgaben",GW(WG.TEXTE)],["g-brueche","Mit Brüchen",GW(WG.BR)],["gemischt","Alles gemischt",GMIX([WG.PM,WG.MG,WG.ZWEI,WG.BEIDE,WG.BR])],["selbst-schreiben","Alles selbst schreiben",GW(WG.SEL)]]},
- klammern:{name:"Klammern auflösen",teile:[["ausmultiplizieren","Ausmultiplizieren",GW(WG.KM)],["ausklammern","Ausklammern",GW(WG.AKL)],["klammern-mix","Beides gemischt",GMIX([WG.KM,WG.AKL])]]},
- potenzen:{name:"Hochzahlen und Wurzeln",teile:[["hochzahlen","Hochzahlen",GW(WG.HZ)],["wurzel-2","Zweite Wurzel",GW(WG.W2)],["wurzel-3","Dritte Wurzel",GW(WG.W3)]]},
+ gleichungen:{name:"Gleichungen",teile:[["plus-minus","Plus und Minus",GW(WG.PM)],["mal-geteilt","Mal und Geteilt",GW(WG.MG)],["zwei-schritte","Zwei Schritte",GW(WG.ZWEI)],["beide-seiten","x auf beiden Seiten",GW(WG.BEIDE).map((g,i)=>()=>{let a,n=0;do{a=g();}while(i&&!a.zw&&++n<30);return a;})],["text-gleichung","Textaufgaben",GW(WG.TEXTE)],["g-brueche","Mit Brüchen",GW(WG.BR)],["gemischt","Alles gemischt",GMIX([WG.PM,WG.MG,WG.ZWEI,WG.BEIDE,WG.BR])],["selbst-schreiben","Alles selbst schreiben",GW(WG.SEL)]]},
+ klammern:{name:"Klammern auflösen",teile:[["ausmultiplizieren","Ausmultiplizieren",VK.KM],["ausklammern","Ausklammern",VK.AKL],["klammern-mix","Beides gemischt",bis(0,4).map(i=>()=>eins([VK.KM,VK.AKL])[i]())]]},
+ potenzen:{name:"Hochzahlen und Wurzeln",teile:[["hochzahlen","Hochzahlen",VK.HZ],["wurzel-2","Zweite Wurzel",VK.W2],["wurzel-3","Dritte Wurzel",VK.W3,6]]},
  brueche:{name:"Brüche",teile:[
   ["b-erweitern","Erweitern",FLS("r-erweitern")],["b-kuerzen","Kürzen",FLS("r-kuerzen")],["b-vergleichen","Vergleichen",bis(1,5).map(n=>()=>bVergleich(n))],
   ["b-bruchteil","Bruchteil von etwas",bis(1,5).map(n=>()=>ohneProzent(n))],["b-plusminus","Plus und Minus",FLS("r-bruchplus")],["b-mal","Mal",FLS("r-bruchmal")],
   ["b-geteilt","Geteilt",FLS("r-bruchdurch")],["b-gemischt","Gemischte Zahlen",FLS("r-gemischt")],
-  ["b-alles","Alles gemischt",bis(1,5).map(n=>()=>eins([FL["r-erweitern"],FL["r-kuerzen"],bVergleich,ohneProzent,FL["r-bruchplus"],FL["r-bruchmal"],FL["r-bruchdurch"],FL["r-gemischt"]])(n))],
-  ["b-gross","Brüche mit großen Zahlen",bis(1,5).map(n=>()=>gross(n))]]},
- rechenregeln:{name:"Rechenregeln anwenden",teile:[["punkt-vor-strich","Punkt vor Strich und Klammern",FLS("r-klammer")]]}
+  ["b-alles","Alles gemischt",bis(1,5).map(n=>()=>eins([FL["r-erweitern"],FL["r-kuerzen"],bVergleich,ohneProzent,...["r-bruchplus","r-bruchmal","r-bruchdurch","r-gemischt"].map(k=>n=>VK.bruchZw(FL[k](n),n))])(n))],
+  ["b-gross","Brüche mit großen Zahlen",bis(1,5).map(n=>()=>VK.bruchZw(gross(n),n,true))]]},
+ rechenregeln:{name:"Rechenregeln anwenden",teile:[["punkt-vor-strich","Punkt vor Strich und Klammern",FLS("r-klammer")]]},
+ teiler:{name:"Teiler und Vielfache",teile:VK.TEILER}
 };
-const TEIL={};for(const [tid,t] of Object.entries(UTHEMEN))for(const [id,name,stufen] of t.teile)TEIL[id]={id,name,stufen,thema:tid};
+const TEIL={};for(const [tid,t] of Object.entries(UTHEMEN))for(const [id,name,stufen,runde] of t.teile)TEIL[id]={id,name,stufen,runde:runde||10,thema:tid};
 const st=(p,id)=>{const u=p.stand.ueben||(p.stand.ueben={});return u[id]||(u[id]={stufe:1,runden:0,geloest:0});};
 const sterne=n=>`<span class="voll">${"★".repeat(n)}</span><span class="leer">${"★".repeat(5-n)}</span>`;
 let U=null;
 
 /* Üben (Eila, 21.12.2026): erst die Themen als Karten, dann pro Thema eine eigene Seite mit den Teilen, wie in der Werkstatt */
-const UBSP={gleichungen:"X + 12 = 33",klammern:"3 · (X + 2)",rechenregeln:"3 + 4 · 5",brueche:"[3/4]",potenzen:"3^2 = 9"};
+const UBSP={gleichungen:"X + 12 = 33",klammern:"3 · (X + 2)",rechenregeln:"3 + 4 · 5",brueche:"[3/4]",potenzen:"3^2 = 9",teiler:"12 = 3 · 4"};
 window.uebenSeite=function(){const p=ich();
  app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Üben</h1><p class="leise">Deine Themen. Tipp eins an, dann suchst du dir aus, was du üben willst.</p>
  ${p.themen.map(tid=>{const t=UTHEMEN[tid],name=t?t.name:(THEMEN.find(x=>x[0]===tid)||[,tid])[1];if(!t)return `<div class="karte teil"><b>${name}</b><span class="leise">Kommt bald</span></div>`;
@@ -279,12 +249,12 @@ const themaSeite=tid=>{const p=ich(),t=UTHEMEN[tid];
  app.innerHTML=`<button class="still zurueck" data-a="uUebersicht">‹ Üben</button><h1>${t.name}</h1><p class="leise">Die Sterne zeigen deine Stufe, sie wächst mit.</p>
  ${t.teile.map(([id,n])=>{const s=st(p,id);return `<button class="karte teil" data-teil="${id}"><b>${n}${id==="b-gross"?`<small class="leise" style="display:block;font-weight:400;font-size:.85rem">Erst, wenn „Alles gemischt“ sitzt.</small>`:""}</b><span class="stufe" aria-label="Stufe ${s.stufe} von 5">${sterne(s.stufe)}</span></button>`;}).join("")}`;scrollTo(0,0);};
 
-/* Tagesaufgabe (Eila, 19.12.2026): eine Aufgabe pro Tag aus den eigenen Themen, eine Stufe über der eigenen. Gleiche Aufgabe den ganzen Tag. Unten schaut eine Figur über die Kante (Platzhalter Zack, später der Otter). */
+/* Tagesaufgabe: eine Aufgabe pro Tag aus den eigenen Themen, den ganzen Tag dieselbe. Seit 26.12.2026 eigene Knobelaufgaben (karte.js), weil die Übungsaufgaben zu leicht waren. */
 const heute=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
-function tagesaufgabe(p){const t=p.stand.tag;if(t&&t.datum===heute())return t;
- const teile=p.themen.flatMap(x=>UTHEMEN[x]?UTHEMEN[x].teile.map(y=>y[0]):[]).filter(id=>!["b-gross","selbst-schreiben","gemischt","b-alles","klammern-mix"].includes(id));if(!teile.length)return null;
- const id=eins(teile),stufe=Math.min(5,st(p,id).stufe+1);let a,i=0;do{a=TEIL[id].stufen[stufe-1]();}while(++i<30&&a.bild);
- p.stand.tag={datum:heute(),teil:id,stufe,a,erledigt:false,ersterVersuch:false,tage:(t&&t.tage)||0};sichere();return p.stand.tag;}
+function tagesaufgabe(p){const t=p.stand.tag;if(t&&t.datum===heute()&&(t.v===2||t.erledigt))return t;
+ const stufe=Math.min(5,1+Math.max(1,...p.themen.flatMap(x=>UTHEMEN[x]?UTHEMEN[x].teile.map(y=>st(p,y[0]).stufe):[])));
+ const a=VK.knobel(p.themen,stufe,t&&t.a&&t.a.s);if(!a)return null;
+ p.stand.tag={v:2,datum:heute(),teil:"knobel",stufe,a,erledigt:false,ersterVersuch:false,tage:(t&&t.tage)||0};sichere();return p.stand.tag;}
 window.tagKarte=function(p){const t=tagesaufgabe(p);if(!t)return "";
  return `<button class="karte tag${t.erledigt?" erledigt":""}" data-a="tagStart"><b>Tagesaufgabe${t.erledigt?" ✓":""}</b><span>${t.erledigt?"Für heute geschafft.":"Hier wird’s knifflig."}</span></button>`;};
 function neueAufgabe(){if(U.tag)return U.tag.a;const T=TEIL[U.teil],s=U.stufe;let a,i=0;do{if(i===80)U.war=new Set([...U.war].slice(-2));a=T.stufen[s-1]();}while(++i<160&&U.war.has(a.l));U.war.add(a.l);return a;}
@@ -294,90 +264,76 @@ function zeige(){pause();const a=U.a=neueAufgabe();
  <div class="balken"><i style="width:${U.tag?0:100*U.i/U.n}%"></i></div>
  <div class="aufgabe schreibA"><div class="satz">${a.satz}</div><div id="wl"></div><div class="wz" id="wz"><button class="wf" data-ws="0" aria-label="Linke Seite"></button><span>=</span><button class="wf" data-ws="1" aria-label="Rechte Seite"></button></div><div class="sagt ksagt" id="sagt" aria-live="polite"></div><div id="rueck" class="rueck"></div></div>
  ${WS.wTasten}<div class="unten" id="unten"></div>${U.tag?kanteHTML(OTTER_KANTE):""}`;
-  WS.wStart(a.sl,a.sr,a.x,{hilf:!U.tag&&U.i<1,ende:k=>{if(k==="s1")U.richtig++;if(k!=="s3")U.loes++;else U.versuch=2;
-   document.getElementById("rueck").innerHTML=k==="s3"?`<b>So geht es. x ist ${a.x}.</b>`:`<b class="gutText">${k==="s1"?"Richtig!":"Geschafft!"}</b> <span class="leise">${bruchHTML(a.weg)}</span>`;
-   document.getElementById("sagt").innerHTML="";const o=document.querySelector("[data-w=ok]");if(o){o.id="okTaste";o.dataset.w="";}const un=document.getElementById("unten");if(un)un.style.visibility="hidden";fertig();}});return;}U.versuch=0;U.fertig=false;U.aktiv=0;U.zw=["","","",""];U.aktivZw=null;
- const mitZw=(U.stufe>=3||U.teil==="b-gross")&&a.mix&&(a.formel.match(/\[\d+\/\d+\]/g)||[]).length>1&&(a.ant.art==="bruch"||a.ant.art==="gem");
- const zop=/ : | · /.test(a.formel)?"·":/ − /.test(a.formel)?"−":"+";
- const zf=i=>`<button class="feld" data-zw="${i}"></button>`;
- const art=a.wahl?"wahl":a.ant.art;U.f=art==="wahl"?[]:Array({zahl:1,bruch:2,gem:3}[art]).fill("");
- const feld=i=>`<button class="feld" data-feld="${i}"></button>`;
- const eingabe=art==="zahl"?feld(0):art==="bruch"?`<span class="brIn">${feld(0)}<i></i>${feld(1)}</span>`:art==="gem"?`<span class="gemIn">${feld(0)}<span class="brIn">${feld(1)}<i></i>${feld(2)}</span></span>`:"";
- app.innerHTML=`<div class="rkopf"><button class="still zurueck" data-a="${U.tag?"tagZurueck":"uAbbruch"}">‹ ${U.tag?"Zurück":"Beenden"}</button><span>${U.tag?"Tagesaufgabe":`${U.i+1} von ${U.n}`}</span></div>
- <div class="balken"><i style="width:${U.tag?0:100*U.i/U.n}%"></i></div>
- <div class="aufgabe"><div class="satz">${bruchHTML(a.wahl?a.frage:a.satz)}</div>${a.wahl?"":`${a.formel?`<div class="formel">${bruchHTML(a.formel)}</div>`:""}${a.bild?`<div class="bild">${a.bild}</div>`:""}${mitZw?`<div class="zwisch" id="zwisch" hidden><span class="brIn">${zf(0)}<i></i>${zf(1)}</span><b>${zop}</b><span class="brIn">${zf(2)}<i></i>${zf(3)}</span><b>=</b></div>`:""}<div class="eingabe">${eingabe}${a.ein?`<span class="einheit">${a.ein}</span>`:""}</div>`}<div id="rueck" class="rueck"></div></div>
- ${a.wahl?`<div class="optionen" id="tasten">${misch2([a.richtig,...a.falsch]).map(o=>`<button data-opt="${encodeURIComponent(o)}">${bruchHTML(o)}</button>`).join("")}</div><div class="unten"><button class="still" data-a="uTipp" disabled>Tipp</button><button class="still" data-a="uZettel">Schmierzettel</button></div>`:
- `<div class="tasten" id="tasten">${[1,2,3,4,5,6,7,8,9].map(z=>`<button data-uz="${z}">${z}</button>`).join("")}<button data-uz="weg" aria-label="Löschen">⌫</button><button data-uz="0">0</button><button data-uz="ok" class="ok" id="okTaste" aria-label="Prüfen">✓</button></div>
- <div class="unten${mitZw?" drei":""}"><button class="still" data-a="uTipp">Tipp</button>${mitZw?`<button class="still" data-a="uZw">Zwischen&shy;schritte</button>`:""}<button class="still" data-a="uZettel">Schmierzettel</button></div>`}
- <div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-a="uLeeren">Zettel leeren</button></div>${U.tag?kanteHTML(OTTER_KANTE):""}`;
- felder();window.zettelAn&&zettelAn();}
-function felder(){document.querySelectorAll("[data-feld]").forEach((b,i)=>{b.textContent=U.f[i]||"";b.classList.toggle("akt",U.aktivZw===null&&i===U.aktiv&&!U.fertig);});document.querySelectorAll("[data-zw]").forEach((b,i)=>{b.textContent=U.zw[i]||"";b.classList.toggle("akt",U.aktivZw===i&&!U.fertig);});}
-function fertig(){pause();U.fertig=true;felder();const t=document.getElementById("tasten");t.classList.add("fertig");
- const o=document.getElementById("okTaste");if(o){o.textContent="Weiter";o.dataset.uz="";o.dataset.a="uWeiter";}
- else{const u=document.querySelector(".unten");u.innerHTML=`<button class="knopf" data-a="uWeiter" style="grid-column:1/3;margin:0">Weiter</button>`;}}
-function richtig(){const rb=document.getElementById("rueck");if(U.versuch===0)U.richtig++;U.loes++;rb.innerHTML=`<b class="gutText">Richtig!</b> <span class="leise">${bruchHTML(U.a.weg||U.a.warum||"")}</span>`;fertig();}
-function falsch(hinweis){const rb=document.getElementById("rueck");U.versuch++;const a=U.a;
- if(U.versuch===1){rb.innerHTML=`<b class="fastText">Fast!</b> ${bruchHTML(hinweis||a.tipp||a.warum||"Schau noch mal genau hin.")}`;U.f=U.f.map(()=>"");U.aktiv=0;felder();return;}
- const loes=a.wahl?a.richtig:a.ant.art==="zahl"?String(a.ant.w):a.ant.art==="bruch"?`[${a.ant.z}/${a.ant.n}]`:`${a.ant.g}[${a.ant.z}/${a.ant.n}]`;
- if(!a.wahl){U.f=a.ant.art==="zahl"?[String(a.ant.w)]:a.ant.art==="bruch"?[String(a.ant.z),String(a.ant.n)]:[String(a.ant.g),String(a.ant.z),String(a.ant.n)];}
- rb.innerHTML=`<b>${a.gl?"x":"Es"} ist ${bruchHTML(loes)}.</b> <span class="leise">${bruchHTML((a.gl?a.tipp+" ":"")+(a.weg||a.warum||""))}</span>`;fertig();}
-function pruefen(){const a=U.a,A=a.ant,f=U.f.map(Number);
- if(U.f.some(x=>x===""))return;
- if(A.art==="zahl"){if(f[0]===A.w)return richtig();return falsch(a.falle&&a.falle[f[0]]);}
- const [z,n,g]=A.art==="bruch"?[f[0],f[1],0]:[f[1],f[2],f[0]];
- if(n===0)return falsch("Unten darf keine 0 stehen.");
- const wert=g+z/n;
- if(A.art==="bruch"&&z===A.z&&n===A.n||A.art==="gem"&&g===A.g&&z===A.z&&n===A.n)return richtig();
- if(Math.abs(wert-A.w)<1e-9){document.getElementById("rueck").innerHTML=`<b class="fastText">Stimmt, aber da geht noch was.</b> ${A.art==="gem"&&z>=n?"Im Bruch steckt noch ein Ganzes. Zähl es vorne dazu.":"Kürze, so weit es geht."}`;return;}
- return falsch();}
+  const ps=ich().stand,neu=!ps.schreibHilfe;if(neu){ps.schreibHilfe=true;sichere();}
+  WS.wStart(a.sl,a.sr,a.x,{hilf:neu,ende:(k,nurTipp)=>{if(k==="s1")U.richtig++;else if(k==="s2"&&nurTipp){U.richtig++;U.tipps++;}if(k!=="s3")U.loes++;else U.versuch=2;
+   document.getElementById("rueck").innerHTML=k==="s3"?VK.loesung(VK.h("x = "+a.x),bruchHTML(a.weg),""):`<b class="gutText">${k==="s1"?"Richtig!":"Geschafft!"}</b> <span class="leise">${bruchHTML(a.weg)}</span>`;
+   document.getElementById("sagt").innerHTML="";const o=document.querySelector("[data-w=ok]");if(o){o.id="okTaste";o.dataset.w="";}const un=document.getElementById("unten");if(un)un.style.visibility="hidden";fertig();}});return;}U.versuch=0;U.fertig=false;U.hilfe=false;
+ const kopfzeile=`<div class="rkopf"><button class="still zurueck" data-a="${U.tag?"tagZurueck":"uAbbruch"}">‹ ${U.tag?"Zurück":"Beenden"}</button><span>${U.tag?"Tagesaufgabe":`${U.i+1} von ${U.n}`}</span></div>
+ <div class="balken"><i style="width:${U.tag?0:100*U.i/U.n}%"></i></div>`,zettel=`<div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-a="uLeeren">Zettel leeren</button></div>${U.tag?kanteHTML(OTTER_KANTE):""}`;
+ if(a.wahl){VK.ende();app.innerHTML=`${kopfzeile}<div class="aufgabe"><div class="satz gross">${bruchHTML(a.frage)}</div><div id="rueck" class="rueck"></div></div>
+ <div class="optionen" id="tasten">${misch2([a.richtig,...a.falsch]).map(o=>`<button data-opt="${encodeURIComponent(o)}">${bruchHTML(o)}</button>`).join("")}</div><div class="unten"><button class="still" data-a="uTipp"${a.tipp?"":" disabled"}>Tipp</button><button class="still" data-a="uZettel">Schmierzettel</button></div>${zettel}`;}
+ else{/* Zwischenschritte: Die App merkt sich pro Person, ob sie an sind, getrennt für Gleichungen und den Rest */
+  const p=ich(),art=a.gl?"gleichung":"rechnen",an=p.stand.zwischen&&p.stand.zwischen[art];
+  const k=VK.karte(a,{zwAn:an,weiter:'data-a="uWeiter"',ende:e=>{pause();U.fertig=true;if(e.gut)U.loes++;if(e.erster){U.richtig++;if(e.tipp)U.tipps++;}if(e.unvoll)U.unvoll++;}});
+  app.innerHTML=`${kopfzeile}${k}${VK.tasten()}<div class="unten${a.zw?" drei":""}"><button class="still" data-a="uTipp">Tipp</button>${a.zw?`<button class="still" data-a="uZw" aria-pressed="${!!an}">Zwischen&shy;schritte</button>`:""}<button class="still" data-a="uZettel">Schmierzettel</button></div>${zettel}`;VK.zeig();}
+ scrollTo(0,0);window.zettelAn&&zettelAn();}
+function fertig(){pause();U.fertig=true;const t=document.getElementById("tasten");t.classList.add("fertig");
+ const o=document.getElementById("okTaste");if(o){o.textContent="Weiter";o.dataset.a="uWeiter";}
+ else{const w=document.querySelector(".unten");w.innerHTML=`<button class="knopf" data-a="uWeiter" style="grid-column:1/3;margin:0">Weiter</button>`;}}
+function waehle(o,b){const a=U.a,rb=document.getElementById("rueck");
+ if(o===a.richtig){b.classList.add("gutOpt");if(U.versuch===0){U.richtig++;if(U.hilfe)U.tipps++;}U.loes++;rb.innerHTML=`<b class="gutText">Richtig!</b> <span class="leise">${bruchHTML(a.weg||a.warum||"")}</span>`;return fertig();}
+ b.disabled=true;b.classList.add("falschOpt");U.versuch++;
+ if(U.versuch===1){rb.innerHTML=`<b class="fastText">Fast!</b> ${bruchHTML(a.tipp||a.warum||"Schau noch mal genau hin.")}`;return;}
+ document.querySelectorAll("[data-opt]").forEach(x=>{if(decodeURIComponent(x.dataset.opt)===a.richtig)x.classList.add("gutOpt");});rb.innerHTML=VK.loesung(bruchHTML(a.richtig),bruchHTML(a.weg||a.warum||""),"");fertig();}
 function tagEnde(){pause();const p=ich(),t=p.stand.tag;if(!t.erledigt){t.erledigt=true;t.ersterVersuch=U.richtig>0;t.tage=(t.tage||0)+1;sichere();}
  const f=FIGUREN.find(x=>x.id===eins(p.figuren));
  app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Tagesaufgabe geschafft!</h1>
  <p style="text-align:center">${U.richtig?"Beim ersten Versuch richtig.":"Jetzt weißt du, wie es geht."}</p><p class="leise" style="text-align:center">Morgen gibt es eine neue.</p>
  <button class="knopf" data-a="menue">Zum Menü</button>`;U={nur:true};scrollTo(0,0);}
-function ende(){pause();if(U.tag)return tagEnde();const p=ich(),s=st(p,U.teil);s.runden++;s.geloest+=U.loes;let msg="";
- if(U.richtig>=8&&s.stufe<5){s.stufe++;msg=`Du steigst auf Stufe ${s.stufe}!`;}else if(U.richtig<=3&&s.stufe>1){s.stufe--;msg=`Wir gehen eine Stufe zurück, auf Stufe ${s.stufe}. So wird es wieder leichter.`;}
- sichere();const f=FIGUREN.find(x=>x.id===eins(p.figuren));const name=TEIL[U.teil].name;
+/* Aufsteigen nur mit genug Aufgaben beim ersten Versuch UND ohne Tipp. Absteigen: Tipps zählen dafür nicht (Eila, 25.12.2026). */
+window.tippSatz=(richtig,n,tipps)=>!tipps?"":richtig===n?`Alles richtig, ${tipps===n?"alles":tipps+" davon"} mit Tipp. Schaffst du es beim nächsten Mal ohne?`:`${tipps===1?"Eine Aufgabe war":tipps+" Aufgaben waren"} mit Tipp. Probier es beim nächsten Mal ohne.`;
+/* Netter Hinweis, wenn beim Bruchrechnen oder Ausklammern der gemeinsame Teiler oder Nenner fehlt */
+function teilerHinweis(p,falsch){const t=U.teil,st2=id=>st(p,id).stufe;if(TEIL[t].thema!=="brueche"&&!["ausklammern","klammern-mix"].includes(t)||U.stufe<2&&!U.unvoll)return "";
+ const ggtN=U.unvoll+(["b-kuerzen","b-gross","ausklammern"].includes(t)?falsch:0),kgvN=t==="b-plusminus"&&U.stufe>2||t==="b-vergleichen"&&U.stufe>2||t==="b-gemischt"&&U.stufe>2?falsch:0,f=FIGUREN.find(x=>x.id===p.figuren[0])||FIGUREN[0];
+ const k=(id,text)=>`<div class="tippkarte"><b>${f.name} hat eine Idee für dich</b><p>${text}</p><button class="still" data-teil="${id}" data-von="${t}">Kurz üben</button></div>`;
+ if(ggtN>2&&st2("t-ggt")<4)return k("t-ggt",t==="ausklammern"||t==="klammern-mix"?"Ausklammern geht viel leichter, wenn du schnell siehst, welche große Zahl in beiden steckt. Das kann man üben, eine Runde reicht oft schon.":"Kürzen geht viel leichter, wenn du schnell siehst, welche große Zahl oben und unten passt. Das kann man üben, eine Runde reicht oft schon.");
+ if(kgvN>3&&st2("t-kgv")<4)return k("t-kgv","Brüche mit verschiedenen Nennern gehen viel leichter, wenn du schnell eine Zahl findest, die für beide passt. Das kann man üben, eine Runde reicht oft schon.");
+ return "";}
+function ende(){pause();if(U.tag)return tagEnde();const p=ich(),s=st(p,U.teil),auf=Math.ceil(U.n*.8),ohne=U.richtig-U.tipps;s.runden++;s.geloest+=U.loes;let msg="";
+ if(ohne>=auf&&s.stufe<5){s.stufe++;msg=`Du steigst auf Stufe ${s.stufe}!`;}else if(U.richtig<=Math.floor(U.n*.3)&&s.stufe>1){s.stufe--;msg=`Wir gehen eine Stufe zurück, auf Stufe ${s.stufe}. So wird es wieder leichter.`;}
+ else if(U.richtig>=auf&&U.tipps&&s.stufe<5)msg=`Für Stufe ${s.stufe+1} brauchst du ${auf} Aufgaben ohne Tipp.`;
+ sichere();const f=FIGUREN.find(x=>x.id===eins(p.figuren)),name=TEIL[U.teil].name,ts=tippSatz(U.richtig,U.n,U.tipps),von=U.von&&TEIL[U.von];
  app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Runde geschafft!</h1>
- <p style="text-align:center"><b>${U.richtig} von ${U.n}</b> beim ersten Versuch richtig.</p>${msg?`<p style="text-align:center">${msg}</p>`:""}
- <p class="leise" style="text-align:center">${name} · ${sterne(s.stufe)}</p>
- <button class="knopf" data-a="uNochmal">Noch eine Runde</button><button class="still" data-a="uListe">Anderes Thema</button><button class="still" data-a="menue">Zum Menü</button>`;
- const t=U.teil;U={teil:t,nur:true};scrollTo(0,0);}
-function start(teil){const s=st(ich(),teil);U={teil,stufe:s.stufe,i:0,n:10,richtig:0,loes:0,war:new Set()};zeige();}
+ <p style="text-align:center"><b>${U.richtig} von ${U.n}</b> beim ersten Versuch richtig.</p>${ts?`<p style="text-align:center">${ts}</p>`:""}${msg?`<p style="text-align:center">${msg}</p>`:""}
+ <p class="leise" style="text-align:center">${name} · ${sterne(s.stufe)}</p>${teilerHinweis(p,U.n-U.richtig)}
+ ${von?`<button class="knopf" data-teil="${von.id}">Zurück zu „${von.name}“</button>`:""}<button class="${von?"still":"knopf"}" data-a="uNochmal">Noch eine Runde</button><button class="still" data-a="uListe">Anderes Thema</button><button class="still" data-a="menue">Zum Menü</button>`;
+ U={teil:U.teil,von:U.von,nur:true};scrollTo(0,0);}
+const neueRunde=(teil,x)=>({teil,i:0,n:TEIL[teil]?TEIL[teil].runde:1,richtig:0,loes:0,tipps:0,unvoll:0,war:new Set(),...x});
+function start(teil,von){U=neueRunde(teil,{stufe:st(ich(),teil).stufe,von});zeige();}
 
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;if(!ich())return;
  if(d.w!==undefined&&d.w!==""){WS.wTaste(d.w);return;}
  if(d.ws!==undefined){WS.seite(Number(d.ws));return;}
- if(d.teil)return start(d.teil);
- if(d.a==="uNochmal"&&U)return start(U.teil);
- if(d.a==="tagStart"){const t=tagesaufgabe(ich());U={teil:t.teil,stufe:t.stufe,i:0,n:1,richtig:0,loes:0,war:new Set(),tag:t};return zeige();}
+ if(d.teil)return start(d.teil,d.von);
+ if(d.a==="uNochmal"&&U)return start(U.teil,U.von);
+ if(d.a==="tagStart"){const t=tagesaufgabe(ich());U=neueRunde(t.teil,{stufe:t.stufe,n:1,tag:t});return zeige();}
  if(d.a==="tagZurueck"){U=null;return menue();}
  if(d.a==="uListe"){const t=U&&TEIL[U.teil];return t?themaSeite(t.thema):uebenSeite();}
  if(d.a==="uUebersicht")return uebenSeite();
  if(d.uthema)return themaSeite(d.uthema);
  if(d.a==="uAbbruch"){if(U&&U.i>0&&!confirm("Runde beenden? Diese Runde wird nicht gezählt."))return;const t=U&&TEIL[U.teil];U=null;return t?themaSeite(t.thema):uebenSeite();}
  if(!U||U.nur)return;
- if(d.feld!==undefined&&!U.fertig){U.aktiv=+d.feld;U.aktivZw=null;return felder();}
- if(d.zw!==undefined&&!U.fertig){U.aktivZw=+d.zw;return felder();}
- if(d.a==="uZw"){const z=document.getElementById("zwisch");z.hidden=!z.hidden;document.querySelector(".aufgabe").classList.toggle("mitZw",!z.hidden);if(!z.hidden){U.aktivZw=0;}else U.aktivZw=null;felder();return;}
- if(d.uz){if(U.fertig)return;if(d.uz==="ok"&&U.aktivZw!==null){const l=U.zw.findIndex((x,i)=>x===""&&i>U.aktivZw);if(l>=0){U.aktivZw=l;return felder();}U.aktivZw=null;const leer0=U.f.findIndex(x=>x==="");U.aktiv=leer0>=0?leer0:0;return felder();}
-   if(d.uz==="ok"){const leer=U.f.findIndex(x=>x==="");if(leer>=0&&U.f[U.aktiv]!==""){U.aktiv=leer;return felder();}return pruefen();}
-   const L=U.aktivZw!==null?U.zw:U.f,ix=U.aktivZw!==null?U.aktivZw:U.aktiv;
-   if(d.uz==="weg")L[ix]=L[ix].slice(0,-1);else if(L[ix].length<5)L[ix]=(L[ix]==="0"?"":L[ix])+d.uz;return felder();}
- if(d.opt!==undefined){if(U.fertig)return;const o=decodeURIComponent(d.opt);if(o===U.a.richtig){b.classList.add("gutOpt");return richtig();}b.disabled=true;b.classList.add("falschOpt");return falsch(U.versuch===0?U.a.warum:null);}
+ if(VK.klick(b))return;
+ if(d.a==="uZw"){const p=ich(),art=U.a.gl?"gleichung":"rechnen";if(U.fertig)return;const an=VK.schalte();p.stand.zwischen={...(p.stand.zwischen||{}),[art]:an};b.setAttribute("aria-pressed",an);sichere();return;}
+ if(d.opt!==undefined){if(!U.fertig)waehle(decodeURIComponent(d.opt),b);return;}
  if(d.a==="uWeiter"){U.i++;return U.i<U.n?zeige():ende();}
- if(d.a==="uTipp"){if(U.fertig)return;document.getElementById("rueck").innerHTML=`<b>Tipp:</b> ${bruchHTML(U.a.tipp||U.a.warum||"")}`;return;}
+ if(d.a==="uTipp"){if(U.fertig)return;if(U.a.wahl){U.hilfe=true;document.getElementById("rueck").innerHTML=`<b>Tipp:</b> ${bruchHTML(U.a.tipp)}`;}else VK.tipp();return;}
  if(d.a==="uZettel"){const z=document.getElementById("zettel");z.hidden=!z.hidden;if(!z.hidden)document.getElementById("blatt")._groesse();return;}
  if(d.a==="uLeeren"){document.getElementById("blatt")._groesse();return;}
 });
-document.addEventListener("keydown",e=>{if(!U||U.nur||!document.getElementById("tasten"))return;
+document.addEventListener("keydown",e=>{if(!U||U.nur||!document.getElementById("tasten")&&!document.getElementById("vkt"))return;
  if(e.key==="Enter"){e.preventDefault();if(e.repeat||performance.now()<ruhe)return;}
  if(U.fertig){if(e.key==="Enter"){U.i++;U.i<U.n?zeige():ende();}return;}
  if(U.a.schreib){const z=/^[\dx+=:]$/.test(e.key)?e.key:{X:"x","-":"−","*":"·","/":":",Backspace:"weg",Enter:"ok"}[e.key];if(z){e.preventDefault();WS.wTaste(z);}return;}
- if(U.a.wahl)return;
- const L=U.aktivZw!==null?U.zw:U.f,ix=U.aktivZw!==null?U.aktivZw:U.aktiv;
- if(/^[0-9]$/.test(e.key)){if(L[ix].length<5)L[ix]=(L[ix]==="0"?"":L[ix])+e.key;felder();}
- else if(e.key==="Backspace"){L[ix]=L[ix].slice(0,-1);felder();}
- else if(e.key==="Tab"||e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();U.aktiv=(U.aktiv+1)%U.f.length;felder();}
- else if(e.key==="Enter"){const leer=U.f.findIndex(x=>x==="");if(leer>=0){U.aktiv=leer;felder();}else pruefen();}});
+ if(!U.a.wahl)VK.key(e);});
 })();

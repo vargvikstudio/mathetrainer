@@ -14,7 +14,7 @@ Ausgenommen: Schrift Tektur (SIL Open Font License, siehe app/tektur-LICENSE.txt
    Aufgaben-Erzeugung übernommen aus der Mathetrainer Werkstatt (18.12.2026).
    Regeln: alle Zahlen und Ergebnisse im gewählten Zahlenraum, Minus nie unter null,
    Geteilt geht immer auf, Mal ab „bis 1000“ mit einstelligem Faktor oder runden Zahlen,
-   Ketten 3 bis 4 Zahlen nur mit Plus und Minus. Schmierzettel erlaubt. */
+   Ketten 3 bis 4 Zahlen, entweder nur Plus und Minus oder dazu genau ein Mal oder Geteilt. Schmierzettel erlaubt. */
 (function(){
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),eins=l=>l[r(0,l.length-1)];
 const tzk=z=>z.toLocaleString("de-DE");
@@ -38,15 +38,16 @@ const KG={
  geteilt:B=>{const [f,e,w,t]=KG.mal(B),m=f.match(/^([\d.]+) · ([\d.]+)/),a=Number(m[1].replace(/\./g,"")),b=Number(m[2].replace(/\./g,"")),c=a*b;
   const d=Math.min(a,b)<=10&&Math.max(a,b)>10?Math.min(a,b):Math.random()<.5?a:b,q=c/d;
   const n0=s=>String(s).match(/0*$/)[0].length,nn=Math.min(n0(c),n0(d));
-  let weg=`${tzk(q)} · ${tzk(d)} = ${tzk(c)}`,tipp=`Welche Zahl mal ${tzk(d)} gibt ${tzk(c)}?`;
+  let weg=`${tzk(q)} · ${tzk(d)} = ${tzk(c)}`,tipp=`Wie oft passt die ${tzk(d)} in die ${tzk(c)}?`;
   if(nn>0&&d>=20){tipp=`Streich bei beiden ${nn===1?"eine Null":nn+" Nullen"}: ${tzk(c/10**nn)} : ${tzk(d/10**nn)}.`;weg=`${tzk(c/10**nn)} : ${tzk(d/10**nn)} = ${tzk(q)}`;}
   else if(q>10&&d<10){const [hi,lo]=zerl(q);if(lo){tipp=`Zerleg ${tzk(c)} in ${tzk(hi*d)} und ${tzk(lo*d)}. Teil beides durch ${d}.`;weg=`${tzk(hi*d)} : ${d} = ${tzk(hi)} und ${tzk(lo*d)} : ${d} = ${lo}, zusammen ${tzk(q)}`;}}
   return [`${tzk(c)} : ${tzk(d)} =`,q,weg,tipp];},
  kette:B=>{const n=r(3,4),mx=B===10?5:Math.round(B/4);let z,w;do{z=[r(1,mx)];w=[z[0]];let ok=true;for(let i=1;i<n;i++){const pl=Math.random()<.55,b=r(B===10?1:Math.max(2,Math.round(mx/10)),mx),v=pl?w[i-1]+b:w[i-1]-b;if(v<0||v>B){ok=false;break;}z.push((pl?"+ ":"− ")+tzk(b));w.push(v);}if(ok)break;}while(true);
-  return [`${tzk(z[0])} ${z.slice(1).join(" ")} =`,w[n-1],w.slice(1).map(tzk).join(", dann "),"Rechne von links nach rechts. Schreib dir jedes Zwischenergebnis auf."];}
+  return [`${tzk(z[0])} ${z.slice(1).join(" ")} =`,w[n-1],w.slice(1).map(tzk).join(", dann "),"Rechne von links nach rechts. Schreib dir jedes Zwischenergebnis auf."];},
+ kette4:B=>VK.kette4(B)
 };
 
-const ARTEN=[["plus","Plus"],["minus","Minus"],["mal","Mal"],["geteilt","Geteilt"],["kette","Ketten"]],RAUM=[10,100,1000,5000],LAENGE=[10,20,30];
+const ARTEN=[["plus","Plus"],["minus","Minus"],["mal","Mal"],["geteilt","Geteilt"],["kette","Ketten + −"],["kette4","Ketten + − · :"]],RAUM=[10,100,1000,5000],LAENGE=[10,20,30];
 let R=null; // laufende Runde
 const app=document.getElementById("app");
 function wahl(p){const k=p.stand.kopf||(p.stand.kopf={auswahl:{arten:["plus","minus"],bis:100,n:10},runden:0,arten:{}});return k;}
@@ -57,38 +58,38 @@ window.kopfSeite=function(){const p=ich(),k=wahl(p),a=k.auswahl;
  app.innerHTML=`<button class="still zurueck" data-a="menue">‹ Menü</button><h1>Kopfrechnen</h1>
  <p class="leise">Such dir aus, was du rechnen möchtest. Der Schmierzettel ist erlaubt.</p>
  <h2>Was möchtest du rechnen?</h2><div class="wahl">${ARTEN.map(([id,n])=>kn("kart",id,a.arten.includes(id),n)).join("")}</div>
- <p class="leise">Mehrere gehen auch. Ketten sind 3 oder 4 Zahlen mit Plus und Minus.</p>
+ <p class="leise">Mehrere gehen auch. Ketten sind 3 oder 4 Zahlen. Bei „Ketten + − · :“ gilt Punkt vor Strich.</p>
  <h2>Zahlen bis</h2><div class="wahl vier">${RAUM.map(z=>kn("kbis",z,a.bis===z,tzk(z))).join("")}</div>
  <h2>Wie viele Aufgaben?</h2><div class="wahl drei">${LAENGE.map(z=>kn("kn",z,a.n===z,z)).join("")}</div>
  <button class="knopf" data-a="kLos"${a.arten.length?"":" disabled"}>Los geht's</button>
  ${k.runden?`<p class="leise" style="text-align:center;margin-top:12px">Schon ${k.runden} ${k.runden===1?"Runde":"Runden"} geschafft.</p>`:""}`;scrollTo(0,0);};
 
-function zeigeAufgabe(){pause();const A=R.liste[R.i];R.eingabe="";R.versuch=0;R.fertig=false;
+function zeigeAufgabe(){pause();const A=R.liste[R.i];R.eingabe="";R.versuch=0;R.fertig=false;R.tipp=false;
  app.innerHTML=`<div class="rkopf"><button class="still zurueck" data-a="kAbbruch">‹ Beenden</button><span>${R.i+1} von ${R.liste.length}</span></div>
  <div class="balken"><i style="width:${100*R.i/R.liste.length}%"></i></div>
- <div class="aufgabe"><div class="formel">${A.f.replace(/ ([+−·:]) /g," $1&nbsp;")}</div><div class="antwort" id="ant">&nbsp;</div><div id="rueck" class="rueck"></div></div>
+ <div class="aufgabe"><div class="formel${A.f.length>17?" mittel":""}">${A.f.replace(/ ([+−·:]) /g," $1&nbsp;")}</div><div class="antwort" id="ant">&nbsp;</div><div id="rueck" class="rueck"></div></div>
  <div class="tasten" id="tasten">${[1,2,3,4,5,6,7,8,9].map(z=>`<button data-z="${z}">${z}</button>`).join("")}<button data-z="weg" aria-label="Löschen">⌫</button><button data-z="0">0</button><button data-z="ok" class="ok" id="okTaste" aria-label="Prüfen">✓</button></div>
  <div class="unten"><button class="still" data-a="kTipp">Tipp</button><button class="still" data-a="kZettel">Schmierzettel</button></div>
  <div id="zettel" hidden><canvas id="blatt"></canvas><button class="still" data-a="kLeeren">Zettel leeren</button></div>`;
  zettelAn();}
 function antwortZeigen(){document.getElementById("ant").innerHTML=R.eingabe?tzk(+R.eingabe):"&nbsp;";}
 function pruefen(){const A=R.liste[R.i];if(!R.eingabe)return;const rb=document.getElementById("rueck");
- if(+R.eingabe===A.e){if(R.versuch===0)R.richtig++;R.sterne.push(R.versuch===0?2:1);rb.innerHTML=`<b class="gutText">Richtig!</b> <span class="leise">${A.w||""}</span>`;fertigTasten();return;}
+ if(+R.eingabe===A.e){if(R.versuch===0){R.richtig++;if(R.tipp)R.tipps++;}R.sterne.push(R.versuch===0?2:1);rb.innerHTML=`<b class="gutText">Richtig!</b> <span class="leise">${A.w||""}</span>`;fertigTasten();return;}
  R.versuch++;
  if(R.versuch===1){R.eingabe="";antwortZeigen();rb.innerHTML=`<b class="fastText">Fast!</b> ${A.t}`;return;}
  R.sterne.push(0);R.fehler[A.op]=(R.fehler[A.op]||0)+1;
- document.getElementById("ant").innerHTML=tzk(A.e);rb.innerHTML=`<b>Es ist ${tzk(A.e)}.</b> <span class="leise">So geht es: ${A.w}</span>`;fertigTasten();}
+ document.getElementById("ant").classList.add("alt");rb.innerHTML=VK.loesung(tzk(A.e),A.w);fertigTasten();}
 function fertigTasten(){pause();R.fertig=true;document.getElementById("tasten").classList.add("fertig");const o=document.getElementById("okTaste");o.textContent="Weiter";o.dataset.z="";o.dataset.a="kWeiter";o.setAttribute("aria-label","Weiter");}
 function ende(){pause();const p=ich(),k=wahl(p);k.runden++;R.liste.forEach(A=>{const s=k.arten[A.op]||(k.arten[A.op]={gerechnet:0});s.gerechnet++;});sichere();
  const f=FIGUREN.find(x=>x.id===eins(p.figuren));const n=R.liste.length,ok=R.richtig;
  const satz=ok===n?"Alles beim ersten Versuch. Stark!":ok>=n*.7?"Richtig gut gerechnet!":ok>=n*.4?"Gut dran geblieben. Weiter so!":"Jede Runde macht dich schneller. Bleib dran!";
  app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Runde geschafft!</h1>
- <p style="text-align:center"><b>${ok} von ${n}</b> beim ersten Versuch richtig.</p><p class="leise" style="text-align:center">${satz}</p>
+ <p style="text-align:center"><b>${ok} von ${n}</b> beim ersten Versuch richtig.</p>${R.tipps?`<p style="text-align:center">${tippSatz(ok,n,R.tipps)}</p>`:""}<p class="leise" style="text-align:center">${satz}</p>
  <button class="knopf" data-a="kNochmal">Noch eine Runde</button><button class="still" data-a="kAuswahl">Andere Auswahl</button><button class="still" data-a="menue">Zum Menü</button>`;R=null;scrollTo(0,0);}
 function start(){const a=wahl(ich()).auswahl,liste=[],war=new Set();let n=0;
  /* Gibt es zu wenig verschiedene Aufgaben, fängt es von vorn an, aber nie zweimal direkt hintereinander */
  while(liste.length<a.n){const A=aufgabe(a);if(war.has(A.f)){if(++n<80)continue;war.clear();liste.slice(-2).forEach(x=>war.add(x.f));n=0;continue;}n=0;war.add(A.f);liste.push(A);}
- R={liste,i:0,richtig:0,sterne:[],fehler:{},eingabe:"",versuch:0};zeigeAufgabe();}
+ R={liste,i:0,richtig:0,tipps:0,sterne:[],fehler:{},eingabe:"",versuch:0};zeigeAufgabe();}
 
 /* Schmierzettel */
 window.zettelAn=zettelAn;
@@ -110,7 +111,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
  if(!R)return;
  if(d.z){if(R.fertig)return;if(d.z==="ok")return pruefen();if(d.z==="weg")R.eingabe=R.eingabe.slice(0,-1);else if(R.eingabe.length<6)R.eingabe=(R.eingabe==="0"?"":R.eingabe)+d.z;return antwortZeigen();}
  if(d.a==="kWeiter"){R.i++;return R.i<R.liste.length?zeigeAufgabe():ende();}
- if(d.a==="kTipp"){if(R.fertig)return;document.getElementById("rueck").innerHTML=`<b>Tipp:</b> ${R.liste[R.i].t}`;return;}
+ if(d.a==="kTipp"){if(R.fertig)return;R.tipp=true;document.getElementById("rueck").innerHTML=`<b>Tipp:</b> ${R.liste[R.i].t}`;return;}
  if(d.a==="kZettel"){const z=document.getElementById("zettel");z.hidden=!z.hidden;if(!z.hidden)document.getElementById("blatt")._groesse();return;}
  if(d.a==="kLeeren"){document.getElementById("blatt")._groesse();return;}
 });
