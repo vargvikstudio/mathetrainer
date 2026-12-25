@@ -203,6 +203,12 @@ input[type=text]{width:100%;min-height:52px;border:2px solid var(--linie);border
 .lk .kl path.bo{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-dasharray:1}.lk .kl .neu path.bo{animation:lkzieh .7s ease-out}.lk .kl .neu.spaet path.bo{animation:lkzieh .7s .9s ease-out backwards}@keyframes lkzieh{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.lk .kl .neu path.bo,.lk .kl .neu.spaet path.bo{animation:none}}
 .lk .ende{text-align:center;display:grid;gap:10px;padding:10px 0 30px}.lk .ende h2{font-size:1.7rem;margin:4px 0}.lk .ende .reihe{justify-content:center;gap:4px}.lk .ende .reihe svg{flex:0 1 30px;width:auto;max-width:none}.lk .ende .knopf,.lk .ende .still{margin:0}
 @media(max-width:359px){.lk .kzeilen{font-size:1.45rem}.lk .kzeilen.mittel{font-size:1.18rem}.lk .kzeilen.klein{font-size:.98rem}.lk .kzeilen.mini{font-size:.84rem}}
+/* Was ist neu */
+.neuDecke{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:18px;overflow:auto}
+.neuInhalt{width:100%;max-width:400px}.neuInhalt img{display:block;height:min(190px,23vh);width:auto;margin:22px auto 0}
+.neuBlase{position:relative;background:var(--grund);border:3px solid var(--haupt);border-radius:22px;padding:16px 18px 18px}
+.neuBlase::after{content:"";position:absolute;left:50%;bottom:-13px;width:20px;height:20px;background:var(--grund);border:solid var(--haupt);border-width:0 3px 3px 0;transform:translateX(-50%) rotate(45deg)}
+.neuBlase h2{margin:0 0 6px;font-size:1.35rem;color:var(--haupt)}.neuBlase ul{margin:0;padding-left:1.2em}.neuBlase li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -342,7 +348,7 @@ function menue(){const p=ich();const f=FIGUREN.find(x=>x.id===p.figuren[Math.flo
   ${k(["wer","Wer übt?","Person wechseln oder neu anlegen"])}
   <div class="zweier"><button class="karte zahnrad" data-seite="einstellungen" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="karte" data-seite="feedback"><b>Feedback</b><span>Was ist gut, was nicht?</span></button></div>
-  ${fuss()}`;scrollTo(0,0);}
+  ${fuss()}`;scrollTo(0,0);neuZeigen(p);}
 
 const OTTER_KANTE="figuren/otter-kante.webp";
 const kanteHTML=(bild="figuren/zack-kante.webp")=>`<div class="kante${bild===OTTER_KANTE?" otter":""}"><img src="${bild}" alt=""><i></i></div><div class="boden"></div>`;
@@ -357,7 +363,7 @@ function einstellungen(){const p=ich();app.innerHTML=`<button class="still zurue
   <h2>Stand sichern</h2><p class="leise">Speichert deinen Stand als Datei. Damit kannst du ihn auf einem anderen Gerät oder nach dem Löschen wieder laden.</p>
   <button class="still" data-a="sichern">Stand sichern</button><button class="still" data-a="laden">Stand laden</button><input type="file" id="datei" accept=".json,application/json" hidden>
   <h2>Personen</h2><p class="leise">Du kannst weitere Personen anlegen, zum Beispiel für Geschwister. Jede hat ihren eigenen Stand.</p><button class="still" data-a="neu">Person hinzufügen</button>${D.personen.length>1?`<button class="still" data-a="wechseln">Person wechseln</button>`:""}<button class="still" data-a="loeschen">${esc(p.name)} löschen</button>
-  <h2>Hinweise</h2><button class="still" data-a="hinweise">Hinweise ansehen</button><button class="still" data-a="startanleitung">Startanleitung ansehen</button>${kanteHTML()}`;scrollTo(0,0);}
+  <h2>Hinweise</h2><button class="still" data-a="wasneu">Was ist neu</button><button class="still" data-a="hinweise">Hinweise ansehen</button><button class="still" data-a="startanleitung">Startanleitung ansehen</button>${kanteHTML()}`;scrollTo(0,0);}
 
 /* Zweite Frage vor dem Löschen (Eila, 25.12.2026). „Behalten“ ist der auffällige Knopf. */
 function sicherFrage(p){app.innerHTML=`<div class="sicher">${symHTML(p.symbol)}<h1>Bist du ganz sicher?</h1><p>Alle Sterne und alles, was <b>${esc(p.name)}</b> geschafft hat, sind dann für immer weg. Das lässt sich nicht rückgängig machen.</p><button class="knopf" data-a="behalten">Behalten</button><button class="still" data-a="endgueltig" data-pid="${esc(p.id)}">Endgültig löschen</button></div>`;pause();scrollTo(0,0);}
@@ -377,7 +383,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
         if(d.thema){E.themen=E.themen.includes(d.thema)?E.themen.filter(x=>x!==d.thema):[...E.themen,d.thema].slice(0,4);return bleib(einrichtung);}
     if(d.farbe){E.farbe=d.farbe;return bleib(einrichtung);}
     if(d.figur){E.figuren=E.figuren.includes(d.figur)?E.figuren.filter(x=>x!==d.figur):[...E.figuren,d.figur].slice(-2);return bleib(einrichtung);}
-    if(d.a==="fertig"){const id="p"+Date.now().toString(36);D.personen.push({id,name:E.name,themen:E.themen,farbe:E.farbe,figuren:E.figuren,symbol:E.symbol||freiesSymbol(),stand:{}});D.aktiv=id;E=null;sichere();return zeige();}
+    if(d.a==="fertig"){const id="p"+Date.now().toString(36);D.personen.push({id,name:E.name,themen:E.themen,farbe:E.farbe,figuren:E.figuren,symbol:E.symbol||freiesSymbol(),stand:{neu:neuNr()}});D.aktiv=id;E=null;sichere();return zeige();}
     return;
   }
   if(d.person){D.aktiv=d.person;sichere();return zeige();}
@@ -398,6 +404,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dis
   if(d.a==="sichern")return sichernDatei();
   if(d.a==="laden")return document.getElementById("datei").click();
   if(d.a==="loeschen"){if(!confirmFrage(`${p.name} wirklich löschen? Der Stand ist dann weg.`))return;return sicherFrage(p);}
+  if(d.a==="wasneu")return neuSeite();
   if(d.a==="behalten")return einstellungen();
   if(d.a==="endgueltig"){if(d.pid!==p.id)return;D.personen=D.personen.filter(x=>x.id!==p.id);D.aktiv=null;sichere();return zeige();}
   if(d.a==="hinweise"){E={schritt:1,nurAnsehen:true,farbe:p.farbe};einrichtung();return;}
@@ -421,10 +428,11 @@ app.addEventListener("change",e=>{if(e.target.id!=="datei")return;const f=e.targ
     if(!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="karte.js?v=261227"></script>
-<script src="kopf.js?v=261227"></script>
-<script src="ueben.js?v=261227"></script>
-<script src="lektionen.js?v=261227"></script>
+<script src="karte.js?v=261228"></script>
+<script src="kopf.js?v=261228"></script>
+<script src="ueben.js?v=261228"></script>
+<script src="lektionen.js?v=261228"></script>
+<script src="neu.js?v=261228"></script>
 <script>zeige();</script>
 </body>
 </html>
