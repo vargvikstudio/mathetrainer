@@ -212,7 +212,7 @@ function wTaste(z){if(!wAn())return;const letzte=W.zl[W.zl.length-1];
     W.fehler++;W.hier++;if(W.probe&&W.fehler>2){W.raus=true;for(let i=0;i<15;i++){const y=W.zl[W.zl.length-1];y[2]=y[2]||wHilft(y);const n=wVor(y),q=wZeile(y,...n);W.zl.push(n);if(q.art==="fertig")break;}return wFertig();}wZeig();return wSag(p.t,"<b>↻ Fast!</b>");}
   else if(W.e[W.s].length<(W.strich?7:20))W.e[W.s]+=z;wZeig();}
 
-return {wStart,wTaste,wTasten,wZeig,seite:i=>{if(W&&!W.aus){W.s=i;wZeig();}}};})();
+return {wStart,wTaste,wTasten,wZeig,stand:()=>W,seite:i=>{if(W&&!W.aus){W.s=i;wZeig();}}};})();
 
 const konv=a=>{if(a.schreib)return {schreib:true,l:a.l+"="+a.r,sl:a.l,sr:a.r,x:a.x,satz:"Schreib selbst, Zeile für Zeile, bis x allein steht.",ant:{art:"zahl",w:a.x},weg:`Probe: ${a.l.replace(/x/g,"("+a.x+")")} = ${a.r.replace(/x/g,"("+a.x+")")}`,tipp:""};
  if(a.wahl)return {...a,weg:a.warum,l:a.frage+a.richtig};
@@ -220,6 +220,7 @@ const konv=a=>{if(a.schreib)return {schreib:true,l:a.l+"="+a.r,sl:a.l,sr:a.r,x:a
  return VK.gleichung(a,/^(zs|bs)-/.test(a.s||""));};
 const GW=L=>L.map(f=>()=>konv(f()));
 const GMIX=Ls=>bis(0,4).map(i=>()=>konv(eins(Ls)[i]()));
+window.VUEBEN={WS,SEL:WG.SEL}; /* brauchen auch die Lektionen */
 const UTHEMEN={
  gleichungen:{name:"Gleichungen",teile:[["plus-minus","Plus und Minus",GW(WG.PM)],["mal-geteilt","Mal und Geteilt",GW(WG.MG)],["zwei-schritte","Zwei Schritte",GW(WG.ZWEI)],["beide-seiten","x auf beiden Seiten",GW(WG.BEIDE).map((g,i)=>()=>{let a,n=0;do{a=g();}while(i&&!a.zw&&++n<30);return a;})],["text-gleichung","Textaufgaben",GW(WG.TEXTE)],["g-brueche","Mit Brüchen",GW(WG.BR)],["gemischt","Alles gemischt",GMIX([WG.PM,WG.MG,WG.ZWEI,WG.BEIDE,WG.BR])],["selbst-schreiben","Alles selbst schreiben",GW(WG.SEL)]]},
  klammern:{name:"Klammern auflösen",teile:[["ausmultiplizieren","Ausmultiplizieren",VK.KM],["ausklammern","Ausklammern",VK.AKL],["klammern-mix","Beides gemischt",bis(0,4).map(i=>()=>eins([VK.KM,VK.AKL])[i]())]]},
@@ -295,7 +296,7 @@ window.tippSatz=(richtig,n,tipps)=>!tipps?"":richtig===n?`Alles richtig, ${tipps
 /* Netter Hinweis, wenn beim Bruchrechnen oder Ausklammern der gemeinsame Teiler oder Nenner fehlt */
 function teilerHinweis(p,falsch){const t=U.teil,st2=id=>st(p,id).stufe;if(TEIL[t].thema!=="brueche"&&!["ausklammern","klammern-mix"].includes(t)||U.stufe<2&&!U.unvoll)return "";
  const ggtN=U.unvoll+(["b-kuerzen","b-gross","ausklammern"].includes(t)?falsch:0),kgvN=t==="b-plusminus"&&U.stufe>2||t==="b-vergleichen"&&U.stufe>2||t==="b-gemischt"&&U.stufe>2?falsch:0,f=FIGUREN.find(x=>x.id===p.figuren[0])||FIGUREN[0];
- const k=(id,text)=>`<div class="tippkarte"><b>${f.name} hat eine Idee für dich</b><p>${text}</p><button class="still" data-teil="${id}" data-von="${t}">Kurz üben</button></div>`;
+ const k=(id,text)=>`<div class="tippkarte"><b>${f.name} hat eine Idee für dich</b><p>${text}</p><button class="still" data-teil="${id}" data-von="${t}">Kurz üben</button><button class="still" data-kurs="kurs-teiler">Erst erklären lassen</button></div>`;
  if(ggtN>2&&st2("t-ggt")<4)return k("t-ggt",t==="ausklammern"||t==="klammern-mix"?"Ausklammern geht viel leichter, wenn du schnell siehst, welche große Zahl in beiden steckt. Das kann man üben, eine Runde reicht oft schon.":"Kürzen geht viel leichter, wenn du schnell siehst, welche große Zahl oben und unten passt. Das kann man üben, eine Runde reicht oft schon.");
  if(kgvN>3&&st2("t-kgv")<4)return k("t-kgv","Brüche mit verschiedenen Nennern gehen viel leichter, wenn du schnell eine Zahl findest, die für beide passt. Das kann man üben, eine Runde reicht oft schon.");
  return "";}
