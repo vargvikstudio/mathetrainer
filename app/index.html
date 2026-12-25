@@ -250,6 +250,8 @@ function lade(){let roh=null;try{roh=localStorage.getItem(SCHLUESSEL);const g=gu
   if(roh)try{localStorage.setItem(SCHLUESSEL+"-defekt",roh);}catch(e){} /* nichts wegwerfen, was nicht lesbar ist */
   return {version:VERSION,personen:[],aktiv:null,startGezeigt:false};}
 function sichere(){try{localStorage.setItem(SCHLUESSEL,JSON.stringify(D));}catch(e){}}
+/* Einmal auslosen, dann suchen. Vorher wurde bei jedem Vergleich neu gelost, dadurch kam etwa jedes vierte Mal keine Figur. */
+const begleiter=p=>{const id=p.figuren[Math.floor(Math.random()*p.figuren.length)];return FIGUREN.find(x=>x.id===id)||FIGUREN[0];};
 const ich=()=>D.personen.find(p=>p.id===D.aktiv)||null;
 function farbe(f){document.documentElement.dataset.farbe=f||"nacht";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue("--grund").trim();}
 
@@ -428,11 +430,11 @@ app.addEventListener("change",e=>{if(e.target.id!=="datei")return;const f=e.targ
     if(!confirmFrage("Gesicherten Stand laden? Der jetzige Stand auf diesem Gerät wird ersetzt."))return;D=neu;sichere();E=null;zeige();};r.readAsText(f);});
 
 </script>
-<script src="karte.js?v=261228"></script>
-<script src="kopf.js?v=261228"></script>
-<script src="ueben.js?v=261228"></script>
-<script src="lektionen.js?v=261228"></script>
-<script src="neu.js?v=261228"></script>
+<script src="karte.js?v=261229"></script>
+<script src="kopf.js?v=261229"></script>
+<script src="ueben.js?v=261229"></script>
+<script src="lektionen.js?v=261229"></script>
+<script src="neu.js?v=261229"></script>
 <script>zeige();</script>
 </body>
 </html>

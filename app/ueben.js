@@ -287,7 +287,7 @@ function waehle(o,b){const a=U.a,rb=document.getElementById("rueck");
  if(U.versuch===1){rb.innerHTML=`<b class="fastText">Fast!</b> ${bruchHTML(a.tipp||a.warum||"Schau noch mal genau hin.")}`;return;}
  document.querySelectorAll("[data-opt]").forEach(x=>{if(decodeURIComponent(x.dataset.opt)===a.richtig)x.classList.add("gutOpt");});rb.innerHTML=VK.loesung(bruchHTML(a.richtig),bruchHTML(a.weg||a.warum||""),"");fertig();}
 function tagEnde(){pause();const p=ich(),t=p.stand.tag;if(!t.erledigt){t.erledigt=true;t.ersterVersuch=U.richtig>0;t.tage=(t.tage||0)+1;sichere();}
- const f=FIGUREN.find(x=>x.id===eins(p.figuren));
+ const f=begleiter(p);
  app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Tagesaufgabe geschafft!</h1>
  <p style="text-align:center">${U.richtig?"Beim ersten Versuch richtig.":"Jetzt weißt du, wie es geht."}</p><p class="leise" style="text-align:center">Morgen gibt es eine neue.</p>
  <button class="knopf" data-a="menue">Zum Menü</button>`;U={nur:true};scrollTo(0,0);}
@@ -303,7 +303,7 @@ function teilerHinweis(p,falsch){const t=U.teil,st2=id=>st(p,id).stufe;if(TEIL[t
 function ende(){pause();if(U.tag)return tagEnde();const p=ich(),s=st(p,U.teil),auf=Math.ceil(U.n*.8),ohne=U.richtig-U.tipps;s.runden++;s.geloest+=U.loes;let msg="";
  if(ohne>=auf&&s.stufe<5){s.stufe++;msg=`Du steigst auf Stufe ${s.stufe}!`;}else if(U.richtig<=Math.floor(U.n*.3)&&s.stufe>1){s.stufe--;msg=`Wir gehen eine Stufe zurück, auf Stufe ${s.stufe}. So wird es wieder leichter.`;}
  else if(U.richtig>=auf&&U.tipps&&s.stufe<5)msg=`Für Stufe ${s.stufe+1} brauchst du ${auf} Aufgaben ohne Tipp.`;
- sichere();const f=FIGUREN.find(x=>x.id===eins(p.figuren)),name=TEIL[U.teil].name,ts=tippSatz(U.richtig,U.n,U.tipps),von=U.von&&TEIL[U.von];
+ sichere();const f=begleiter(p),name=TEIL[U.teil].name,ts=tippSatz(U.richtig,U.n,U.tipps),von=U.von&&TEIL[U.von];
  app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Runde geschafft!</h1>
  <p style="text-align:center"><b>${U.richtig} von ${U.n}</b> beim ersten Versuch richtig.</p>${ts?`<p style="text-align:center">${ts}</p>`:""}${msg?`<p style="text-align:center">${msg}</p>`:""}
  <p class="leise" style="text-align:center">${name} · ${sterne(s.stufe)}</p>${teilerHinweis(p,U.n-U.richtig)}

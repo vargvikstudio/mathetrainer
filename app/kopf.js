@@ -81,7 +81,7 @@ function pruefen(){const A=R.liste[R.i];if(!R.eingabe)return;const rb=document.g
  document.getElementById("ant").classList.add("alt");rb.innerHTML=VK.loesung(tzk(A.e),A.w);fertigTasten();}
 function fertigTasten(){pause();R.fertig=true;document.getElementById("tasten").classList.add("fertig");const o=document.getElementById("okTaste");o.textContent="Weiter";o.dataset.z="";o.dataset.a="kWeiter";o.setAttribute("aria-label","Weiter");}
 function ende(){pause();const p=ich(),k=wahl(p);k.runden++;R.liste.forEach(A=>{const s=k.arten[A.op]||(k.arten[A.op]={gerechnet:0});s.gerechnet++;});sichere();
- const f=FIGUREN.find(x=>x.id===eins(p.figuren));const n=R.liste.length,ok=R.richtig;
+ const f=begleiter(p);const n=R.liste.length,ok=R.richtig;
  const satz=ok===n?"Alles beim ersten Versuch. Stark!":ok>=n*.7?"Richtig gut gerechnet!":ok>=n*.4?"Gut dran geblieben. Weiter so!":"Jede Runde macht dich schneller. Bleib dran!";
  app.innerHTML=`${f&&f.bild?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:""}<h1 style="text-align:center">Runde geschafft!</h1>
  <p style="text-align:center"><b>${ok} von ${n}</b> beim ersten Versuch richtig.</p>${R.tipps?`<p style="text-align:center">${tippSatz(ok,n,R.tipps)}</p>`:""}<p class="leise" style="text-align:center">${satz}</p>

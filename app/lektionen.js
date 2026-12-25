@@ -18,7 +18,7 @@ const echtApp=document.getElementById("app"),$=s=>document.querySelector(s);
 const app={set innerHTML(h){echtApp.innerHTML=`<div class="lk">${h}</div>`;}},lekAn=()=>!!$(".lk");
 const ST=new Proxy({},{get:(_,k)=>(ich().stand.kurse||{})[k],set:(_,k,v)=>{const s=ich().stand;s.kurse={...(s.kurse||{}),[k]:v};return true;}});
 const {WS,SEL}=window.VUEBEN;let S=null;
-const figur=()=>{const p=ich(),f=FIGUREN.find(x=>x.id===eins(p.figuren));return f?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:"";};
+const figur=()=>{const p=ich(),f=begleiter(p);return f?`<img class="figurEnde" src="${f.bild}" alt="${f.name}">`:"";};
 const wHTML=()=>`<div id="wl"></div><div class="wz" id="wz"><button class="wf" data-ws="0" aria-label="Linke Seite"></button><span>=</span><button class="wf" data-ws="1" aria-label="Rechte Seite"></button></div><div class="sagt ksagt" id="sagt" aria-live="polite"></div>${WS.wTasten}<div class="unten" id="unten"></div>`;
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),eins=l=>l[r(0,l.length-1)];
 const bis=(a,z)=>Array.from({length:z-a+1},(_,i)=>a+i);

@@ -18,7 +18,7 @@ const NEU=[
 ];
 const neuNr=()=>NEU[0].nr;
 function neuZeigen(p){const alt=Number(p.stand.neu)||0,L=NEU.filter(n=>n.nr>alt).flatMap(n=>n.punkte).slice(0,3);if(!L.length)return;
- const f=FIGUREN.find(x=>x.id===p.figuren[Math.floor(Math.random()*p.figuren.length)])||FIGUREN[0],d=document.createElement("div");
+ const f=begleiter(p),d=document.createElement("div");
  d.className="neuDecke";d.innerHTML=`<div class="neuInhalt" role="dialog" aria-modal="true" aria-labelledby="neuT"><div class="neuBlase"><h2 id="neuT">Das ist neu:</h2><ul>${L.map(t=>`<li>${t}</li>`).join("")}</ul><button class="knopf">Alles klar!</button></div><img src="${f.bild}" alt="${f.name}"></div>`;
  const zu=()=>{p.stand.neu=neuNr();sichere();d.remove();document.removeEventListener("keydown",taste,true);pause();},taste=e=>{if(!d.isConnected)return document.removeEventListener("keydown",taste,true);if(e.key==="Escape"){e.preventDefault();zu();}else if(e.key==="Tab")e.preventDefault();};
  d.addEventListener("click",e=>{e.stopPropagation();zu();});document.addEventListener("keydown",taste,true);
